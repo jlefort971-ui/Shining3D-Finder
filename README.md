@@ -1,0 +1,2 @@
+Shining3D Finder : déposer index.html, app.js, sw.js, manifest.webmanifest et le dossier assets à la racine du dépôt GitHub. Render > Static Site > Publish directory : . ; Build command : echo ready. Photos issues du PowerPoint fourni, références Q3 2026. Les correspondances par marque implantaire ne figurent pas dans ce document et restent à valider. Ne pas publier les prix revendeurs du fichier source.
+Version 3 : image Scanflag fournie par utilisateur dans assets/scanflag-utilisateur.png, icone scanner labo mise a jour.
