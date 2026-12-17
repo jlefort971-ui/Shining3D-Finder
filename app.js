@@ -1003,7 +1003,14 @@ function render() {
       aria-pressed="${section === name}"
     >
 
-      <span class="ico">${icon}</span>
+      <span class="ico">
+  <img
+    src="${icon}"
+    alt=""
+    class="menu-logo"
+  >
+</span>
+
 
       ${name}
 
