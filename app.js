@@ -130,7 +130,7 @@ add(
   'Kit IPG A',
   'ZA00300',
   descriptionIPG,
-  'assets/kit-ipg-a.png'
+  'assets/kit-ipg.png'
 );
 
 
@@ -141,7 +141,7 @@ add(
   'Kit IPG B',
   'ZA00299',
   descriptionIPG,
-  'assets/kit-ipg-b.png'
+  'assets/kit-ipg.png'
 );
 
 
@@ -152,7 +152,7 @@ add(
   'Kit IPG C',
   'ZA00298',
   descriptionIPG,
-  'assets/kit-ipg-c.png'
+  'assets/kit-ipg.png'
 );
 
 
