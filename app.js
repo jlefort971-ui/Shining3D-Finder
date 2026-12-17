@@ -61,6 +61,26 @@ function add(
 // 3. CAMÉRAS INTRAORALES
 // ======================================================
 
+// AORALSCAN ELITE WIRELESS
+
+add(
+  'Caméras IOS',
+  'Aoralscan Elite Wireless',
+  'À confirmer',
+  'Scanner intraoral sans fil avec technologie IPG.',
+  'assets/shining elite ipg.jpg'
+);
+
+// AORALSCAN ELF
+
+add(
+  'Caméras IOS',
+  'Aoralscan Elf',
+  'C001801',
+  'Scanner intraoral.',
+  'assets/elf.png'
+);
+
 // AORALSCAN ELITE
 
 add(
@@ -72,14 +92,14 @@ add(
 );
 
 
-// AORALSCAN ELITE WIRELESS
+// AORALSCAN ELITE WIRELESS NEO
 
 add(
   'Caméras IOS',
-  'Aoralscan Elite Wireless',
-  'À confirmer',
-  'Scanner intraoral sans fil avec technologie IPG.',
-  'assets/shining elite ipg.jpg'
+  'Aoralscan Elite Wireless Neo',
+  'C011695',
+  'Scanner intraoral sans fil. Configuration IPG à vérifier.',
+  'assets/neo.png'
 );
 
 
@@ -104,27 +124,6 @@ add(
   'assets/aoral 3.png'
 );
 
-
-// AORALSCAN ELF
-
-add(
-  'Caméras IOS',
-  'Aoralscan Elf',
-  'C001801',
-  'Scanner intraoral.',
-  'assets/elf.png'
-);
-
-
-// AORALSCAN ELITE WIRELESS NEO
-
-add(
-  'Caméras IOS',
-  'Aoralscan Elite Wireless Neo',
-  'C011695',
-  'Scanner intraoral sans fil. Configuration IPG à vérifier.',
-  'assets/neo.png'
-);
 
 
 // ======================================================
