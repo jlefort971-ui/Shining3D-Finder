@@ -8,17 +8,29 @@
 // 1. MENU PRINCIPAL : 8 SECTIONS
 // ======================================================
 
-const tabs = [
-  ['Caméras IOS', 'assets/Logo-elite.png'],
-  ['Kits IPG', 'assets/Logo kit.png'],
-  ['Impression 3D', '🖨️'],
-  ['MetiSmile', 'assets/Logo meti.png'],
-  ['Cart', '🖥️'],
-  ['Scanners labo', 'assets/Logo Autoscan.png'],
-  ['Post-traitement', 'assets/Logo poste traitement.png'],
-  ['Résines', 'assets/Logo resines.png']
-];
+// ======================================================
+// LOGOS PERSONNALISÉS DES 8 SECTIONS
+// ======================================================
 
+const tabs = [
+
+  ['Caméras IOS', 'assets/Logo-elite.png'],
+
+  ['Kits IPG', 'assets/Logo-kit.png'],
+
+  ['Impression 3D', 'assets/logo-imprimante.'],
+
+  ['MetiSmile', 'assets/Logo-meti.png'],
+
+  ['Cart', 'assets/logo-ordinateur.'],
+
+  ['Scanners labo', 'assets/Logo-Autoscan.png'],
+
+  ['Post-traitement', 'assets/Logo-poste-traitement.png'],
+
+  ['Résines', 'assets/Logo-resines.png']
+
+];
 
 // ======================================================
 // 2. FONCTION POUR AJOUTER UN PRODUIT
