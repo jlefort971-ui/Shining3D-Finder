@@ -343,7 +343,7 @@ add(
   'Scanflags / Cap Scanbody',
   'Selon le set',
   'Cap Scanbody pour photogrammétrie IPG.',
-  'assets/scanflag.png'
+  'assets/scanflag only.png'
 );
 
 
