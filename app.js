@@ -568,7 +568,7 @@ addResin(
   'DM01',
   'M00004602',
   'Modèles',
-  'assets/DM01.png'
+  'assets/DM01.jpg'
 );
 
 addResin(
