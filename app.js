@@ -1380,11 +1380,11 @@ if ('serviceWorker' in navigator) {
       doc: 'https://www.shining3ddental.com/fr/imprimante-3d-dentaire/accufab-cel'
     },
     'Ceramix Nano': {
-      description: 'Micro-imprimante APS à capsules pour restaurations au fauteuil, avec post-polymérisation intégrée.',
+      description: 'Micro-imprimante à capsules pour restaurations au fauteuil, avec post-polymérisation intégrée.',
       dimensions: '87 × 131 × 275,5 mm', poids: '2 kg', plateau: 'Pas de plateau classique : jusqu’à 3 couronnes par capsule ; bridge jusqu’à 38 mm selon indication.',
       technologie: 'APS, 405 nm', precision: 'Selon protocole et matériau', couches: '50 à 100 µm',
       fonctions: 'Capsules pré-dosées, impression d’une couronne en 8 à 11 min et polymérisation intégrée en 3 min selon cas.',
-      applications: ['Couronnes définitives et provisoires', 'Facettes', 'Inlays / onlays', 'Bridges courts selon indication'],
+      applications: ['Couronnes provisoires', 'Facettes'définitive, 'Inlays / onlays'definitif, 'Bridges courts selon indication'],
       resines: 'Système à capsules : LumiCera et SAREMCO CROWNTEC selon disponibilité, indication et autorisation réglementaire locale. Les flacons classiques du catalogue ne sont pas interchangeables avec les capsules.',
       doc: 'https://www.shining3ddental.com/fr/imprimante-3d-dentaire/ceramix-nano'
     }
