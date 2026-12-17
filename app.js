@@ -692,6 +692,170 @@ const brands = [
   'Medentika'
 ];
 
+// ======================================================
+// CORRESPONDANCES IPG PAR MARQUE ET PAR INTERFACE MUA
+// Source : Guide des Kits IPG par marque.pdf, pages 1 a 5
+// Ne pas selectionner un kit sur la marque seule.
+// ======================================================
+
+const ipgCompatibilities = [
+  {"marque": "A2 Implant", "kit": "D43-A", "referenceKit": "ZA00352", "referenceVis": "ZA01179"},
+  {"marque": "AB Dent", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Abutments4Life", "kit": "D48-C", "referenceKit": "ZA00298", "referenceVis": "ZA01030"},
+  {"marque": "ACH Medical", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "ADIN", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "AISER SA", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Alpha Dent", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Alphabio", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Alphabio (Classic MUA)", "kit": "D48-I", "referenceKit": "ZA00309", "referenceVis": "ZA01036"},
+  {"marque": "Alphabio (MUA 3,5 mm)", "kit": "D35-A", "referenceKit": "ZA00355", "referenceVis": "ZA01180"},
+  {"marque": "Ankylos (Balance Base Abutment C)", "kit": "D43-A", "referenceKit": "ZA00352", "referenceVis": "ZA01179"},
+  {"marque": "Anthogyr", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Anthogyr (Axiom Multi-Unit MU N)", "kit": "D40-B", "referenceKit": "À confirmer", "referenceVis": "À confirmer"},
+  {"marque": "Argon", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "ARUM Dentistry", "kit": "D48-C", "referenceKit": "ZA00298", "referenceVis": "ZA01030"},
+  {"marque": "ASTEM", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Astra-EV", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Astra-EV", "kit": "D48-D", "referenceKit": "ZA00297", "referenceVis": "ZA01031"},
+  {"marque": "Avinent", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Avinent", "kit": "D48-D", "referenceKit": "ZA00297", "referenceVis": "ZA01031"},
+  {"marque": "Avinent (SLIM 3.6 Uniblock)", "kit": "D35-B", "referenceKit": "ZA00351", "referenceVis": "ZA01181"},
+  {"marque": "B&B", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "B&B", "kit": "D48-D", "referenceKit": "ZA00297", "referenceVis": "ZA01031"},
+  {"marque": "B&B (Monoblock M16)", "kit": "D48-G", "referenceKit": "ZA00294", "referenceVis": "ZA01033"},
+  {"marque": "BEGO", "kit": "D48-F", "referenceKit": "ZA00295", "referenceVis": "ZA01034"},
+  {"marque": "BHS30 (Slim MU Paltop Series)", "kit": "D40-A", "referenceKit": "ZA00398", "referenceVis": "ZA01231"},
+  {"marque": "Bilimplant", "kit": "D48-D", "referenceKit": "ZA00297", "referenceVis": "ZA01031"},
+  {"marque": "Bio3", "kit": "D43-B", "referenceKit": "ZA00439", "referenceVis": "ZA01230"},
+  {"marque": "Bioconcept", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "BioHorizon", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Bioinfinity", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Bioinfinity", "kit": "D48-D", "referenceKit": "ZA00297", "referenceVis": "ZA01031"},
+  {"marque": "Biomax", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Bioner", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Bioner (MUA 3,5 mm)", "kit": "D35-A", "referenceKit": "ZA00355", "referenceVis": "ZA01180"},
+  {"marque": "BIOSTI", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "BIOSTI", "kit": "D48-D", "referenceKit": "ZA00297", "referenceVis": "ZA01031"},
+  {"marque": "Biotech Dental", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Bredent (copySKY uni.cone)", "kit": "D48-H", "referenceKit": "ZA00293", "referenceVis": "ZA01035"},
+  {"marque": "BTI", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "BTI", "kit": "D48-D", "referenceKit": "ZA00297", "referenceVis": "ZA01031"},
+  {"marque": "BTI (certaines références MULTI-IM Ø3,5)", "kit": "D35-A", "referenceKit": "ZA00355", "referenceVis": "ZA01180"},
+  {"marque": "BTK", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "C-TECH", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "C-TECH (OMNI)", "kit": "D48-C", "referenceKit": "ZA00298", "referenceVis": "ZA01030"},
+  {"marque": "Camlog", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Camlog (CON ELOG bar abutment 4,3 mm)", "kit": "D43-B", "referenceKit": "ZA00439", "referenceVis": "ZA01230"},
+  {"marque": "Cortex", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Cowellmedi", "kit": "D48-C", "referenceKit": "ZA00298", "referenceVis": "ZA01030"},
+  {"marque": "CRS", "kit": "D48-D", "referenceKit": "ZA00297", "referenceVis": "ZA01031"},
+  {"marque": "Cybermed", "kit": "D48-G", "referenceKit": "ZA00294", "referenceVis": "ZA01033"},
+  {"marque": "Dentis", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Dentium", "kit": "D48-C", "referenceKit": "ZA00298", "referenceVis": "ZA01030"},
+  {"marque": "DESS", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "DIO", "kit": "D48-E", "referenceKit": "ZA00296", "referenceVis": "ZA01032"},
+  {"marque": "Ditron", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Ditron (tissue level)", "kit": "D48-K", "referenceKit": "ZA00343", "referenceVis": "ZA01070"},
+  {"marque": "DTI", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "DTI", "kit": "D48-D", "referenceKit": "ZA00297", "referenceVis": "ZA01031"},
+  {"marque": "ETK / Lyra", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Evoss Inplant", "kit": "D48-G", "referenceKit": "ZA00294", "referenceVis": "ZA01033"},
+  {"marque": "EXAKTUS", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Forever", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Galimplant", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Galimplant (MUSR transepithelial Ø4,8 ROTA)", "kit": "D48M2-A", "referenceKit": "ZA00350", "referenceVis": "ZA01182"},
+  {"marque": "Global D (conique 4,3 mm, version standard)", "kit": "D48-I", "referenceKit": "ZA00309", "referenceVis": "ZA01036"},
+  {"marque": "Global D (conique 4,7 mm)", "kit": "D48-B", "referenceKit": "ZA00299", "referenceVis": "ZA01029"},
+  {"marque": "GMI", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "HIOSSEN", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "i-LiNQ", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "IBODONTIT", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "ICX", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "IDI (IDUnit M1.6)", "kit": "D48-G", "referenceKit": "ZA00294", "referenceVis": "ZA01033"},
+  {"marque": "iml", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "iml (+)", "kit": "D48-G", "referenceKit": "ZA00294", "referenceVis": "ZA01033"},
+  {"marque": "Implance-Aggressor", "kit": "D48-G", "referenceKit": "ZA00294", "referenceVis": "ZA01033"},
+  {"marque": "Implant Direct (screw-indirect implant)", "kit": "D48-K", "referenceKit": "ZA00343", "referenceVis": "ZA01070"},
+  {"marque": "ImplantDirect", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Implantswiss", "kit": "D48-G", "referenceKit": "ZA00294", "referenceVis": "ZA01033"},
+  {"marque": "Inserta (PROFILO MUA)", "kit": "D38M2-A", "referenceKit": "ZA00441", "referenceVis": "ZA01232"},
+  {"marque": "IPD", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "IZEN", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "JDentalCare", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Kinetical", "kit": "D48-G", "referenceKit": "ZA00294", "referenceVis": "ZA01033"},
+  {"marque": "LASAK", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Macross", "kit": "D48-G", "referenceKit": "ZA00294", "referenceVis": "ZA01033"},
+  {"marque": "Mech & Human", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Medentika", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Megagen (AXA)", "kit": "D48-L", "referenceKit": "ZA00342", "referenceVis": "ZA01069"},
+  {"marque": "Megagen (N-type)", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Megagen (S-type)", "kit": "D48-B", "referenceKit": "ZA00299", "referenceVis": "ZA01029"},
+  {"marque": "Meisinger", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Meisinger", "kit": "D48-D", "referenceKit": "ZA00297", "referenceVis": "ZA01031"},
+  {"marque": "Microdent", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Microdent", "kit": "D48-D", "referenceKit": "ZA00297", "referenceVis": "ZA01031"},
+  {"marque": "MIS", "kit": "D48-G", "referenceKit": "ZA00294", "referenceVis": "ZA01033"},
+  {"marque": "ML (Mini Pilar Plat 4.0)", "kit": "D48M2-A", "referenceKit": "ZA00350", "referenceVis": "ZA01182"},
+  {"marque": "MODE", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "MPI", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "MPI", "kit": "D48-D", "referenceKit": "ZA00297", "referenceVis": "ZA01031"},
+  {"marque": "MSDI", "kit": "D48-G", "referenceKit": "ZA00294", "referenceVis": "ZA01033"},
+  {"marque": "Neo Biotech", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Neodent", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Neodent (GM Micro)", "kit": "D35-A", "referenceKit": "ZA00355", "referenceVis": "ZA01180"},
+  {"marque": "Neokings", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Neokings (Micro MUA)", "kit": "D35-A", "referenceKit": "ZA00355", "referenceVis": "ZA01180"},
+  {"marque": "Neoss", "kit": "D48M2-A", "referenceKit": "ZA00350", "referenceVis": "ZA01182"},
+  {"marque": "New Ancorvis", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Nobel Biocare", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Noris", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "NOTCH", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "NTA", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Nucleoss", "kit": "D48-G", "referenceKit": "ZA00294", "referenceVis": "ZA01033"},
+  {"marque": "Osstem", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Paltop", "kit": "D48-C", "referenceKit": "ZA00298", "referenceVis": "ZA01030"},
+  {"marque": "Prodent Italia", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Rex Implant", "kit": "D48-G", "referenceKit": "ZA00294", "referenceVis": "ZA01033"},
+  {"marque": "Ritter (vis 1.4)", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Ritter (vis 1.6)", "kit": "D48-G", "referenceKit": "ZA00294", "referenceVis": "ZA01033"},
+  {"marque": "SGS Dental", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "SIC (barre et bridge)", "kit": "D48-J", "referenceKit": "ZA00310", "referenceVis": "ZA01037"},
+  {"marque": "SIN", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "SIN (Conical Strong SW, hexagone interne)", "kit": "D48-B", "referenceKit": "ZA00299", "referenceVis": "ZA01029"},
+  {"marque": "SIS", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Southern Implants", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Straumann (SRA Ø4,6, ancien et nouveau design)", "kit": "D48-D", "referenceKit": "ZA00297", "referenceVis": "ZA01031"},
+  {"marque": "Surcam (PRO.GRIP)", "kit": "D48-C", "referenceKit": "ZA00298", "referenceVis": "ZA01030"},
+  {"marque": "Surcam (PRO.SEAL)", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Sweden & Martina", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Thommen Medical", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Ticare", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Trausim", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Tree-Oss", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "TRI (matrix P37/P45)", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "TRI (Performance line)", "kit": "D48-C", "referenceKit": "ZA00298", "referenceVis": "ZA01030"},
+  {"marque": "TRINITY", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "VITRONEX", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "VP Innovato Holdings (iBASE)", "kit": "D48-G", "referenceKit": "ZA00294", "referenceVis": "ZA01033"},
+  {"marque": "Warantec (IU et IT, InEx MUA 5.0)", "kit": "D48M2-A", "referenceKit": "ZA00350", "referenceVis": "ZA01182"},
+  {"marque": "Wego", "kit": "D48-G", "referenceKit": "ZA00294", "referenceVis": "ZA01033"},
+  {"marque": "XGATE", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "XIVE", "kit": "D48-G", "referenceKit": "ZA00294", "referenceVis": "ZA01033"},
+  {"marque": "ZimVie", "kit": "D48-A", "referenceKit": "ZA00300", "referenceVis": "ZA01028"},
+  {"marque": "Zirkonzahn", "kit": "D48-G", "referenceKit": "ZA00294", "referenceVis": "ZA01033"},
+];
+
+// Une fiche par correspondance exacte du guide, avec reference de vis.
+for (const c of ipgCompatibilities) {
+  add(
+    "Kits IPG",
+    c.marque + " | Kit " + c.kit,
+    c.referenceKit,
+    "Kit : " + c.kit + " | Réf. vis : " + c.referenceVis + " (lot de 9). " +
+      "Contrôler la plateforme et la référence du pilier MUA avant commande.",
+    "assets/kit-ipg.png"
+  );
+}
 
 // ======================================================
 // 13. VARIABLES DE L'APPLICATION
@@ -1002,34 +1166,7 @@ function render() {
   // RECHERCHE PAR MARQUE D'IMPLANT
   // ----------------------------------------------------
 
-  if (section === 'Kits IPG' && query.trim()) {
-
-    const matchedBrands = brands.filter(brand =>
-      match(brand, query)
-    );
-
-    const brandResults = matchedBrands.map(brand => ({
-
-      section: 'Kits IPG',
-
-      name: brand + ' : recherche par marque',
-
-      ref: 'Correspondance non vérifiée',
-
-      desc:
-        'Choisir la plateforme implantaire puis vérifier ' +
-        'le kit IPG exact dans la documentation SHINING 3D.',
-
-      image: 'assets/kit-ipg.png'
-
-    }));
-
-    found = [
-      ...brandResults,
-      ...found
-    ];
-
-  }
+ 
 
 
   // ----------------------------------------------------
