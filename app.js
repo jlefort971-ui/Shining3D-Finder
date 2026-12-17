@@ -9,14 +9,14 @@
 // ======================================================
 
 const tabs = [
-  ['Caméras IOS', '🦷'],
-  ['Kits IPG', '◈'],
+  ['Caméras IOS', 'assets/Logo elite.jpeg'],
+  ['Kits IPG', 'assets/Logo kit.jpeg'],
   ['Impression 3D', '🖨️'],
-  ['MetiSmile', '◉'],
+  ['MetiSmile', 'assets/Logo meti.jpeg'],
   ['Cart', '🖥️'],
-  ['Scanners labo', '🔬'],
-  ['Post-traitement', '✨'],
-  ['Résines', '🧪']
+  ['Scanners labo', 'assets/Logo Autoscan.jpeg'],
+  ['Post-traitement', 'assets/Logo poste traitement.jpeg'],
+  ['Résines', 'assets/Logo resines.jpeg']
 ];
 
 
