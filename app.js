@@ -1348,4 +1348,113 @@ if ('serviceWorker' in navigator) {
     });
 
 }
-p
+// SHINING3D Finder - fiches techniques des imprimantes
+// Ajouter ce bloc a la fin de app.js, apres l'enregistrement du service worker.
+// Ne modifie ni les produits existants ni les correspondances IPG.
+(() => {
+  const printerSpecs = {
+    'AccuFab-Aris': {
+      description: 'Imprimante LCD 4K compacte pour les travaux dentaires au cabinet.',
+      dimensions: '257 × 236 × 364 mm', poids: '8,5 kg', plateau: 'Surface : 130 × 80 mm (hauteur utile à vérifier)',
+      technologie: 'LCD 4K, 405 nm', precision: 'Pixel 34 µm', couches: '50 à 100 µm',
+      fonctions: 'Plateau chauffant à 30 °C, nivellement automatique, USB / Wi-Fi / Ethernet.',
+      applications: ['Modèles dentaires et orthodontiques', 'Guides chirurgicaux', 'Gouttières et attelles', 'Restaurations et prothèses selon profils validés'],
+      resines: 'Familles : modèles, guides chirurgicaux, gouttières, provisoires et prothèses. Vérifier chaque profil de résine dans AccuWare / SHINING Flow.',
+      doc: 'https://www.shining3ddental.com/fr/imprimante-3d-dentaire/accufab-aris'
+    },
+    'AccuFab-F1': {
+      description: 'Imprimante DLP haute précision, particulièrement adaptée aux restaurations définitives et aux résines fortement chargées.',
+      dimensions: '330 × 350 × 575 mm', poids: '23 kg', plateau: 'Volume utile : 144 × 81 × 75 mm',
+      technologie: 'DLP, 405 nm', precision: '±25 µm', couches: '50 à 100 µm',
+      fonctions: 'Double chauffage (plateau et bac), jusqu’à 150 mm/h selon matériau, USB / Wi-Fi / Ethernet.',
+      applications: ['Couronnes et bridges', 'Restaurations définitives et provisoires', 'Guides chirurgicaux', 'Gouttières et attelles', 'Prothèses All-on-X'],
+      resines: 'Familles : résines permanentes chargées en céramique, provisoires, guides, gouttières et modèles. Résines SHINING Dent et partenaires uniquement avec profil validé.',
+      doc: 'https://www.shining3ddental.com/fr/imprimante-3d-dentaire/accufab-f1'
+    },
+    'AccuFab-CEL': {
+      description: 'Imprimante LCD polyvalente pour cabinet et laboratoire, avec plateformes céramiques interchangeables.',
+      dimensions: '360 × 360 × 530 mm', poids: '22 kg', plateau: 'Petit : 70 × 70 × 180 mm ; grand : 192 × 120 × 180 mm',
+      technologie: 'LCD / CPL, 405 nm', precision: '35 µm', couches: '50 à 100 µm',
+      fonctions: 'Contrôle de température et humidité, chauffage de chambre à 27 °C, USB / Wi-Fi / Ethernet.',
+      applications: ['Modèles et modèles orthodontiques', 'Guides chirurgicaux', 'Couronnes et bridges', 'Gouttières', 'Prothèses amovibles'],
+      resines: 'Familles : modèles, guides, gouttières, couronnes et bridges, prothèses. Gamme SHINING Dent et partenaires (notamment Saremco et BEGO), sous réserve de profils validés.',
+      doc: 'https://www.shining3ddental.com/fr/imprimante-3d-dentaire/accufab-cel'
+    },
+    'Ceramix Nano': {
+      description: 'Micro-imprimante APS à capsules pour restaurations au fauteuil, avec post-polymérisation intégrée.',
+      dimensions: '87 × 131 × 275,5 mm', poids: '2 kg', plateau: 'Pas de plateau classique : jusqu’à 3 couronnes par capsule ; bridge jusqu’à 38 mm selon indication.',
+      technologie: 'APS, 405 nm', precision: 'Selon protocole et matériau', couches: '50 à 100 µm',
+      fonctions: 'Capsules pré-dosées, impression d’une couronne en 8 à 11 min et polymérisation intégrée en 3 min selon cas.',
+      applications: ['Couronnes définitives et provisoires', 'Facettes', 'Inlays / onlays', 'Bridges courts selon indication'],
+      resines: 'Système à capsules : LumiCera et SAREMCO CROWNTEC selon disponibilité, indication et autorisation réglementaire locale. Les flacons classiques du catalogue ne sont pas interchangeables avec les capsules.',
+      doc: 'https://www.shining3ddental.com/fr/imprimante-3d-dentaire/ceramix-nano'
+    }
+  };
+  const style = document.createElement('style');
+  style.textContent = `
+    .printer-details-button{margin-top:12px;padding:10px 14px;border:0;border-radius:9px;background:#1768b5;color:white;font-weight:650;cursor:pointer}
+    .printer-details-button:focus-visible,.printer-close:focus-visible{outline:3px solid #ffad33;outline-offset:3px}
+    .printer-dialog{border:0;border-radius:16px;padding:0;max-width:min(720px,94vw);width:100%;max-height:90vh;box-shadow:0 15px 55px #0005;color:#202b38;background:#fff}
+    .printer-dialog::backdrop{background:#101b2dcc}
+    .printer-dialog-inner{padding:22px;overflow:auto;max-height:85vh}
+    .printer-dialog h2{margin:0 40px 12px 0;font-size:1.45rem}
+    .printer-dialog h3{margin:20px 0 8px;font-size:1.05rem}
+    .printer-dialog dl{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:8px 12px}
+    .printer-dialog dt{font-weight:700}.printer-dialog dd{margin:0}
+    .printer-dialog li{margin:5px 0}.printer-dialog a{color:#075da8;overflow-wrap:anywhere}
+    .printer-close{float:right;border:1px solid #9ba8b8;background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
+    @media(max-width:480px){.printer-dialog dl{grid-template-columns:1fr}.printer-dialog dd{margin-bottom:7px}}
+  `;
+  document.head.appendChild(style);
+  const dialog = document.createElement('dialog');
+  dialog.className = 'printer-dialog';
+  dialog.setAttribute('aria-label', 'Fiche technique de l’imprimante');
+  document.body.appendChild(dialog);
+  const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const list = values => values.map(v => `<li>${escapeHTML(v)}</li>`).join('');
+  function openPrinter(name) {
+    const s = printerSpecs[name];
+    if (!s) return;
+    dialog.innerHTML = `<div class="printer-dialog-inner"><button type="button" class="printer-close" aria-label="Fermer la fiche">✕ Fermer</button>
+      <h2>${escapeHTML(name)}</h2><p>${escapeHTML(s.description)}</p>
+      <h3>Caractéristiques techniques</h3><dl>
+      <dt>Dimensions machine</dt><dd>${escapeHTML(s.dimensions)}</dd>
+      <dt>Poids</dt><dd>${escapeHTML(s.poids)}</dd>
+      <dt>Plateau / volume utile</dt><dd>${escapeHTML(s.plateau)}</dd>
+      <dt>Technologie</dt><dd>${escapeHTML(s.technologie)}</dd>
+      <dt>Précision</dt><dd>${escapeHTML(s.precision)}</dd>
+      <dt>Épaisseur de couche</dt><dd>${escapeHTML(s.couches)}</dd>
+      <dt>Équipements</dt><dd>${escapeHTML(s.fonctions)}</dd></dl>
+      <h3>Applications</h3><ul>${list(s.applications)}</ul>
+      <h3>Types de résines</h3><p>${escapeHTML(s.resines)}</p>
+      <p><strong>Attention :</strong> vérifier le profil machine/résine, les indications médicales et le protocole de post-traitement avant utilisation.</p>
+      <p><a href="${escapeHTML(s.doc)}" target="_blank" rel="noopener noreferrer">Documentation officielle SHINING 3D ↗</a></p></div>`;
+    dialog.querySelector('.printer-close').addEventListener('click', () => dialog.close());
+    dialog.showModal();
+  }
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  // Le render() existant remplace les cartes ; un observateur remet les boutons après chaque rendu.
+  const cards = document.getElementById('cards');
+  if (!cards) { console.warn('Fiches imprimantes : élément #cards introuvable'); return; }
+  let scheduled = false;
+  function enhance() {
+    scheduled = false;
+    if (typeof section !== 'undefined' && section !== 'Impression 3D') return;
+    cards.querySelectorAll('.card').forEach(card => {
+      const title = card.querySelector('h3')?.textContent.trim();
+      if (!printerSpecs[title] || card.querySelector('.printer-details-button')) return;
+      const body = card.querySelector('.body');
+      if (!body) return;
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'printer-details-button';
+      button.textContent = 'Voir la fiche technique';
+      button.addEventListener('click', () => openPrinter(title));
+      body.appendChild(button);
+    });
+  }
+  new MutationObserver(() => {
+    if (!scheduled) { scheduled = true; queueMicrotask(enhance); }
+  }).observe(cards, {childList:true,subtree:true});
+  enhance();
+})();
+
