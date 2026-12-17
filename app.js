@@ -53,10 +53,10 @@ function add(
 
 add(
   'Caméras IOS',
-  'Aoralscan Elite',
+  'Aoralscan Elite filaire',
   'À confirmer',
   'Scanner intraoral avec photogrammétrie IPG intégrée.',
-  'assets/aoralscan-elite.png'
+  'assets/ELITE FILAIRE .png'
 );
 
 
@@ -67,7 +67,7 @@ add(
   'Aoralscan Elite Wireless',
   'À confirmer',
   'Scanner intraoral sans fil avec technologie IPG.',
-  'assets/aoralscan-elite-wireless.png'
+  'assets/shining elite ipg.jpg'
 );
 
 
@@ -75,10 +75,10 @@ add(
 
 add(
   'Caméras IOS',
-  'Aoralscan 3',
+  'Aoralscan 3 filaire',
   'C3143',
   'Scanner intraoral filaire.',
-  'assets/aoralscan-3.png'
+  'assets/aoral 3.png'
 );
 
 
@@ -89,7 +89,7 @@ add(
   'Aoralscan 3 Wireless',
   'C6267',
   'Scanner intraoral sans fil.',
-  'assets/aoralscan-3-wireless.png'
+  'assets/aoral 3.png'
 );
 
 
@@ -100,7 +100,7 @@ add(
   'Aoralscan Elf',
   'C001801',
   'Scanner intraoral.',
-  'assets/aoralscan-elf.png'
+  'assets/elf.png'
 );
 
 
@@ -111,7 +111,7 @@ add(
   'Aoralscan Elite Wireless Neo',
   'C011695',
   'Scanner intraoral sans fil. Configuration IPG à vérifier.',
-  'assets/aoralscan-elite-neo.png'
+  'assets/neo.png'
 );
 
 
@@ -163,7 +163,7 @@ add(
   'Kit IPG D',
   'ZA00297',
   descriptionIPG,
-  'assets/kit-ipg-d.png'
+  'assets/kit-ipg.png'
 );
 
 
@@ -174,7 +174,7 @@ add(
   'Kit IPG E',
   'ZA00296',
   descriptionIPG,
-  'assets/kit-ipg-e.png'
+  'assets/kit-ipg.png'
 );
 
 
@@ -185,7 +185,7 @@ add(
   'Kit IPG F',
   'ZA00295',
   descriptionIPG,
-  'assets/kit-ipg-f.png'
+  'assets/kit-ipg.png'
 );
 
 
@@ -196,7 +196,7 @@ add(
   'Kit IPG G',
   'ZA00294',
   descriptionIPG,
-  'assets/kit-ipg-g.png'
+  'assets/kit-ipg.png'
 );
 
 
@@ -207,7 +207,7 @@ add(
   'Kit IPG H',
   'ZA00293',
   descriptionIPG,
-  'assets/kit-ipg-h.png'
+  'assets/kit-ipg.png'
 );
 
 
@@ -218,7 +218,7 @@ add(
   'Kit IPG I',
   'ZA00309',
   descriptionIPG,
-  'assets/kit-ipg-i.png'
+  'assets/kit-ipg.png'
 );
 
 
@@ -229,7 +229,7 @@ add(
   'Kit IPG J',
   'ZA00310',
   descriptionIPG,
-  'assets/kit-ipg-j.png'
+  'assets/kit-ipg.png'
 );
 
 
@@ -240,7 +240,7 @@ add(
   'Kit IPG K',
   'ZA00343',
   descriptionIPG,
-  'assets/kit-ipg-k.png'
+  'assets/kit-ipg.png'
 );
 
 
@@ -251,7 +251,7 @@ add(
   'Kit IPG L',
   'ZA00342',
   descriptionIPG,
-  'assets/kit-ipg-l.png'
+  'assets/kit-ipg.png'
 );
 
 
@@ -262,7 +262,7 @@ add(
   'Kit IPG D43-A',
   'ZA00352',
   descriptionIPG,
-  'assets/kit-ipg-d43-a.png'
+  'assets/kit-ipg.png'
 );
 
 
@@ -273,7 +273,7 @@ add(
   'Kit IPG D35-A',
   'ZA00355',
   descriptionIPG,
-  'assets/kit-ipg-d35-a.png'
+  'assets/kit-ipg.png'
 );
 
 
@@ -284,7 +284,7 @@ add(
   'Kit IPG D35-B',
   'ZA00351',
   descriptionIPG,
-  'assets/kit-ipg-d35-b.png'
+  'assets/kit-ipg.png'
 );
 
 
@@ -295,7 +295,7 @@ add(
   'Kit IPG M2-A',
   'ZA00350',
   descriptionIPG,
-  'assets/kit-ipg-m2-a.png'
+  'assets/kit-ipg.png'
 );
 
 
@@ -306,7 +306,7 @@ add(
   'Kit IPG D43-B',
   'ZA00439',
   descriptionIPG,
-  'assets/kit-ipg-d43-b.png'
+  'assets/kit-ipg.png'
 );
 
 
@@ -317,7 +317,7 @@ add(
   'Kit IPG D40-A',
   'ZA00398',
   descriptionIPG,
-  'assets/kit-ipg-d40-a.png'
+  'assets/kit-ipg.png'
 );
 
 
@@ -328,7 +328,7 @@ add(
   'Kit IPG D38M2-A',
   'ZA00441',
   descriptionIPG,
-  'assets/kit-ipg-d38m2-a.png'
+  'assets/kit-ipg.png'
 );
 
 
@@ -369,7 +369,7 @@ add(
   'AccuFab-Aris',
   'C011740',
   'Imprimante 3D dentaire.',
-  'assets/accufab-aris.png'
+  'assets/accufab aris.jpg'
 );
 
 
@@ -391,7 +391,7 @@ add(
   'AccuFab-CEL',
   'C8910',
   'Imprimante 3D dentaire.',
-  'assets/accufab-cel.png'
+  'assets/accufab cell.jpg'
 );
 
 
@@ -402,7 +402,7 @@ add(
   'Ceramix Nano',
   'À confirmer',
   'Équipement du flux céramique. Catégorie exacte à confirmer.',
-  'assets/ceramix-nano.png'
+  'assets/ceramix nano.jpg'
 );
 
 
@@ -417,7 +417,7 @@ add(
   'MetiSmile',
   'C6927',
   'Scanner facial 3D.',
-  'assets/metismile.png'
+  'assets/metismile .png'
 );
 
 
@@ -428,7 +428,7 @@ add(
   'MetiSmile-MR',
   'C010483',
   'Scanner facial avec suivi des mouvements mandibulaires.',
-  'assets/metismile-mr.png'
+  'assets/metismile MR.jpg'
 );
 
 
@@ -443,7 +443,7 @@ add(
   'e-Motion HP Elite',
   'SS2.10.00.0017',
   'Chariot tout-en-un pour Aoralscan Elite.',
-  'assets/emotion.png'
+  'assets/emotion.jpg'
 );
 
 
@@ -454,7 +454,7 @@ add(
   'e-Motion Mac Elite',
   'SS2.10.00.0005',
   'Chariot tout-en-un avec Mac mini pour Aoralscan Elite.',
-  'assets/emotion.png'
+  'assets/emotion.jpg'
 );
 
 
@@ -469,7 +469,7 @@ add(
   'AutoScan DS-EX Pro (H)',
   'C9385',
   'Scanner de laboratoire dentaire.',
-  'assets/autoscan-h.png'
+  'assets/autoscan ds ex pro(H).png'
 );
 
 
@@ -480,7 +480,7 @@ add(
   'AutoScan DS-EX Pro (C)',
   'C9210',
   'Scanner de laboratoire dentaire.',
-  'assets/autoscan-c.png'
+  'assets/autoscan ds ex pro(c).png'
 );
 
 
@@ -495,7 +495,7 @@ add(
   'FabWash',
   'C7126',
   'Station de lavage des impressions résine.',
-  'assets/fabwash.png'
+  'assets/fabwash.jpg'
 );
 
 
@@ -506,7 +506,7 @@ add(
   'FabCure 2',
   'C5107',
   'Station de post-polymérisation.',
-  'assets/fabcure-2.png'
+  'assets/fab cure 2.jpg'
 );
 
 
@@ -517,7 +517,7 @@ add(
   'FabCure N2',
   'C010443',
   'Station de post-polymérisation sous azote.',
-  'assets/fabcure-n2.png'
+  'assets/fab cure 2N.jpg'
 );
 
 
@@ -554,28 +554,28 @@ addResin(
   'DM12',
   'M00002049',
   'Modèles',
-  'assets/dm12.png'
+  'assets/DM12.jpg'
 );
 
 addResin(
   'DM03',
   'M00003009',
   'Modèles',
-  'assets/dm03.png'
+  'assets/DM03.jpg'
 );
 
 addResin(
   'DM01',
   'M00004602',
   'Modèles',
-  'assets/dm01.png'
+  'assets/DM01.png'
 );
 
 addResin(
   'RM11',
   'M00005047',
   'Modèles',
-  'assets/rm11.png'
+  'assets/RM11.png'
 );
 
 
@@ -587,7 +587,7 @@ addResin(
   'DC12',
   'M00002467',
   'Coulée et armatures',
-  'assets/dc12.png'
+  'assets/DC12.jpg'
 );
 
 
@@ -599,7 +599,7 @@ addResin(
   'OD02',
   'M00002465',
   'Modèles orthodontiques',
-  'assets/od02.png'
+  'assets/OD02.png'
 );
 
 
@@ -611,7 +611,7 @@ addResin(
   'SG01',
   'M00002406',
   'Guides chirurgicaux',
-  'assets/sg01.png'
+  'assets/SG01.png'
 );
 
 
@@ -623,14 +623,14 @@ addResin(
   'TN11',
   'Selon teinte',
   'Provisoires et restaurations',
-  'assets/tn11.png'
+  'assets/TN11.png'
 );
 
 addResin(
   'CB12',
   'Selon teinte',
   'Provisoires et restaurations',
-  'assets/cb12.png'
+  'assets/CB12.png'
 );
 
 
@@ -642,21 +642,21 @@ addResin(
   'DT02-LRP',
   'M00004722',
   'Prothèses amovibles',
-  'assets/dt02-lrp.png'
+  'assets/DT02.jpgg'
 );
 
 addResin(
   'DT02-LT',
   'M00004723',
   'Prothèses amovibles',
-  'assets/dt02-lt.png'
+  'assets/DT02.jpg'
 );
 
 addResin(
   'DT02-OR',
   'M00004724',
   'Prothèses amovibles',
-  'assets/dt02-or.png'
+  'assets/DT02.jpg'
 );
 
 
