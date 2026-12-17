@@ -1461,7 +1461,8 @@ if ('serviceWorker' in navigator) {
    Conserve le catalogue, les images, les correspondances IPG et les fiches imprimantes. */
 (() => {
   const accessoryTab = 'Accessoires 3D';
-  if (!tabs.some(t => t[0] === accessoryTab)) tabs.push([accessoryTab, '🧰']);
+
+// Section Accessoires 3D désactivée
   // Les références non vérifiées restent explicitement à confirmer.
   const accessories = [
     ['AccuFab-Aris','Bac de résine','À confirmer','Bac amovible pour résine photopolymérisable.'],
