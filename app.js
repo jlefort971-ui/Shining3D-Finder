@@ -1457,4 +1457,113 @@ if ('serviceWorker' in navigator) {
   }).observe(cards, {childList:true,subtree:true});
   enhance();
 })();
+/* SHINING3D Finder - extension a coller UNE SEULE FOIS a la fin de app.js.
+   Conserve le catalogue, les images, les correspondances IPG et les fiches imprimantes. */
+(() => {
+  const accessoryTab = 'Accessoires 3D';
+  if (!tabs.some(t => t[0] === accessoryTab)) tabs.push([accessoryTab, '🧰']);
+  // Les références non vérifiées restent explicitement à confirmer.
+  const accessories = [
+    ['AccuFab-Aris','Bac de résine','À confirmer','Bac amovible pour résine photopolymérisable.'],
+    ['AccuFab-Aris','Plateau de fabrication','À confirmer','Plateau amovible de l’imprimante.'],
+    ['AccuFab-Aris','Écran LCD de remplacement','À confirmer','Écran à remplacement rapide ; vérifier la version.'],
+    ['AccuFab-Aris','Film de bac','À confirmer','Film de fond de bac ; vérifier la version.'],
+    ['AccuFab-F1','Bac FDAC1','FDAC1','Bac standard NFC ; capacité 300 à 600 ml.'],
+    ['AccuFab-F1','Bac FDAC1 HyperClear','FDAC1 HyperClear','Variante de bac avec film HyperClear ; 300 à 600 ml.'],
+    ['AccuFab-F1','Kit de remplacement de film FDAC1','À confirmer','Film compatible avec la version exacte du bac FDAC1.'],
+    ['AccuFab-F1','Plateau de fabrication','À confirmer','Plateau amovible ; contrôler la référence fabricant.'],
+    ['AccuFab-CEL','Bac LAC1 grand format','LAC1','Bac NFC, 625 à 1100 ml selon documentation support.'],
+    ['AccuFab-CEL','Bac LAC2 petit format','LAC2','Bac petit format, 200 à 350 ml ; sans NFC.'],
+    ['AccuFab-CEL','Plateau céramique grand format','À confirmer','Plateau 192 × 120 mm.'],
+    ['AccuFab-CEL','Plateau céramique petit format','À confirmer','Plateau 70 × 70 mm.'],
+    ['AccuFab-CEL','Kit de remplacement de film','À confirmer','Pour bac LAC1 ou LAC2 : vérifier le format.'],
+    ['AccuFab-CEL','Protection écran LCD','À confirmer','Film de protection de l’écran LCD.'],
+    ['AccuFab-CEL','Écran LCD de remplacement','À confirmer','Vérifier la version matérielle avant commande.'],
+    ['Ceramix Nano','Capsule LumiCera','Selon teinte','Consommable en capsule ; disponibilité et marquage CE à vérifier selon pays.'],
+    ['Ceramix Nano','Capsule SAREMCO CROWNTEC','Selon teinte','Matériau en format capsule dédié, selon disponibilité.'],
+    ['Ceramix Nano','Module de finition esthétique','À confirmer','Module optionnel de finition sans oxygène.'],
+    ['Ceramix Nano','Batterie externe compatible','À confirmer','Alimentation nomade ; vérifier les spécifications requises.']
+  ];
+  const support = 'https://support.shining3ddental.com/en/support/solutions';
+  accessories.forEach(([machine,name,ref,description]) => {
+    add(accessoryTab, name, ref, description + ' | Machine : ' + machine, '', machine);
+  });
+  const detailData = {
+    'Aoralscan Elite filaire': ['Scanner intraoral filaire avec photogrammétrie intraorale (IPG).','Empreintes dentaires, restaurations et flux implantaires All-on-X avec scanbodies codés.','Contrôler la plateforme IPG, les embouts et la configuration logicielle.', 'https://www.shining3ddental.com/fr/scanner-intra-oral'],
+    'Aoralscan Elite Wireless': ['Scanner sans fil associant empreinte intraorale et photogrammétrie IPG.','Flux courants, arcades complètes et implants All-on-X.','Connexion sans fil ; kits IPG selon pilier MUA.', 'https://www.shining3ddental.com/fr/scanner-intra-oral/aoralscan-elite-wireless'],
+    'Aoralscan 3 filaire': ['Scanner intraoral filaire polyvalent.','Couronnes, bridges, implants, orthodontie et empreintes numériques.','Outils de scan intelligent et de contrôle des marges ; pas de fonction IPG annoncée.', 'https://www.shining3ddental.com/fr/scanner-intra-oral'],
+    'Aoralscan 3 Wireless': ['Scanner intraoral sans fil avec Wi-Fi 6.','Restaurations, implantologie, orthodontie et arcades complètes.','Jusqu’à 2 h de scan par batterie selon fabricant ; 3 batteries fournies.', 'https://www.shining3ddental.com/fr/scanner-intra-oral/aoralscan-3-wireless'],
+    'Aoralscan Elf': ['Scanner intraoral compact de 106 g (sans câble), USB-C.','Empreintes courantes et analyse de l’occlusion.','IntelliBite, visualisation de plaque ; embouts 19 × 14, 16 × 12 et 12 × 9 mm.', 'https://www.shining3ddental.com/fr/scanner-intra-oral/aoralscan-elf'],
+    'Aoralscan Elite Wireless Neo': ['Scanner intraoral sans fil de la gamme Elite.','Empreintes dentaires ; fonctionnalités exactes selon configuration.','Spécifications et activation IPG à confirmer auprès du fabricant.', support],
+    'AutoScan DS-EX Pro (H)': ['Scanner de laboratoire pour modèles, dies et empreintes.','Numérisation de modèles dentaires, préparations et flux prothétiques.','Version H : caractéristiques exactes à vérifier sur sa notice dédiée ; ne pas confondre avec DS-EX Pro S.', 'https://support.shining3ddental.com/en/support/solutions/60000322542'],
+    'AutoScan DS-EX Pro (C)': ['Scanner de laboratoire pour numérisation de modèles dentaires.','Flux de conception prothétique et numérisation d’éléments de laboratoire.','Version C : caractéristiques exactes à vérifier sur sa notice dédiée.', 'https://support.shining3ddental.com/en/support/solutions/60000322542']
+  };
+  const resinDetails = {
+    DM12:'Résine de modèle dentaire ; applications de modèles de travail et de restauration.',
+    DM03:'Résine de modèle dentaire ; indication précise à confirmer selon fiche matériau.',
+    DM01:'Résine de modèle dentaire ; vérifier le profil de fabrication et le post-traitement.',
+    RM11:'Résine pour modèles ; propriétés et indications exactes à confirmer dans la fiche matériau.',
+    DC12:'Résine calcinable de type cire pour coulée d’armatures, couronnes et bridges.',
+    OD02:'Résine de modèle orthodontique résistante à la chaleur, destinée notamment au thermoformage.',
+    SG01:'Résine rigide et translucide pour guides chirurgicaux ; respecter lavage et polymérisation validés.',
+    TN11:'Résine pour couronnes et bridges ; vérifier teinte, indication et durée d’utilisation clinique autorisée.',
+    'Saremco Crowntec':'Matériau de restauration ; indications et compatibilité imprimante à vérifier dans les instructions SAREMCO.',
+    CB12:'Résine de couronnes semi-permanentes ; faible absorption d’eau et bonne résistance à la flexion selon fabricant.',
+    'DT02-LRP':'Variante de résine DT02 pour prothèse ; usage exact du suffixe LRP à confirmer.',
+    'DT02-LT':'Variante de résine DT02 pour prothèse ; usage exact du suffixe LT à confirmer.',
+    'DT02-OR':'Variante de résine DT02 pour prothèse ; usage exact du suffixe OR à confirmer.'
+  };
+  for (const [name, description] of Object.entries(resinDetails)) {
+    detailData[name] = [description,'Utilisation : '+ (items.find(p=>p.section==='Résines' && p.name===name)?.usage || 'Selon indication'), 'Compatibilité machine/résine et protocole de post-traitement à valider dans AccuWare et la documentation fabricant.', name==='Saremco Crowntec' ? support : 'https://www.shining3ddental.com/fr/materiaux/resines-shining-dent'];
+  }
+  const css = document.createElement('style');
+  css.textContent = `
+  .finder-more{margin-top:12px;background:#146ab5;color:#fff;border:0;border-radius:9px;padding:10px 14px;cursor:pointer;font-weight:650}
+  .finder-more:focus-visible,.finder-zoom:focus-visible{outline:3px solid orange;outline-offset:2px}
+  .finder-dialog{border:0;border-radius:15px;max-width:min(720px,94vw);width:100%;max-height:90vh;padding:0;background:#fff;color:#202b38;box-shadow:0 15px 45px #0006}
+  .finder-dialog::backdrop{background:#101b2dcc}
+  .finder-dialog>div{padding:20px;max-height:85vh;overflow:auto}
+  .finder-dialog h2{margin-top:0}.finder-dialog p{line-height:1.55}
+  .finder-dialog a{color:#075da8;overflow-wrap:anywhere}
+  .finder-dialog img{display:block;max-width:100%;max-height:70vh;object-fit:contain;margin:auto}
+  .finder-close{float:right;padding:8px 12px;border-radius:8px;border:1px solid #999;background:white;cursor:pointer}
+  .finder-zoom{cursor:zoom-in;border:0;background:transparent;padding:0;display:block;width:100%}
+  .finder-zoom img{width:100%;height:auto}
+  `;
+  document.head.appendChild(css);
+  const dlg = document.createElement('dialog'); dlg.className='finder-dialog'; document.body.appendChild(dlg);
+  const escapeHTML = v => String(v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function show(content) {
+    dlg.innerHTML='<div><button type="button" class="finder-close">✕ Fermer</button>'+content+'</div>';
+    dlg.querySelector('.finder-close').addEventListener('click',()=>dlg.close());
+    dlg.showModal();
+  }
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+  const cards = document.getElementById('cards');
+  if(!cards) return;
+  let pending=false;
+  function enhance(){
+    pending=false;
+    cards.querySelectorAll('.card').forEach(card=>{
+      const title=card.querySelector('h3')?.textContent.trim();
+      const body=card.querySelector('.body');
+      if(!title||!body)return;
+      if(detailData[title] && !card.querySelector('.finder-more')){
+        const btn=document.createElement('button');btn.type='button';btn.className='finder-more';btn.textContent='Voir le descriptif';
+        btn.addEventListener('click',()=>{
+          const [desc,uses,note,link]=detailData[title];
+          show(`<h2>${escapeHTML(title)}</h2><p>${escapeHTML(desc)}</p><h3>Applications</h3><p>${escapeHTML(uses)}</p><h3>À savoir</h3><p>${escapeHTML(note)}</p><p><a href="${escapeHTML(link)}" target="_blank" rel="noopener noreferrer">Documentation fabricant ↗</a></p>`);
+        });body.appendChild(btn);
+      }
+      if(section==='Cart' && !card.querySelector('.finder-zoom')){
+        const img=card.querySelector('.visual img');
+        if(img){const btn=document.createElement('button');btn.type='button';btn.className='finder-zoom';btn.setAttribute('aria-label','Agrandir la photo de '+title);
+          img.replaceWith(btn);btn.appendChild(img);btn.addEventListener('click',()=>show(`<h2>${escapeHTML(title)}</h2><img src="${escapeHTML(img.getAttribute('src'))}" alt="${escapeHTML(title)}">`));}
+      }
+    });
+  }
+  new MutationObserver(()=>{if(!pending){pending=true;queueMicrotask(enhance)}}).observe(cards,{childList:true,subtree:true});
+  enhance();
+  // Les accessoires utilisent déjà la barre de recherche globale (#search) et le filtre match() existant.
+})();
 
