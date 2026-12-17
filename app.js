@@ -400,8 +400,8 @@ add(
 add(
   'Impression 3D',
   'Ceramix Nano',
-  'À confirmer',
-  'Équipement du flux céramique. Catégorie exacte à confirmer.',
+  'Pas de ref',
+  'Équipement chaireside.',
   'assets/ceramix nano.jpg'
 );
 
@@ -539,7 +539,7 @@ function addResin(
     'Résines',
     name,
     ref,
-    'Résine SHINING 3D. Vérifier les indications et paramètres fabricant.',
+    'Résine SHINING 3D.',
     image,
     usage
   );
@@ -575,7 +575,7 @@ addResin(
   'RM11',
   'M00005047',
   'Modèles',
-  'assets/RM11.png'
+  'assets/RM11.jpg'
 );
 
 
@@ -599,7 +599,7 @@ addResin(
   'OD02',
   'M00002465',
   'Modèles orthodontiques',
-  'assets/OD02.png'
+  'assets/OD02.jpg'
 );
 
 
@@ -611,7 +611,7 @@ addResin(
   'SG01',
   'M00002406',
   'Guides chirurgicaux',
-  'assets/SG01.png'
+  'assets/SG01.jpg'
 );
 
 
@@ -623,14 +623,21 @@ addResin(
   'TN11',
   'Selon teinte',
   'Provisoires et restaurations',
-  'assets/TN11.png'
+  'assets/TR01.jpg'
+);
+
+addResin(
+  'Saremco Crowntec',
+  'A1, A2, A3, A3.5, B1, Snow White',
+  'inlay,Onlay Définitif et Couronne Provisoires',
+  'assets/caremco crowntec.jpg'
 );
 
 addResin(
   'CB12',
   'Selon teinte',
   'Provisoires et restaurations',
-  'assets/CB12.png'
+  'assets/CB12.jpg'
 );
 
 
@@ -642,7 +649,7 @@ addResin(
   'DT02-LRP',
   'M00004722',
   'Prothèses amovibles',
-  'assets/DT02.jpgg'
+  'assets/DT02.jpg'
 );
 
 addResin(
