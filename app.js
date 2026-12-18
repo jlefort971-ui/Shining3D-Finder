@@ -1,6 +1,6 @@
 // SHINING3D FINDER - catalogue repare
 'use strict';
-const tabs=[['Caméras IOS','assets/Logo-elite.png'],['Kits IPG','assets/Logo-kit.png'],['Impression 3D','assets/logo-imprimante.'],['MetiSmile','assets/Logo-meti.png'],['Cart','assets/logo-ordinateur.'],['Scanners labo','assets/Logo-Autoscan.png'],['Post-traitement','assets/Logo-poste-traitement.png'],['Résines','assets/Logo-resines.png']];
+const tabs=[['Caméras IOS','assets/Logo-elite.png'],['Kits IPG','assets/Logo-kit.png'],['Impression 3D','assets/logo-print.png.'],['MetiSmile','assets/Logo-meti.png'],['Cart','assets/logo-emotion.png.'],['Scanners labo','assets/Logo-Autoscan.png'],['Post-traitement','assets/Logo-poste-traitement.png'],['Résines','assets/Logo-resines.png']];
 const items=[];const resins=[];
 function add(section,name,ref,desc,image='',usage=''){items.push({section,name,ref,desc,image,usage});}
 function addResin(name,ref,usage,image){resins.push([name,usage]);add('Résines',name,ref,'Résine SHINING 3D.',image,usage);}
