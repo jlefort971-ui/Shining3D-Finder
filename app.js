@@ -1384,7 +1384,12 @@ if ('serviceWorker' in navigator) {
       dimensions: '87 × 131 × 275,5 mm', poids: '2 kg', plateau: 'Pas de plateau classique : jusqu’à 3 couronnes par capsule ; bridge jusqu’à 38 mm selon indication.',
       technologie: 'APS, 405 nm', precision: 'Selon protocole et matériau', couches: '50 à 100 µm',
       fonctions: 'Capsules pré-dosées, impression d’une couronne en 8 à 11 min et polymérisation intégrée en 3 min selon cas.',
-      applications: ['Couronnes provisoires', 'Facettes'définitive, 'Inlays / onlays'definitif, 'Bridges courts selon indication'],
+     applications: [
+  'Couronnes provisoires',
+  'Facettes définitives',
+  'Inlays / onlays définitifs',
+  'Bridges courts selon indication'
+],
       resines: 'Système à capsules : LumiCera et SAREMCO CROWNTEC selon disponibilité, indication et autorisation réglementaire locale. Les flacons classiques du catalogue ne sont pas interchangeables avec les capsules.',
       doc: 'https://www.shining3ddental.com/fr/imprimante-3d-dentaire/ceramix-nano'
     }
@@ -1489,7 +1494,12 @@ if ('serviceWorker' in navigator) {
     add(accessoryTab, name, ref, description + ' | Machine : ' + machine, '', machine);
   });
   const detailData = {
-    'Aoralscan Elite filaire': ['Scanner intraoral filaire avec photogrammétrie intraorale (IPG).','Empreintes dentaires, restaurations et flux implantaires All-on-X avec scanbodies codés.','Contrôler la plateforme IPG, les embouts et la configuration logicielle.', 'https://www.shining3ddental.com/fr/scanner-intra-oral'],
+    'Aoralscan Elite filaire': [
+  'Scanner intraoral filaire avec photogrammétrie intraorale (IPG).',
+  'Empreintes dentaires, restaurations et flux implantaires All-on-X avec scanbodies codés.',
+  'Contrôler la plateforme IPG, les embouts et la configuration logicielle.',
+  'https://www.shining3ddental.com/fr/scanner-intra-oral'
+],
     'Aoralscan Elite Wireless': ['Scanner sans fil associant empreinte intraorale et photogrammétrie IPG.','Flux courants, arcades complètes et implants All-on-X.','Connexion sans fil ; kits IPG selon pilier MUA.', 'https://www.shining3ddental.com/fr/scanner-intra-oral/aoralscan-elite-wireless'],
     'Aoralscan 3 filaire': ['Scanner intraoral filaire polyvalent.','Couronnes, bridges, implants, orthodontie et empreintes numériques.','Outils de scan intelligent et de contrôle des marges ; pas de fonction IPG annoncée.', 'https://www.shining3ddental.com/fr/scanner-intra-oral'],
     'Aoralscan 3 Wireless': ['Scanner intraoral sans fil avec Wi-Fi 6.','Restaurations, implantologie, orthodontie et arcades complètes.','Jusqu’à 2 h de scan par batterie selon fabricant ; 3 batteries fournies.', 'https://www.shining3ddental.com/fr/scanner-intra-oral/aoralscan-3-wireless'],
@@ -1514,7 +1524,7 @@ if ('serviceWorker' in navigator) {
     'DT02-OR':'Variante de résine DT02 pour prothèse ; usage exact du suffixe OR à confirmer.'
   };
   for (const [name, description] of Object.entries(resinDetails)) {
-    detailData[name] = [description,'Utilisation : '+ (items.find(p=>p.section==='Résines' && p.name===name)?.usage || 'Selon indication'), 'Compatibilité machine/résine et protocole de post-traitement à valider dans AccuWare et la documentation fabricant.', name==='Saremco Crowntec' ? support : 'https://www.shining3ddental.com/fr/materiaux/resines-shining-dent'];
+    detailData[name] = description,'Utilisation : '+ ...(items.find(p=>p.section==='Résines' && p.name===name)?.usage || 'Selon indication'), 'Compatibilité machine/résine et protocole de post-traitement à valider dans AccuWare et la documentation fabricant.', name==='Saremco Crowntec' ? support : 'https://www.shining3ddental.com/fr/materiaux/resines-shining-dent'];
   }
   const css = document.createElement('style');
   css.textContent = `
