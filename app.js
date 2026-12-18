@@ -193,7 +193,7 @@ XIVE|D48-G
 ZimVie|D48-A
 Zirkonzahn|D48-G`;
 const ipgCompatibilities=ipgRows.trim().split('\n').map(row=>{const [marque,kit]=row.split('|');return {marque,kit,referenceKit:kitRefs[kit],referenceVis:screwRefs[kit]};});
-for(const c of ipgCompatibilities)add('Kits IPG',c.marque+' | Kit '+c.kit,c.referenceKit,'Kit : '+c.kit+' | Réf. vis : '+c.referenceVis+' (lot de 9). Contrôler la plateforme et la référence du pilier MUA avant commande.','assets/kit-ipg.png');
+for(const c of ipgCompatibilities)add('Kits IPG',c.marque+' | Kit '+c.kit,c.referenceKit,'Kit : '+c.kit+' | Réf. vis détachables : '+c.referenceVis+' (lot de 9). Contrôler la plateforme et la référence du pilier MUA avant commande.','assets/kit-ipg.png');
 
 let section='Kits IPG',query='',uses=new Set();
 const $=id=>document.getElementById(id);
