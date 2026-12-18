@@ -61,7 +61,7 @@ DC12|M00002467|Coulée et armatures|assets/DC12.jpg
 OD02|M00002465|Modèles orthodontiques|assets/OD02.jpg
 SG01|M00002406|Guides chirurgicaux|assets/SG01.jpg
 TN11|Selon teinte|Provisoires et restaurations|assets/TR01.jpg
-Saremco Crowntec|A1, A2, A3, A3.5, B1, Snow White|assets/caremco crowntec.jpg
+Saremco Crowntec|A1, A2, A3, A3.5, B1, Snow White| assets/caremco crowntec.jpg
 CB12|A1/A2/A3/A3.5/B1/B2/B3|Provisoires et restaurations|assets/CB12.png
 DT02-LRP|M00004722|Prothèses amovibles|assets/DT02.jpg
 DT02-LT|M00004723|Prothèses amovibles|assets/DT02.jpg
