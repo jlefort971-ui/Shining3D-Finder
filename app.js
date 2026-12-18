@@ -327,14 +327,7 @@ const detailData = {
   'AutoScan DS-EX Pro (C)': [
     'Scanner de laboratoire.',
     'Numérisation de modèles dentaires.',
-    `Caractéristiques techniques :
-
-• Deux caméras 2.4MP
-• Précision annoncée de 10 µm
-• Scan des modèles, dies et empreintes
-• Scan des textures couleur
-• Scan d'articulateurs statique et dynamique
-• Ne prend pas en charge le workflow Post & Core`,
+    `• Deux caméras 2.4MP• Précision annoncée de 10 µm• Scan des modèles, dies et empreintes• Scan des textures couleur• Scan d'articulateurs statique et dynamique• Ne prend pas en charge le workflow Post & Core`,
     'https://support.shining3ddental.com/en/support/solutions'
   ],
   'FabWash': [
