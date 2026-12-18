@@ -224,20 +224,130 @@ const printerSpecs={
 'AccuFab-CEL':{description:'Imprimante LCD polyvalente pour cabinet et laboratoire.',dimensions:'360 × 360 × 530 mm',poids:'22 kg',plateau:'Petit : 70 × 70 × 180 mm ; grand : 192 × 120 × 180 mm',technologie:'LCD / CPL, 405 nm',precision:'35 µm',couches:'50 à 100 µm',fonctions:'Contrôle température et humidité, USB / Wi-Fi / Ethernet.',applications:['Modèles et orthodontie','Guides chirurgicaux','Couronnes et bridges','Gouttières','Prothèses amovibles'],resines:'Gamme SHINING Dent et partenaires selon profils validés.',doc:'https://www.shining3ddental.com/fr/imprimante-3d-dentaire/accufab-cel'},
 'Ceramix Nano':{description:'Micro-imprimante à capsules pour restaurations au fauteuil.',dimensions:'87 × 131 × 275,5 mm',poids:'2 kg',plateau:'Jusqu’à 3 couronnes par capsule ; bridge jusqu’à 38 mm selon indication.',technologie:'APS, 405 nm',precision:'Selon protocole et matériau',couches:'50 à 100 µm',fonctions:'Capsules pré-dosées, polymérisation intégrée.',applications:['Couronnes provisoires','Facettes définitives','Inlays / onlays définitifs','Bridges courts selon indication'],resines:'Capsules LumiCera et SAREMCO CROWNTEC selon indication et disponibilité ; flacons classiques non interchangeables.',doc:'https://www.shining3ddental.com/fr/imprimante-3d-dentaire/ceramix-nano'}
 };
-// 8. DESCRIPTIFS CAMÉRAS ET SCANNERS
-const detailData={
-'Aoralscan Elite filaire':['Scanner intraoral filaire avec photogrammétrie IPG.','Empreintes dentaires et flux implantaires All-on-X.','Contrôler les kits IPG et la configuration logicielle.','https://www.shining3ddental.com/fr/scanner-intra-oral'],
-'Aoralscan Elite Wireless':['Scanner intraoral sans fil avec IPG.','Empreintes et implants All-on-X.','Vérifier les kits selon le pilier MUA.','https://www.shining3ddental.com/fr/scanner-intra-oral/aoralscan-elite-wireless'],
-'Aoralscan 3 filaire':['Scanner intraoral filaire.','Couronnes, bridges, implants et orthodontie.','Pas de fonction IPG annoncée.','https://www.shining3ddental.com/fr/scanner-intra-oral'],
-'Aoralscan 3 Wireless':['Scanner intraoral sans fil.','Restaurations, implantologie et orthodontie.','Vérifier les spécifications fabricant.','https://www.shining3ddental.com/fr/scanner-intra-oral/aoralscan-3-wireless'],
-'Aoralscan Elf':['Scanner intraoral compact USB-C.','Empreintes et occlusion.','Vérifier les embouts compatibles.','https://www.shining3ddental.com/fr/scanner-intra-oral/aoralscan-elf'],
-'Aoralscan Elite Wireless Neo':['Scanner intraoral sans fil de la gamme Elite.','Empreintes dentaires.','Fonctionnalités IPG selon configuration à confirmer.','https://support.shining3ddental.com/en/support/solutions'],
-'AutoScan DS-EX Pro (H)':['Scanner de laboratoire.','Modèles et dies.','Vérifier la notice de la version H.','https://support.shining3ddental.com/en/support/solutions/60000322542'],
-'AutoScan DS-EX Pro (C)':['Scanner de laboratoire.','Numérisation de modèles.','Vérifier la notice de la version C.','https://support.shining3ddental.com/en/support/solutions/60000322542']
+// ======================================================
+// 8. DESCRIPTIFS CAMÉRAS, SCANNERS ET POST-TRAITEMENT
+// ======================================================
+
+const detailData = {
+
+  // CAMÉRAS INTRAORALES
+
+  'Aoralscan Elite filaire': [
+    'Scanner intraoral filaire avec photogrammétrie IPG.',
+    'Empreintes dentaires et flux implantaires All-on-X.',
+    'Contrôler les kits IPG et la configuration logicielle.',
+    'https://www.shining3ddental.com/fr/scanner-intra-oral'
+  ],
+
+  'Aoralscan Elite Wireless': [
+    'Scanner intraoral sans fil avec IPG.',
+    'Empreintes et implants All-on-X.',
+    'Vérifier les kits selon le pilier MUA.',
+    'https://www.shining3ddental.com/fr/scanner-intra-oral/aoralscan-elite-wireless'
+  ],
+
+  'Aoralscan 3 filaire': [
+    'Scanner intraoral filaire.',
+    'Couronnes, bridges, implants et orthodontie.',
+    'Pas de fonction IPG annoncée.',
+    'https://www.shining3ddental.com/fr/scanner-intra-oral'
+  ],
+
+  'Aoralscan 3 Wireless': [
+    'Scanner intraoral sans fil.',
+    'Restaurations, implantologie et orthodontie.',
+    'Vérifier les spécifications fabricant.',
+    'https://www.shining3ddental.com/fr/scanner-intra-oral/aoralscan-3-wireless'
+  ],
+
+  'Aoralscan Elf': [
+    'Scanner intraoral compact USB-C.',
+    'Empreintes et occlusion.',
+    'Vérifier les embouts compatibles.',
+    'https://www.shining3ddental.com/fr/scanner-intra-oral/aoralscan-elf'
+  ],
+
+  'Aoralscan Elite Wireless Neo': [
+    'Scanner intraoral sans fil de la gamme Elite.',
+    'Empreintes dentaires.',
+    'Fonctionnalités IPG selon configuration à confirmer.',
+    'https://support.shining3ddental.com/en/support/solutions'
+  ],
+
+  // SCANNERS DE LABORATOIRE
+
+  'AutoScan DS-EX Pro (H)': [
+    'Scanner de laboratoire.',
+    'Numérisation de modèles et dies.',
+    'Vérifier la notice de la version H.',
+    'https://support.shining3ddental.com/en/support/solutions'
+  ],
+
+  'AutoScan DS-EX Pro (C)': [
+    'Scanner de laboratoire.',
+    'Numérisation de modèles dentaires.',
+    'Vérifier la notice de la version C.',
+    'https://support.shining3ddental.com/en/support/solutions'
+  ],
+
+  // ====================================================
+  // POST-TRAITEMENT
+  // ====================================================
+
+  // FABWASH
+
+  'FabWash': [
+    'Station automatisée de lavage des impressions 3D dentaires.',
+
+    'Nettoyage des pièces imprimées afin d’éliminer la résine non polymérisée avant la post-polymérisation.',
+
+    'Utiliser les solvants compatibles et respecter les durées de lavage recommandées pour chaque résine.',
+
+    'https://support.shining3ddental.com/en/support/solutions'
+  ],
+
+  // FABCURE 2
+
+  'FabCure 2': [
+    'Station de post-polymérisation UV pour les impressions 3D dentaires.',
+
+    'Post-polymérisation des modèles, guides chirurgicaux, gouttières et autres pièces selon les matériaux compatibles.',
+
+    'Permet de finaliser la polymérisation après lavage et séchage. Respecter les programmes validés pour chaque résine.',
+
+    'https://support.shining3ddental.com/en/support/solutions'
+  ],
+
+  // FABCURE N2
+
+  'FabCure N2': [
+    'Station de post-polymérisation sous atmosphère d’azote.',
+
+    'Post-polymérisation des restaurations dentaires et autres résines compatibles.',
+
+    'L’atmosphère sous azote contribue à limiter l’inhibition de polymérisation par l’oxygène en surface. Respecter les programmes validés par le fabricant.',
+
+    'https://support.shining3ddental.com/en/support/solutions'
+  ]
+
 };
 // 9. DESCRIPTIFS RÉSINES
 const resinDetails={DM12:'Résine pour modèles dentaires.',DM03:'Résine pour modèles dentaires.',DM01:'Résine pour modèles dentaires.',RM11:'Résine pour modèles.',DC12:'Résine pour coulée et armatures.',OD02:'Résine pour modèles orthodontiques.',SG01:'Résine pour guides chirurgicaux.',TN11:'Résine pour provisoires et restaurations.','Saremco Crowntec':'Matériau de restauration selon indications SAREMCO.',CB12:'Résine pour provisoires et restaurations.','DT02-LRP':'Résine pour prothèses amovibles, variante LRP.','DT02-LT':'Résine pour prothèses amovibles, variante LT.','DT02-OR':'Résine pour prothèses amovibles, variante OR.'};
-for(const [name,desc] of Object.entries(resinDetails)){const product=items.find(p=>p.section==='Résines'&&p.name===name);detailData[name]=[desc,'Utilisation : '+(product?.usage||'Selon indication'),'Valider compatibilité machine/résine et post-traitement.','https://support.shining3ddental.com/en/support/solutions'];}
+for (const [name, desc] of Object.entries(resinDetails)) {
+
+  const product = items.find(
+    p => p.section === 'Résines' && p.name === name
+  );
+
+  detailData[name] = [
+    desc,
+    'Utilisation : ' + (product?.usage || 'Selon indication'),
+    'Valider la compatibilité machine/résine et le post-traitement.',
+    'https://support.shining3ddental.com/en/support/solutions'
+  ];
+
+}
+{const product=items.find(p=>p.section==='Résines'&&p.name===name);detailData[name]=[desc,'Utilisation : '+(product?.usage||'Selon indication'),'Valider compatibilité machine/résine et post-traitement.','https://support.shining3ddental.com/en/support/solutions'];}
 const style=document.createElement('style');style.textContent=`.menu-logo{width:38px;height:38px;object-fit:contain}.finder-more{margin-top:12px;background:#008cde;color:white;border:0;border-radius:9px;padding:10px 14px;cursor:pointer}.finder-dialog{border:0;border-radius:15px;max-width:min(720px,94vw);width:100%;max-height:90vh;padding:0;background:#fff;color:#202b38}.finder-dialog::backdrop{background:#101b2dcc}.finder-dialog>div{padding:20px;max-height:85vh;overflow:auto}.finder-dialog p{line-height:1.5}.finder-dialog a{color:#075da8;overflow-wrap:anywhere}.finder-dialog img{max-width:100%;max-height:70vh;object-fit:contain}.finder-close{float:right;padding:8px 12px;border-radius:8px;border:1px solid #999;background:#fff;cursor:pointer}.finder-zoom{cursor:zoom-in;border:0;background:transparent;padding:0;display:block;width:100%}`;document.head.appendChild(style);
 const dialog=document.createElement('dialog');dialog.className='finder-dialog';document.body.appendChild(dialog);
 function show(content){dialog.innerHTML='<div><button type="button" class="finder-close">✕ Fermer</button>'+content+'</div>';dialog.querySelector('.finder-close').onclick=()=>dialog.close();if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}
@@ -293,7 +403,13 @@ function renderMetismileModules() {
 
   const container = document.createElement('div');
   container.className = 'metismile-modules';
-  $('options').appendChild(container);
+  // Supprimer les anciens sous-onglets avant chaque affichage
+document.querySelectorAll('.metismile-modules').forEach(element => {
+  element.remove();
+});
+
+// Placer les sous-onglets après les fiches produits
+$('cards').after(container);
 
   function displayModule() {
     const module = metismileModules[activeMetismileModule];
