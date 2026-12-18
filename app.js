@@ -350,6 +350,26 @@ const detailData = {
   ]
 };
 
+// Dimensions constructeur des equipements de post-traitement.
+// Format : largeur x profondeur x hauteur.
+const postTreatmentDimensions = {
+  'FabWash': {
+    dimensions: '340 × 303 × 450 mm',
+    poids: '15 kg',
+    complement: 'Hauteur avec couvercle ouvert : 750 mm. Taille maximale des pièces : 199 × 124 × 180 mm.'
+  },
+  'FabCure 2': {
+    dimensions: '290 × 290 × 367,5 mm',
+    poids: '10,5 kg',
+    complement: 'Volume de polymérisation : diamètre 210 mm × hauteur 180 mm.'
+  },
+  'FabCure N2': {
+    dimensions: '346 × 307 × 308 mm',
+    poids: '15,5 kg',
+    complement: 'Plateau tournant : diamètre 150 mm. Hauteur maximale des pièces : 72 mm.'
+  }
+};
+
 const resinDetails = {
   DM12:'Résine pour modèles dentaires.',
   DM03:'Résine pour modèles dentaires.',
@@ -492,7 +512,14 @@ function openDetails(name) {
   }
   const d = detailData[name];
   if (d) {
+    const machine = postTreatmentDimensions[name];
+    const dimensionsHTML = machine ? `
+      <h3>Dimensions et encombrement</h3>
+      <p><strong>Dimensions (L × P × H) :</strong> ${esc(machine.dimensions)}</p>
+      <p><strong>Poids :</strong> ${esc(machine.poids)}</p>
+      <p>${esc(machine.complement)}</p>` : '';
     show(`<h2>${esc(name)}</h2><p>${esc(d[0])}</p>
+      ${dimensionsHTML}
       <h3>Applications</h3><p>${esc(d[1])}</p>
       <h3>À savoir</h3><p>${esc(d[2])}</p>
       <a href="${esc(d[3])}" target="_blank" rel="noopener noreferrer">Documentation fabricant ↗</a>`);
