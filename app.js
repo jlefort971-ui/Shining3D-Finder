@@ -320,14 +320,23 @@ const detailData = {
   ],
   'AutoScan DS-EX Pro (H)': [
     'Scanner de laboratoire.',
-    'Numérisation de modèles et dies.',
-    'Vérifier la notice de la version H.',
+    'Privilégie la haute précision.',
+    '- Deux caméras 5 MP.
+- Précision annoncée de 8 µm.
+- Scan des faux-moignons (Post & Core).
+- Mode HDR pour les matériaux translucides.
+- Adapté aux travaux implantaires exigeants.',
     'https://support.shining3ddental.com/en/support/solutions'
   ],
   'AutoScan DS-EX Pro (C)': [
     'Scanner de laboratoire.',
-    'Numérisation de modèles dentaires.',
-    'Vérifier la notice de la version C.',
+    'Privilégie la vitesse de numérisation.',
+    '- Deux caméras 2,4 MP.
+- Précision annoncée de 10 µm.
+- Scan des modèles, dies et empreintes.
+- Scan des textures couleur.
+- Scan d'articulateurs statique et dynamique.
+- Ne prend pas en charge le workflow Post & Core.',
     'https://support.shining3ddental.com/en/support/solutions'
   ],
   'FabWash': [
