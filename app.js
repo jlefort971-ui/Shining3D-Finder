@@ -6,9 +6,9 @@ const tabs = [
   ['Kits IPG', 'assets/Logo-kit.png'],
   ['Impression 3D', 'assets/logo-print.png'],
   ['MetiSmile', 'assets/Logo-meti.png'],
-  ['Cart', 'assets/logo-ordinateur.png'],
+  ['Cart', 'assets/logo-emotion.png'],
   ['Scanners labo', 'assets/Logo-Autoscan.png'],
-  ['Post-traitement', 'assets/logo-emotion.png'],
+  ['Post-traitement', 'assets/Logo-poste-traitement.png'],
   ['Résines', 'assets/Logo-resines.png']
 ];
 
