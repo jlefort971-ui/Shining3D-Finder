@@ -29,7 +29,7 @@ Caméras IOS|Aoralscan Elite filaire|À confirmer|Scanner intraoral avec photogr
 Caméras IOS|Aoralscan Elite Wireless Neo|C011695|Scanner intraoral sans fil. Configuration IPG à vérifier.|assets/neo.png
 Caméras IOS|Aoralscan 3 filaire|C3143|Scanner intraoral filaire.|assets/aoral 3.png
 Caméras IOS|Aoralscan 3 Wireless|C6267|Scanner intraoral sans fil.|assets/aoral 3.png
-Impression 3D|AccuFab-Aris|C011740|Imprimante 3D dentaire.|assets/accufab aris.jpg
+Impression 3D|AccuFab-Aris|C011740|Imprimante 3D dentaire.|assets/accufab aris.png
 Impression 3D|AccuFab-F1|C010350|Imprimante 3D dentaire.|assets/accufab-f1.png
 Impression 3D|AccuFab-CEL|C8910|Imprimante 3D dentaire.|assets/accufab cell.jpg
 Impression 3D|Ceramix Nano|Pas de ref|Équipement chaireside.|assets/ceramix nano.jpg
