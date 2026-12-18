@@ -1,9 +1,22 @@
 // SHINING3D FINDER - catalogue repare
 'use strict';
-const tabs=[['Caméras IOS','assets/Logo-elite.png'],['Kits IPG','assets/Logo-kit.png'],['Impression 3D','assets/logo-print.png'],['MetiSmile','assets/Logo-meti.png'],['Cart','assets/logo-emotion.png'],['Scanners labo','assets/Logo-Autoscan.png'],['Post-traitement','assets/Logo-poste-traitement.png'],['Résines','assets/Logo-resines.png']];
+// 1. MENU PRINCIPAL : LES HUIT SECTIONS
+const tabs = [
+  ['Caméras IOS', 'assets/Logo-elite.png'],
+  ['Kits IPG', 'assets/Logo-kit.png'],
+  ['Impression 3D', 'assets/logo-imprimante.png'],
+  ['MetiSmile', 'assets/Logo-meti.png'],
+  ['Cart', 'assets/logo-ordinateur.png'],
+  ['Scanners labo', 'assets/Logo-Autoscan.png'],
+  ['Post-traitement', 'assets/Logo-poste-traitement.png'],
+  ['Résines', 'assets/Logo-resines.png']
+];
+
+// 2. CATALOGUE ET RÉSINES
 const items=[];const resins=[];
 function add(section,name,ref,desc,image='',usage=''){items.push({section,name,ref,desc,image,usage});}
 function addResin(name,ref,usage,image){resins.push([name,usage]);add('Résines',name,ref,'Résine SHINING 3D.',image,usage);}
+// 3. CAMÉRAS, IMPRIMANTES, METISMILE, CARTS, SCANNERS ET POST-TRAITEMENT
 const productRows=`
 Caméras IOS|Aoralscan Elite Wireless|À confirmer|Scanner intraoral sans fil avec technologie IPG.|assets/shining elite ipg.jpg
 Caméras IOS|Aoralscan Elf|C001801|Scanner intraoral.|assets/elf.png
@@ -25,10 +38,12 @@ Post-traitement|FabWash|C7126|Station de lavage des impressions résine.|assets/
 Post-traitement|FabCure 2|C5107|Station de post-polymérisation.|assets/fab cure 2.jpg
 Post-traitement|FabCure N2|C010443|Station de post-polymérisation sous azote.|assets/fab cure 2N.jpg`;
 for(const line of productRows.trim().split('\n'))add(...line.split('|'));
+// 4. KITS IPG
 const kitCodes=`A ZA00300 B ZA00299 C ZA00298 D ZA00297 E ZA00296 F ZA00295 G ZA00294 H ZA00293 I ZA00309 J ZA00310 K ZA00343 L ZA00342 D43-A ZA00352 D35-A ZA00355 D35-B ZA00351 M2-A ZA00350 D43-B ZA00439 D40-A ZA00398 D38M2-A ZA00441`;
 const kitParts=kitCodes.split(' ');for(let i=0;i<kitParts.length;i+=2)add('Kits IPG','Kit IPG '+kitParts[i],kitParts[i+1],'Kit de scanbodies codés IPG. Compatibilité implantaire à vérifier.','assets/kit-ipg.png');
 add('Kits IPG','Scanflags / Cap Scanbody','Selon le set','Cap Scanbody pour photogrammétrie IPG.','assets/scanflag only.png');
 add('Kits IPG','Vis détachables','Selon le set','Vis pour scanbodies codés IPG.','assets/vis-detachables.png');
+// 5. RÉSINES
 const resinRows=`DM12|M00002049|Modèles|assets/DM12.jpg
 DM03|M00003009|Modèles|assets/DM03.jpg
 DM01|M00004602|Modèles|assets/DM01.jpg
@@ -47,6 +62,7 @@ for(const line of resinRows.trim().split('\n'))addResin(...line.split('|'));
 // Correspondances IPG : marque | kit | reference vis. La reference kit provient du tableau.
 const kitRefs={'D48-A':'ZA00300','D48-B':'ZA00299','D48-C':'ZA00298','D48-D':'ZA00297','D48-E':'ZA00296','D48-F':'ZA00295','D48-G':'ZA00294','D48-H':'ZA00293','D48-I':'ZA00309','D48-J':'ZA00310','D48-K':'ZA00343','D48-L':'ZA00342','D43-A':'ZA00352','D35-A':'ZA00355','D35-B':'ZA00351','D48M2-A':'ZA00350','D43-B':'ZA00439','D40-A':'ZA00398','D38M2-A':'ZA00441','D40-B':'À confirmer'};
 const screwRefs={'D48-A':'ZA01028','D48-B':'ZA01029','D48-C':'ZA01030','D48-D':'ZA01031','D48-E':'ZA01032','D48-F':'ZA01034','D48-G':'ZA01033','D48-H':'ZA01035','D48-I':'ZA01036','D48-J':'ZA01037','D48-K':'ZA01070','D48-L':'ZA01069','D43-A':'ZA01179','D35-A':'ZA01180','D35-B':'ZA01181','D48M2-A':'ZA01182','D43-B':'ZA01230','D40-A':'ZA01231','D38M2-A':'ZA01232','D40-B':'À confirmer'};
+// 6. CORRESPONDANCES IMPLANTAIRES IPG
 const ipgRows=`
 A2 Implant|D43-A
 AB Dent|D48-A
@@ -193,7 +209,7 @@ XIVE|D48-G
 ZimVie|D48-A
 Zirkonzahn|D48-G`;
 const ipgCompatibilities=ipgRows.trim().split('\n').map(row=>{const [marque,kit]=row.split('|');return {marque,kit,referenceKit:kitRefs[kit],referenceVis:screwRefs[kit]};});
-for(const c of ipgCompatibilities)add('Kits IPG',c.marque+' | Kit '+c.kit,c.referenceKit,'Kit : '+c.kit+' | Réf. vis détachables : '+c.referenceVis+' (lot de 9).','assets/kit-ipg.png');
+for(const c of ipgCompatibilities)add('Kits IPG',c.marque+' | Kit '+c.kit,c.referenceKit,'Kit : '+c.kit+' | Réf. vis : '+c.referenceVis+' (lot de 9). Contrôler la plateforme et la référence du pilier MUA avant commande.','assets/kit-ipg.png');
 
 let section='Kits IPG',query='',uses=new Set();
 const $=id=>document.getElementById(id);
@@ -201,22 +217,25 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const norm=v=>String(v??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 function distance(a,b){let prev=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let curr=[i];for(let j=1;j<=b.length;j++)curr[j]=Math.min(curr[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=curr;}return prev[b.length];}
 function match(text,search){const a=norm(text),b=norm(search);return !b||a.includes(b)||b.split(' ').every(word=>a.split(' ').some(v=>v.includes(word)||(word.length>=4&&distance(word,v)<=2)));}
+// 7. FICHES TECHNIQUES DES IMPRIMANTES
 const printerSpecs={
 'AccuFab-Aris':{description:'Imprimante LCD 4K compacte pour les travaux dentaires au cabinet.',dimensions:'257 × 236 × 364 mm',poids:'8,5 kg',plateau:'Surface : 130 × 80 mm (hauteur utile à vérifier)',technologie:'LCD 4K, 405 nm',precision:'Pixel 34 µm',couches:'50 à 100 µm',fonctions:'Plateau chauffant à 30 °C, nivellement automatique, USB / Wi-Fi / Ethernet.',applications:['Modèles dentaires et orthodontiques','Guides chirurgicaux','Gouttières et attelles','Restaurations et prothèses selon profils validés'],resines:'Modèles, guides chirurgicaux, gouttières, provisoires et prothèses. Vérifier chaque profil dans AccuWare / SHINING Flow.',doc:'https://www.shining3ddental.com/fr/imprimante-3d-dentaire/accufab-aris'},
 'AccuFab-F1':{description:'Imprimante DLP haute précision pour restaurations et résines chargées.',dimensions:'330 × 350 × 575 mm',poids:'23 kg',plateau:'144 × 81 × 75 mm',technologie:'DLP, 405 nm',precision:'±25 µm',couches:'50 à 100 µm',fonctions:'Double chauffage, USB / Wi-Fi / Ethernet.',applications:['Couronnes et bridges','Restaurations définitives et provisoires','Guides chirurgicaux','Gouttières et attelles','Prothèses All-on-X'],resines:'Résines permanentes chargées en céramique, provisoires, guides, gouttières et modèles avec profil validé.',doc:'https://www.shining3ddental.com/fr/imprimante-3d-dentaire/accufab-f1'},
 'AccuFab-CEL':{description:'Imprimante LCD polyvalente pour cabinet et laboratoire.',dimensions:'360 × 360 × 530 mm',poids:'22 kg',plateau:'Petit : 70 × 70 × 180 mm ; grand : 192 × 120 × 180 mm',technologie:'LCD / CPL, 405 nm',precision:'35 µm',couches:'50 à 100 µm',fonctions:'Contrôle température et humidité, USB / Wi-Fi / Ethernet.',applications:['Modèles et orthodontie','Guides chirurgicaux','Couronnes et bridges','Gouttières','Prothèses amovibles'],resines:'Gamme SHINING Dent et partenaires selon profils validés.',doc:'https://www.shining3ddental.com/fr/imprimante-3d-dentaire/accufab-cel'},
 'Ceramix Nano':{description:'Micro-imprimante à capsules pour restaurations au fauteuil.',dimensions:'87 × 131 × 275,5 mm',poids:'2 kg',plateau:'Jusqu’à 3 couronnes par capsule ; bridge jusqu’à 38 mm selon indication.',technologie:'APS, 405 nm',precision:'Selon protocole et matériau',couches:'50 à 100 µm',fonctions:'Capsules pré-dosées, polymérisation intégrée.',applications:['Couronnes provisoires','Facettes définitives','Inlays / onlays définitifs','Bridges courts selon indication'],resines:'Capsules LumiCera et SAREMCO CROWNTEC selon indication et disponibilité ; flacons classiques non interchangeables.',doc:'https://www.shining3ddental.com/fr/imprimante-3d-dentaire/ceramix-nano'}
 };
+// 8. DESCRIPTIFS CAMÉRAS ET SCANNERS
 const detailData={
 'Aoralscan Elite filaire':['Scanner intraoral filaire avec photogrammétrie IPG.','Empreintes dentaires et flux implantaires All-on-X.','Contrôler les kits IPG et la configuration logicielle.','https://www.shining3ddental.com/fr/scanner-intra-oral'],
-'Aoralscan Elite Wireless':['Scanner intraoral Wireless avec IPG.','Empreintes et implants All-on-X.','Vérifier les kits selon le pilier MUA.','https://www.shining3ddental.com/fr/scanner-intra-oral/aoralscan-elite-wireless'],
+'Aoralscan Elite Wireless':['Scanner intraoral sans fil avec IPG.','Empreintes et implants All-on-X.','Vérifier les kits selon le pilier MUA.','https://www.shining3ddental.com/fr/scanner-intra-oral/aoralscan-elite-wireless'],
 'Aoralscan 3 filaire':['Scanner intraoral filaire.','Couronnes, bridges, implants et orthodontie.','Pas de fonction IPG annoncée.','https://www.shining3ddental.com/fr/scanner-intra-oral'],
-'Aoralscan 3 Wireless':['Scanner intraoral Wireless.','Restaurations, implantologie et orthodontie.','Vérifier les spécifications fabricant.','https://www.shining3ddental.com/fr/scanner-intra-oral/aoralscan-3-wireless'],
+'Aoralscan 3 Wireless':['Scanner intraoral sans fil.','Restaurations, implantologie et orthodontie.','Vérifier les spécifications fabricant.','https://www.shining3ddental.com/fr/scanner-intra-oral/aoralscan-3-wireless'],
 'Aoralscan Elf':['Scanner intraoral compact USB-C.','Empreintes et occlusion.','Vérifier les embouts compatibles.','https://www.shining3ddental.com/fr/scanner-intra-oral/aoralscan-elf'],
 'Aoralscan Elite Wireless Neo':['Scanner intraoral sans fil de la gamme Elite.','Empreintes dentaires.','Fonctionnalités IPG selon configuration à confirmer.','https://support.shining3ddental.com/en/support/solutions'],
 'AutoScan DS-EX Pro (H)':['Scanner de laboratoire.','Modèles et dies.','Vérifier la notice de la version H.','https://support.shining3ddental.com/en/support/solutions/60000322542'],
 'AutoScan DS-EX Pro (C)':['Scanner de laboratoire.','Numérisation de modèles.','Vérifier la notice de la version C.','https://support.shining3ddental.com/en/support/solutions/60000322542']
 };
+// 9. DESCRIPTIFS RÉSINES
 const resinDetails={DM12:'Résine pour modèles dentaires.',DM03:'Résine pour modèles dentaires.',DM01:'Résine pour modèles dentaires.',RM11:'Résine pour modèles.',DC12:'Résine pour coulée et armatures.',OD02:'Résine pour modèles orthodontiques.',SG01:'Résine pour guides chirurgicaux.',TN11:'Résine pour provisoires et restaurations.','Saremco Crowntec':'Matériau de restauration selon indications SAREMCO.',CB12:'Résine pour provisoires et restaurations.','DT02-LRP':'Résine pour prothèses amovibles, variante LRP.','DT02-LT':'Résine pour prothèses amovibles, variante LT.','DT02-OR':'Résine pour prothèses amovibles, variante OR.'};
 for(const [name,desc] of Object.entries(resinDetails)){const product=items.find(p=>p.section==='Résines'&&p.name===name);detailData[name]=[desc,'Utilisation : '+(product?.usage||'Selon indication'),'Valider compatibilité machine/résine et post-traitement.','https://support.shining3ddental.com/en/support/solutions'];}
 const style=document.createElement('style');style.textContent=`.menu-logo{width:38px;height:38px;object-fit:contain}.finder-more{margin-top:12px;background:#008cde;color:white;border:0;border-radius:9px;padding:10px 14px;cursor:pointer}.finder-dialog{border:0;border-radius:15px;max-width:min(720px,94vw);width:100%;max-height:90vh;padding:0;background:#fff;color:#202b38}.finder-dialog::backdrop{background:#101b2dcc}.finder-dialog>div{padding:20px;max-height:85vh;overflow:auto}.finder-dialog p{line-height:1.5}.finder-dialog a{color:#075da8;overflow-wrap:anywhere}.finder-dialog img{max-width:100%;max-height:70vh;object-fit:contain}.finder-close{float:right;padding:8px 12px;border-radius:8px;border:1px solid #999;background:#fff;cursor:pointer}.finder-zoom{cursor:zoom-in;border:0;background:transparent;padding:0;display:block;width:100%}`;document.head.appendChild(style);
@@ -224,12 +243,154 @@ const dialog=document.createElement('dialog');dialog.className='finder-dialog';d
 function show(content){dialog.innerHTML='<div><button type="button" class="finder-close">✕ Fermer</button>'+content+'</div>';dialog.querySelector('.finder-close').onclick=()=>dialog.close();if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
 function openDetails(name){const p=printerSpecs[name];if(p){show(`<h2>${esc(name)}</h2><p>${esc(p.description)}</p><h3>Caractéristiques techniques</h3><dl>${[['Dimensions machine',p.dimensions],['Poids',p.poids],['Plateau / volume utile',p.plateau],['Technologie',p.technologie],['Précision',p.precision],['Épaisseur de couche',p.couches],['Équipements',p.fonctions]].map(([k,v])=>`<dt><b>${esc(k)}</b></dt><dd>${esc(v)}</dd>`).join('')}</dl><h3>Applications</h3><ul>${p.applications.map(a=>`<li>${esc(a)}</li>`).join('')}</ul><h3>Résines</h3><p>${esc(p.resines)}</p><p>Vérifier le profil machine/résine et le protocole fabricant.</p><a href="${esc(p.doc)}" target="_blank" rel="noopener noreferrer">Documentation fabricant ↗</a>`);return;}const d=detailData[name];if(d)show(`<h2>${esc(name)}</h2><p>${esc(d[0])}</p><h3>Applications</h3><p>${esc(d[1])}</p><h3>À savoir</h3><p>${esc(d[2])}</p><a href="${esc(d[3])}" target="_blank" rel="noopener noreferrer">Documentation fabricant ↗</a>`);}
+
+// ======================================================
+// 3 SOUS-ONGLETS METISMILE
+// ======================================================
+const metismileModules = [
+  {
+    titre: 'Suivi des mouvements mandibulaires',
+    introduction: 'Enregistrement en 3D des mouvements réels de la mandibule du patient.',
+    description: 'Le praticien place les marqueurs sur le patient et enregistre les déplacements mandibulaires.',
+    points: [
+      'Ouverture et fermeture de la bouche',
+      'Propulsion mandibulaire',
+      'Latéralité droite',
+      'Latéralité gauche',
+      'Mouvements en occlusion'
+    ],
+    interet: 'Obtenir une représentation numérique du fonctionnement mandibulaire plutôt que de travailler uniquement avec une empreinte statique.'
+  },
+  {
+    titre: 'Analyse des trajectoires mandibulaires',
+    introduction: 'Analyse et visualisation détaillée des mouvements mandibulaires.',
+    description: 'Le logiciel permet d’étudier les trajectoires et les déplacements dans différents plans anatomiques.',
+    points: [
+      'Étude des trajectoires des condyles',
+      'Observation des déplacements des incisives',
+      'Analyse des mouvements dans les différents plans anatomiques',
+      'Étude de la symétrie des mouvements',
+      'Superposition des données CBCT pour enrichir l’analyse anatomique'
+    ],
+    interet: 'Aider le praticien à étudier les troubles de l’ATM, les déséquilibres fonctionnels et les problématiques occlusales complexes, notamment en réhabilitation occlusale.'
+  },
+  {
+    titre: 'Relation intermaxillaire optimale',
+    introduction: 'Détermination d’une relation intermaxillaire adaptée au patient pour préparer une restauration prothétique.',
+    description: 'Deux grandes applications selon la situation clinique :',
+    points: [
+      'Patient denté : aider à déterminer une relation intermaxillaire pour les gouttières et les réhabilitations occlusales',
+      'Patient édenté : faciliter la détermination de la relation entre les arcades pour les prothèses complètes'
+    ],
+    interet: 'Faciliter le transfert des informations vers le laboratoire et les logiciels de conception.'
+  }
+];
+
+let activeMetismileModule = 0;
+
+function renderMetismileModules() {
+  if (section !== 'MetiSmile') return;
+
+  const container = document.createElement('div');
+  container.className = 'metismile-modules';
+  $('options').appendChild(container);
+
+  function displayModule() {
+    const module = metismileModules[activeMetismileModule];
+
+    container.innerHTML = `
+      <div class="metismile-tabs" role="tablist" aria-label="Fonctions MetiSmile">
+        ${metismileModules.map((item, index) => `
+          <button
+            type="button"
+            role="tab"
+            class="metismile-tab ${index === activeMetismileModule ? 'active' : ''}"
+            aria-selected="${index === activeMetismileModule}"
+            data-module="${index}"
+          >${esc(item.titre)}</button>
+        `).join('')}
+      </div>
+      <div class="metismile-panel" role="tabpanel">
+        <h3>${esc(module.titre)}</h3>
+        <p><strong>${esc(module.introduction)}</strong></p>
+        <p>${esc(module.description)}</p>
+        <h4>Fonctionnalités</h4>
+        <ul>${module.points.map(point => `<li>${esc(point)}</li>`).join('')}</ul>
+        <div class="metismile-benefit">
+          <strong>Intérêt clinique :</strong><br>${esc(module.interet)}
+        </div>
+      </div>
+    `;
+
+    container.querySelectorAll('[data-module]').forEach(button => {
+      button.addEventListener('click', () => {
+        activeMetismileModule = Number(button.dataset.module);
+        displayModule();
+      });
+    });
+  }
+
+  displayModule();
+}
+
+const metismileStyle = document.createElement('style');
+metismileStyle.textContent = `
+  .metismile-modules { margin: 18px 0 24px; }
+  .metismile-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .metismile-tab {
+    padding: 14px 10px;
+    background: white;
+    color: #006BB3;
+    border: 1px solid #B8DDF5;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .metismile-tab.active {
+    background: #008CDE;
+    color: white;
+    border-color: #008CDE;
+  }
+  .metismile-panel {
+    background: white;
+    border: 1px solid #D5E8F5;
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: 0 3px 12px #173f5d0b;
+  }
+  .metismile-panel h3 { color: #006BB3; margin-top: 0; }
+  .metismile-panel li { margin-bottom: 9px; line-height: 1.5; }
+  .metismile-benefit {
+    background: #E3F3FF;
+    border-left: 4px solid #008CDE;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 18px;
+    line-height: 1.5;
+  }
+  @media (max-width: 640px) {
+    .metismile-tabs { grid-template-columns: 1fr; }
+    .metismile-tab { text-align: left; }
+    .metismile-panel { padding: 16px; }
+  }
+`;
+document.head.appendChild(metismileStyle);
+
+
+// AFFICHAGE DES ONGLETS ET DES PRODUITS
 function render(){
 $('tabs').innerHTML=tabs.map(([name,icon])=>`<button type="button" data-tab="${esc(name)}" class="${section===name?'active':''}" aria-pressed="${section===name}"><span class="ico"><img src="${esc(icon)}" alt="" class="menu-logo"></span>${esc(name)}</button>`).join('');
 $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{section=b.dataset.tab;query='';$('search').value='';render();});
 $('title').textContent=section;
 let options='';if(section==='Résines'){const usages=[...new Set(resins.map(r=>r[1]))];options='<div class="notice">Choisissez une utilisation pour filtrer les résines. Vérifiez la compatibilité auprès du fabricant.</div><div class="check">'+usages.map(u=>`<label><input type="checkbox" data-use="${esc(u)}" ${uses.has(u)?'checked':''}> ${esc(u)}</label>`).join('')+'</div>';}else if(section==='Kits IPG')options='<div class="notice">Recherche par marque d’implant disponible. Vérifier la plateforme et le pilier MUA dans la documentation fabricant.</div>';
-$('options').innerHTML=options;$('options').querySelectorAll('[data-use]').forEach(c=>c.onchange=()=>{c.checked?uses.add(c.dataset.use):uses.delete(c.dataset.use);render();});
+$('options').innerHTML=options;
+renderMetismileModules();$('options').querySelectorAll('[data-use]').forEach(c=>c.onchange=()=>{c.checked?uses.add(c.dataset.use):uses.delete(c.dataset.use);render();});
 const found=items.filter(p=>p.section===section&&match([p.name,p.ref,p.desc,p.usage].join(' '),query)&&(section!=='Résines'||!uses.size||uses.has(p.usage)));
 $('summary').textContent=found.length+' fiche(s)';
 $('cards').innerHTML=found.map(p=>`<article class="card"><div class="visual">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.replaceWith(document.createTextNode('Photo indisponible'))">`:'<div class="fallback">Photo exacte à intégrer</div>'}</div><div class="body"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>${p.usage?`<p><b>Utilisation :</b> ${esc(p.usage)}</p>`:''}<div class="ref"><b>Réf. fabricant :</b> ${esc(p.ref)}</div>${printerSpecs[p.name]||detailData[p.name]?`<button type="button" class="finder-more" data-detail="${esc(p.name)}">${printerSpecs[p.name]?'Voir la fiche technique':'Voir le descriptif'}</button>`:''}</div></article>`).join('')||'<p>Aucun résultat.</p>';
