@@ -321,13 +321,26 @@ const detailData = {
   'AutoScan DS-EX Pro (H)': [
     'Scanner de laboratoire.',
     'Numérisation de modèles et dies.',
-    'Vérifier la notice de la version H.',
+    `Caractéristiques techniques :
+
+• Deux caméras 5MP
+• Précision annoncée de 8 µm
+• Scan des faux-moignons (Post & Core)
+• Mode HDR pour les matériaux translucides
+• Adapté aux travaux implantaires exigeants`,
     'https://support.shining3ddental.com/en/support/solutions'
   ],
   'AutoScan DS-EX Pro (C)': [
     'Scanner de laboratoire.',
     'Numérisation de modèles dentaires.',
-    `• Deux caméras 2.4MP• Précision annoncée de 10 µm• Scan des modèles, dies et empreintes• Scan des textures couleur• Scan d'articulateurs statique et dynamique• Ne prend pas en charge le workflow Post & Core`,
+   `Caractéristiques techniques :
+
+• Deux caméras 2.4 MP
+• Précision annoncée de 10 µm
+• Scan des modèles, dies et empreintes
+• Scan des textures couleur
+• Scan d'articulateurs statique et dynamique
+• Ne prend pas en charge le workflow Post & Core`,
     'https://support.shining3ddental.com/en/support/solutions'
   ],
   'FabWash': [
@@ -452,7 +465,15 @@ function match(text, search) {
 }
 
 // Styles des fenetres et des sous-onglets. Aucun encadre jaune.
-const style = document.createElement('style');
+const style = document.createElement('style');const multilineStyle = document.createElement('style');
+
+multilineStyle.textContent = `
+  .finder-dialog p {
+    white-space: pre-line;
+  }
+`;
+
+document.head.appendChild(multilineStyle);
 style.textContent = `
   .menu-logo { width:38px; height:38px; object-fit:contain; }
   .finder-more { margin-top:12px; background:#008CDE; color:#fff; border:0; border-radius:9px; padding:10px 14px; cursor:pointer; font-weight:600; }
