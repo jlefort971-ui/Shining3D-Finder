@@ -585,7 +585,14 @@ function renderMetismileModules() {
   displayModule();
 }
 
-function render() {
+function render() {  // Afficher la recherche uniquement dans Kits IPG
+  const searchBar = document.getElementById('search');
+
+  if (section === 'Kits IPG') {
+    searchBar.style.display = 'block';
+  } else {
+    searchBar.style.display = 'none';
+  }
   // Menu principal.
   $('tabs').innerHTML = tabs.map(([name, icon]) => `
     <button type="button" data-tab="${esc(name)}" class="${section === name ? 'active' : ''}"
