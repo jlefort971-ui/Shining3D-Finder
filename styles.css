@@ -1,0 +1,987 @@
+/* ==========================================================================
+   SHINING 3D FINDER — STYLES
+   --------------------------------------------------------------------------
+   Sommaire
+     1. Couleurs, police et réglages de base
+     2. En-tête (logo)
+     3. Menu des sections
+     4. Titre de section
+     5. Fiches produits (cartes)
+     6. Plaque de référence (le bloc « Réf. » copiable)
+     7. Kits IPG (recherche, résultats, tableau des kits)
+     8. Résines (filtres)
+     9. MetiSmile (modules)
+    10. Fenêtre de fiche technique
+    11. Message « copié », pied de page
+    12. Adaptation téléphone / grand écran
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. COULEURS, POLICE ET RÉGLAGES DE BASE
+   Changez une couleur ici : elle change partout dans l'application.
+   -------------------------------------------------------------------------- */
+:root {
+  --porcelaine: #EDF2F5;   /* fond de la page */
+  --blanc:      #FFFFFF;   /* fond des cartes */
+  --encre:      #0E2740;   /* texte principal, bleu nuit */
+  --gris:       #566C80;   /* texte secondaire */
+  --trait:      #D3DEE6;   /* bordures fines */
+  --bleu:       #0A84D6;   /* bleu SHINING 3D */
+  --bleu-fonce: #00629F;   /* bleu lisible pour du texte */
+  --glace:      #E3F0FA;   /* bleu très clair (fonds actifs) */
+
+  --police: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Largeur de police : 100 = normale, 125 = élargie (titres, références) */
+  --large:  125;
+  --mi-large: 112;
+
+  --rayon-carte: 14px;
+  --rayon-petit: 8px;
+  --largeur-page: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--police);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--encre);
+  background: var(--porcelaine);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Contour bien visible quand on navigue au clavier */
+:focus-visible {
+  outline: 3px solid var(--bleu);
+  outline-offset: 2px;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. EN-TÊTE (logo)
+   -------------------------------------------------------------------------- */
+.entete {
+  background: var(--blanc);
+  border-bottom: 1px solid var(--trait);
+  /* Laisse la place à l'encoche de l'iPhone en mode application */
+  padding-top: env(safe-area-inset-top);
+}
+
+.entete__contenu {
+  max-width: var(--largeur-page);
+  margin: 0 auto;
+  padding: 14px 20px;
+}
+
+.entete__logo {
+  height: 56px;
+  width: auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   3. MENU DES SECTIONS
+   Reste collé en haut de l'écran quand on fait défiler.
+   -------------------------------------------------------------------------- */
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--encre);
+  padding: 10px max(12px, calc((100vw - var(--largeur-page)) / 2 + 12px));
+  padding-top: calc(10px + env(safe-area-inset-top));
+  margin-top: calc(-1 * env(safe-area-inset-top));
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.menu__bouton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px 9px;
+  border: 0;
+  border-radius: var(--rayon-petit);
+  background: transparent;
+  color: #C9D7E3;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+}
+
+.menu__bouton:hover {
+  background: #1A3955;
+  color: var(--blanc);
+}
+
+/* L'icône du produit dans une pastille blanche */
+.menu__icone {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--blanc);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.menu__icone img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+/* Section active : fond bleu SHINING 3D */
+.menu__bouton[aria-current="page"] {
+  background: var(--bleu);
+  color: var(--blanc);
+  font-weight: 700;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. TITRE DE SECTION
+   Le nom de la section est écrit en police élargie, très grand.
+   -------------------------------------------------------------------------- */
+.page {
+  max-width: var(--largeur-page);
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+}
+
+.titre-section {
+  margin-bottom: 24px;
+}
+
+.titre-section__nom {
+  margin: 0;
+  font-size: clamp(34px, 6vw, 60px);
+  font-weight: 800;
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' var(--large);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.titre-section__intro {
+  margin: 10px 0 0;
+  max-width: 60ch;
+  color: var(--gris);
+  font-size: 17px;
+}
+
+.compteur {
+  margin: 0 0 14px;
+  color: var(--gris);
+  font-size: 14px;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. FICHES PRODUITS (cartes)
+   -------------------------------------------------------------------------- */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
+}
+
+.carte {
+  display: flex;
+  flex-direction: column;
+  background: var(--blanc);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-carte);
+  overflow: hidden;
+}
+
+/* Zone photo : fond blanc, la photo n'est jamais déformée */
+.carte__photo {
+  aspect-ratio: 4 / 3;
+  padding: 18px;
+  display: grid;
+  place-items: center;
+  background: var(--blanc);
+  border: 0;
+  border-bottom: 1px solid var(--trait);
+  width: 100%;
+}
+
+.carte__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Sur les chariots, la photo est cliquable pour l'agrandir */
+button.carte__photo {
+  cursor: zoom-in;
+}
+
+.carte__sans-photo {
+  color: var(--gris);
+  font-size: 14px;
+}
+
+.carte__corps {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 16px 18px;
+}
+
+.carte__nom {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  font-variation-settings: 'wdth' var(--mi-large);
+  line-height: 1.2;
+}
+
+.carte__texte {
+  margin: 0;
+  color: var(--gris);
+  font-size: 15px;
+}
+
+.carte__usage {
+  align-self: flex-start;
+  margin: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--glace);
+  color: var(--bleu-fonce);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Pousse la référence et le bouton en bas de la carte */
+.carte__bas {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bouton-fiche {
+  padding: 11px 14px;
+  border: 1px solid var(--encre);
+  border-radius: var(--rayon-petit);
+  background: var(--encre);
+  color: var(--blanc);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bouton-fiche:hover {
+  background: #1B3D5E;
+}
+
+
+/* --------------------------------------------------------------------------
+   6. PLAQUE DE RÉFÉRENCE
+   C'est l'élément signature de l'app : la référence fabricant, grande,
+   élargie, comme gravée sur une étiquette produit. Un appui la copie.
+   -------------------------------------------------------------------------- */
+.ref {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid var(--encre);
+  border-radius: 6px;
+  background: var(--blanc);
+  text-align: left;
+}
+
+.ref__libelle {
+  display: block;
+  color: var(--gris);
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.ref__code {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  font-variation-settings: 'wdth' var(--large);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* Référence pas encore connue : plus discrète */
+.ref--inconnue {
+  border-style: dashed;
+  border-color: var(--trait);
+}
+
+.ref--inconnue .ref__code {
+  font-size: 15px;
+  font-weight: 600;
+  font-variation-settings: 'wdth' 100;
+  color: var(--gris);
+  letter-spacing: 0;
+}
+
+/* Version copiable : c'est un bouton */
+button.ref {
+  cursor: pointer;
+}
+
+button.ref:hover {
+  background: var(--glace);
+}
+
+.ref__copier {
+  flex-shrink: 0;
+  color: var(--bleu-fonce);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Petite variante utilisée dans les résultats IPG */
+.ref--petite {
+  padding: 6px 10px;
+  border-width: 1px;
+}
+
+.ref--petite .ref__code {
+  font-size: 16px;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. KITS IPG
+   -------------------------------------------------------------------------- */
+
+/* Grand champ de recherche */
+.recherche {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.recherche__champ {
+  width: 100%;
+  padding: 16px 18px 16px 50px;
+  border: 1.5px solid var(--encre);
+  border-radius: var(--rayon-carte);
+  background: var(--blanc);
+  color: var(--encre);
+  font: inherit;
+  font-size: 18px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.recherche__champ::placeholder {
+  color: #8496A6;
+}
+
+.recherche__champ:focus {
+  outline: 3px solid var(--bleu);
+  outline-offset: 1px;
+}
+
+/* Loupe dessinée en CSS, à gauche du champ */
+.recherche::before {
+  content: '';
+  position: absolute;
+  left: 19px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -10px;
+  border: 2.5px solid var(--encre);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.recherche::after {
+  content: '';
+  position: absolute;
+  left: 33px;
+  top: 50%;
+  width: 8px;
+  height: 2.5px;
+  margin-top: 5px;
+  background: var(--encre);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+/* Liste des compatibilités marque -> kit */
+.compat {
+  list-style: none;
+  margin: 0 0 40px;
+  padding: 0;
+  background: var(--blanc);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-carte);
+  overflow: hidden;
+}
+
+.compat__ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) auto minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--trait);
+}
+
+.compat__ligne:first-child {
+  border-top: 0;
+}
+
+.compat__marque {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Précision entre parenthèses (ex. « Classic MUA ») sous la marque */
+.compat__variante {
+  display: block;
+  color: var(--gris);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* Le code du kit, en pastille bleue */
+.compat__kit {
+  min-width: 96px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--bleu);
+  color: var(--blanc);
+  font-size: 16px;
+  font-weight: 800;
+  font-variation-settings: 'wdth' var(--large);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.vide {
+  padding: 28px 20px;
+  background: var(--blanc);
+  border: 1px dashed var(--trait);
+  border-radius: var(--rayon-carte);
+  color: var(--gris);
+  margin: 0 0 40px;
+}
+
+.sous-titre {
+  margin: 0 0 14px;
+  font-size: 24px;
+  font-weight: 800;
+  font-variation-settings: 'wdth' var(--mi-large);
+}
+
+/* Tableau de tous les kits */
+.tableau-kits {
+  width: 100%;
+  margin-bottom: 40px;
+  border-collapse: collapse;
+  background: var(--blanc);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-carte);
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+.tableau-kits th,
+.tableau-kits td {
+  padding: 10px 14px;
+  border-top: 1px solid var(--trait);
+  text-align: left;
+}
+
+.tableau-kits thead th {
+  border-top: 0;
+  background: var(--glace);
+  color: var(--bleu-fonce);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tableau-kits td:first-child {
+  font-weight: 800;
+  font-variation-settings: 'wdth' var(--large);
+}
+
+
+/* --------------------------------------------------------------------------
+   8. RÉSINES (filtres par indication)
+   -------------------------------------------------------------------------- */
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.filtre {
+  position: relative;
+}
+
+/* La vraie case à cocher est cachée : on stylise l'étiquette */
+.filtre input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.filtre span {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--trait);
+  border-radius: 999px;
+  background: var(--blanc);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.filtre input:checked + span {
+  border-color: var(--bleu);
+  background: var(--bleu);
+  color: var(--blanc);
+  font-weight: 600;
+}
+
+.filtre input:focus-visible + span {
+  outline: 3px solid var(--bleu);
+  outline-offset: 2px;
+}
+
+
+/* --------------------------------------------------------------------------
+   9. METISMILE (trois modules sous les fiches)
+   -------------------------------------------------------------------------- */
+.modules {
+  margin-top: 40px;
+}
+
+.modules__onglets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1.5px solid var(--encre);
+  border-radius: var(--rayon-petit);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.modules__onglet {
+  padding: 13px 12px;
+  border: 0;
+  border-left: 1.5px solid var(--encre);
+  background: var(--blanc);
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.modules__onglet:first-child {
+  border-left: 0;
+}
+
+.modules__onglet[aria-selected="true"] {
+  background: var(--encre);
+  color: var(--blanc);
+}
+
+.modules__panneau {
+  background: var(--blanc);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-carte);
+  padding: 24px;
+}
+
+.modules__panneau h3 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-variation-settings: 'wdth' var(--mi-large);
+}
+
+.modules__panneau h4 {
+  margin: 20px 0 8px;
+}
+
+.modules__panneau p,
+.modules__panneau li {
+  max-width: 70ch;
+}
+
+.modules__panneau li {
+  margin-bottom: 6px;
+}
+
+.interet {
+  margin-top: 20px;
+  padding: 14px 16px;
+  border-left: 4px solid var(--bleu);
+  background: var(--glace);
+  border-radius: 0 var(--rayon-petit) var(--rayon-petit) 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   10. FENÊTRE DE FICHE TECHNIQUE
+   Sur téléphone : monte depuis le bas de l'écran.
+   Sur ordinateur : centrée.
+   -------------------------------------------------------------------------- */
+.fiche {
+  width: min(680px, 100%);
+  max-height: 88vh;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: var(--blanc);
+  color: var(--encre);
+  overflow: hidden;
+}
+
+.fiche::backdrop {
+  background: rgba(14, 39, 64, 0.72);
+}
+
+.fiche[open] {
+  animation: fiche-ouverture 0.22s ease-out;
+}
+
+@keyframes fiche-ouverture {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.fiche__defilement {
+  max-height: 88vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.fiche__haut {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px;
+  background: linear-gradient(var(--blanc) 60%, transparent);
+}
+
+.fiche__fermer {
+  padding: 8px 14px;
+  border: 1px solid var(--trait);
+  border-radius: 999px;
+  background: var(--blanc);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fiche__photo {
+  height: 220px;
+  margin: -20px 24px 0;
+}
+
+.fiche__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Photo agrandie (chariots) */
+.fiche__photo--grande {
+  height: auto;
+  max-height: 70vh;
+}
+
+.fiche__corps {
+  padding: 8px 24px 28px;
+}
+
+.fiche__corps h2 {
+  margin: 8px 0 6px;
+  font-size: 30px;
+  font-weight: 800;
+  font-variation-settings: 'wdth' var(--large);
+  line-height: 1.05;
+}
+
+.fiche__corps h3 {
+  margin: 26px 0 8px;
+  font-size: 18px;
+}
+
+.fiche__corps p {
+  margin: 0 0 10px;
+  white-space: pre-line;   /* respecte les retours à la ligne des données */
+}
+
+.fiche__corps ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.fiche__corps a {
+  display: inline-block;
+  margin-top: 22px;
+  color: var(--bleu-fonce);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Tableau des caractéristiques : libellé à gauche, valeur à droite */
+.specs {
+  display: grid;
+  grid-template-columns: minmax(120px, 40%) 1fr;
+  margin: 0;
+  border-top: 1px solid var(--trait);
+}
+
+.specs dt,
+.specs dd {
+  margin: 0;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--trait);
+}
+
+.specs dt {
+  padding-right: 12px;
+  color: var(--gris);
+  font-size: 15px;
+}
+
+.specs dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  color: var(--gris);
+  font-size: 14px;
+}
+
+
+/* --------------------------------------------------------------------------
+   11. MESSAGE « COPIÉ » ET PIED DE PAGE
+   -------------------------------------------------------------------------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 50;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--encre);
+  color: var(--blanc);
+  font-weight: 600;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.pied {
+  max-width: var(--largeur-page);
+  margin: 0 auto;
+  padding: 24px 20px calc(32px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--trait);
+  color: var(--gris);
+  font-size: 13px;
+}
+
+
+/* --------------------------------------------------------------------------
+   12. ADAPTATION TÉLÉPHONE
+   -------------------------------------------------------------------------- */
+@media (max-width: 760px) {
+
+  .entete__contenu {
+    padding: 10px 16px;
+  }
+
+  .entete__logo {
+    height: 34px;
+  }
+
+  /* Menu sur deux rangées de quatre */
+  .menu {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .menu__bouton {
+    font-size: 11.5px;
+    padding: 6px 2px 7px;
+    gap: 4px;
+  }
+
+  .menu__icone {
+    width: 36px;
+    height: 36px;
+  }
+
+  .menu__icone img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .page {
+    padding: 22px 14px 32px;
+  }
+
+  .grille {
+    gap: 12px;
+  }
+
+  /* Cartes horizontales : photo à gauche, texte à droite */
+  .carte {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+
+  .carte__photo {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 140px;
+    padding: 10px;
+    border-bottom: 0;
+    border-right: 1px solid var(--trait);
+    align-items: start;
+  }
+
+  .carte__photo img {
+    height: 112px;
+  }
+
+  .carte__corps {
+    padding: 14px 14px 14px;
+    gap: 8px;
+  }
+
+  .carte__nom {
+    font-size: 17px;
+  }
+
+  .carte__texte {
+    font-size: 14px;
+  }
+
+  .ref__code {
+    font-size: 17px;
+  }
+
+  .bouton-fiche {
+    padding: 9px 10px;
+    font-size: 15px;
+  }
+
+  /* Compatibilités : la marque sur toute la largeur, puis kit + refs */
+  .compat__ligne {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px 10px;
+    padding: 12px;
+  }
+
+  .compat__marque {
+    grid-column: 1 / -1;
+  }
+
+  .compat__kit {
+    min-width: 0;
+  }
+
+  .ref--petite .ref__code {
+    font-size: 14px;
+  }
+
+  .ref--petite .ref__copier {
+    display: none;
+  }
+
+  .modules__onglets {
+    grid-template-columns: 1fr;
+  }
+
+  .modules__onglet {
+    border-left: 0;
+    border-top: 1.5px solid var(--encre);
+    text-align: left;
+  }
+
+  .modules__onglet:first-child {
+    border-top: 0;
+  }
+
+  .modules__panneau {
+    padding: 18px;
+  }
+
+  /* La fiche devient un panneau qui monte du bas */
+  .fiche {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    border-radius: 18px 18px 0 0;
+  }
+
+  .fiche__defilement {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .fiche__corps {
+    padding: 8px 18px 24px;
+  }
+
+  .fiche__photo {
+    height: 180px;
+  }
+}
+
+/* Respecte le réglage « Réduire les animations » du téléphone */
+@media (prefers-reduced-motion: reduce) {
+  .fiche[open] {
+    animation: none;
+  }
+
+  .toast {
+    transition: none;
+  }
+}
