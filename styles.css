@@ -176,8 +176,12 @@ body.menu-ouvert .drawer {
 }
 
 .drawer__logo {
+  display: block;
+  width: 100%;
   padding: 6px 8px 16px;
+  border: 0;
   border-bottom: 1px solid var(--trait);
+  background: transparent;
 }
 
 .drawer__logo img {
@@ -234,6 +238,21 @@ body.menu-ouvert .drawer {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.menu__icone--accueil {
+  color: var(--bleu);
+}
+
+.menu__icone--accueil .icone {
+  width: 20px;
+  height: 20px;
+}
+
+.menu__separateur {
+  margin: 8px 10px;
+  border: 0;
+  border-top: 1px solid var(--trait);
 }
 
 .menu__compte {
@@ -458,6 +477,91 @@ kbd {
   font-size: 19px;
   font-weight: 800;
   font-variation-settings: "wdth" 112;
+}
+
+
+/* --------------------------------------------------------------------------
+   PAGE D'ACCUEIL : une grande tuile par section
+   -------------------------------------------------------------------------- */
+.accueil {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.tuile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 22px;
+  text-align: left;
+  transition: transform .2s var(--courbe), box-shadow .2s;
+}
+
+.tuile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px -16px rgba(10, 132, 214, .45);
+}
+
+/* Grande pastille ronde avec l'image de la section */
+.tuile__icone {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 6px 16px -6px rgba(14, 39, 64, .3);
+}
+
+.tuile__icone img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tuile__textes {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.tuile__nom {
+  font-size: 19px;
+  font-weight: 800;
+  font-variation-settings: "wdth" 112;
+}
+
+.tuile__intro {
+  color: var(--gris);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.tuile__compte {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 2px 10px;
+  border-radius: 20px;
+  background: var(--bleu-voile);
+  color: var(--bleu-fonce);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tuile__fleche {
+  flex: none;
+  color: var(--bleu);
+  transition: transform .2s var(--courbe);
+}
+
+.tuile:hover .tuile__fleche {
+  transform: translateX(4px);
 }
 
 
@@ -1059,6 +1163,20 @@ input[type="search"]::-webkit-search-cancel-button {
    13. TÉLÉPHONE, ANIMATIONS RÉDUITES, IMPRESSION
    -------------------------------------------------------------------------- */
 @media (max-width: 700px) {
+  .accueil {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .tuile {
+    padding: 14px;
+  }
+
+  .tuile__icone {
+    width: 60px;
+    height: 60px;
+  }
+
   .declencheur-recherche {
     width: auto;
   }
