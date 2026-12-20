@@ -30,9 +30,8 @@
 // Largeur d'écran à partir de laquelle le menu reste ouvert par défaut
 const LARGEUR_ORDINATEUR = 1024;
 
-// Nom de la page d'accueil (la grille de toutes les sections).
-// L'application s'ouvre toujours sur cette page.
-const ACCUEIL = 'Accueil';
+// Section affichée au premier lancement
+const SECTION_PAR_DEFAUT = 'Kits IPG';
 
 // Nombre maximum de résultats dans la recherche globale
 const MAX_RESULTATS = 30;
@@ -42,8 +41,11 @@ const MAX_RESULTATS = 30;
    2. ÉTAT DE L'APPLICATION
    -------------------------------------------------------------------------- */
 
-// Section affichée : au démarrage, toujours la page d'accueil
-let sectionActive = ACCUEIL;
+// Section affichée : on reprend la dernière ouverte si elle existe encore
+let sectionActive = lireMemoire('section') || SECTION_PAR_DEFAUT;
+if (!SECTIONS.some(section => section.nom === sectionActive)) {
+  sectionActive = SECTION_PAR_DEFAUT;
+}
 
 // Texte tapé dans la recherche des kits IPG
 let recherche = '';
@@ -208,8 +210,6 @@ const TRACES_ICONES = {
   lune:   '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
   soleil: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   lien:   '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
-  maison: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
-  fleche: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   kit:    '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M7 12h.01M12 12h.01M17 12h.01M7 16h.01M12 16h.01M17 16h.01"/>'
 };
 
@@ -240,16 +240,8 @@ function remplirIcones() {
    5. MENU LATÉRAL "PUSH DRAWER" ET THÈME
    -------------------------------------------------------------------------- */
 
-// Construit les boutons du menu : Accueil, puis les sections de data.js
+// Construit les boutons du menu à partir de SECTIONS (data.js)
 function afficherMenu() {
-  // Bouton « Accueil » en premier
-  const pastilleAccueil = creer('span', { classe: 'menu__icone menu__icone--accueil' }, [icone('maison')]);
-  const boutonAccueil = creer('button', {
-    classe: 'menu__bouton',
-    attributs: { type: 'button', 'data-section': ACCUEIL }
-  }, [pastilleAccueil, 'Accueil']);
-  if (sectionActive === ACCUEIL) boutonAccueil.setAttribute('aria-current', 'page');
-
   const boutons = SECTIONS.map(section => {
     const bouton = creer('button', {
       classe: 'menu__bouton',
@@ -265,7 +257,7 @@ function afficherMenu() {
     return bouton;
   });
 
-  $('menu').replaceChildren(boutonAccueil, creer('hr', { classe: 'menu__separateur' }), ...boutons);
+  $('menu').replaceChildren(...boutons);
 }
 
 // Ouvre ou ferme le menu. Le CSS pousse la page grâce à la classe .menu-ouvert
@@ -308,6 +300,7 @@ function themeDeDepart() {
 function choisirSection(nom) {
   sectionActive = nom;
   recherche = '';
+  ecrireMemoire('section', nom);
 
   afficherMenu();
   afficherSection();
@@ -414,13 +407,8 @@ function grilleProduits(produits) {
    7. AFFICHAGE DES SECTIONS
    -------------------------------------------------------------------------- */
 
-// Point d'entrée : affiche la section active (ou la page d'accueil)
+// Point d'entrée : affiche la section active
 function afficherSection() {
-  if (sectionActive === ACCUEIL) {
-    afficherAccueil();
-    return;
-  }
-
   const section = SECTIONS.find(s => s.nom === sectionActive);
   $('titre').textContent = section.nom;
   $('intro').textContent = section.intro;
@@ -429,41 +417,6 @@ function afficherSection() {
   if (sectionActive === 'Kits IPG') afficherKitsIPG();
   else if (sectionActive === 'Résines') afficherResines();
   else afficherProduits();
-}
-
-// --- 7·0. Page d'accueil : une grande tuile par section ---
-
-// Nombre d'éléments dans une section (affiché sur sa tuile)
-function resumeSection(nom) {
-  if (nom === 'Kits IPG') {
-    return compter(Object.keys(REFS_KITS).length, 'kit', 'kits') + ' · '
-      + compter(new Set(COMPATIBILITES_IPG.map(([marque]) => marque)).size, 'marque', 'marques');
-  }
-  if (nom === 'Résines') return compter(RESINES.length, 'résine', 'résines');
-  return compter(PRODUITS.filter(p => p.section === nom).length, 'produit', 'produits');
-}
-
-function afficherAccueil() {
-  $('titre').textContent = 'Shining 3D Finder';
-  $('intro').textContent = 'Choisissez une section du catalogue.';
-  document.title = 'Shining 3D Finder';
-
-  const tuiles = SECTIONS.map(section => creer('button', {
-    classe: 'tuile glass',
-    attributs: { type: 'button', 'data-section': section.nom }
-  }, [
-    creer('span', { classe: 'tuile__icone' }, [
-      creer('img', { attributs: { src: section.icone, alt: '' } })
-    ]),
-    creer('span', { classe: 'tuile__textes' }, [
-      creer('span', { classe: 'tuile__nom', texte: section.nom }),
-      creer('span', { classe: 'tuile__intro', texte: section.intro }),
-      creer('span', { classe: 'tuile__compte', texte: resumeSection(section.nom) })
-    ]),
-    creer('span', { classe: 'tuile__fleche' }, [icone('fleche')])
-  ]));
-
-  $('contenu').replaceChildren(creer('div', { classe: 'accueil' }, tuiles));
 }
 
 // --- 7a. Sections « classiques » (caméras, imprimantes, chariots…) ---
@@ -872,13 +825,13 @@ function afficherPalette() {
 
   // Sans recherche : raccourcis vers les sections
   if (!cherche) {
-    resultatsPalette = [{ type: 'section', titre: ACCUEIL, detail: 'Toutes les sections', image: null, section: ACCUEIL }].concat(SECTIONS.map(section => ({
+    resultatsPalette = SECTIONS.map(section => ({
       type: 'section',
       titre: section.nom,
       detail: section.intro,
       image: section.icone,
       section: section.nom
-    })));
+    }));
     $('paletteEtat').textContent = 'Tapez un nom, une référence ou une marque · ↑ ↓ pour naviguer · Entrée pour ouvrir';
   } else {
     resultatsPalette = INDEX_RECHERCHE
@@ -968,9 +921,6 @@ function brancherEvenements() {
   $('voile').addEventListener('click', () => reglerMenu(false));
   $('boutonTheme').addEventListener('click', basculerTheme);
 
-  // Le logo ramène à l'accueil
-  $('logoAccueil').addEventListener('click', () => choisirSection(ACCUEIL));
-
   $('menu').addEventListener('click', event => {
     const bouton = event.target.closest('[data-section]');
     if (bouton) choisirSection(bouton.dataset.section);
@@ -981,12 +931,10 @@ function brancherEvenements() {
 
   // Clic dans le contenu : copier, ouvrir une fiche, agrandir, filtre, module
   $('contenu').addEventListener('click', event => {
-    const cible = event.target.closest('[data-section], [data-copier], [data-fiche], [data-zoom], [data-module], [data-usage]');
+    const cible = event.target.closest('[data-copier], [data-fiche], [data-zoom], [data-module], [data-usage]');
     if (!cible) return;
 
-    if (cible.dataset.section) {
-      choisirSection(cible.dataset.section);     // tuile de la page d'accueil
-    } else if (cible.dataset.copier) {
+    if (cible.dataset.copier) {
       copier(cible.dataset.copier);
     } else if (cible.dataset.fiche) {
       ouvrirFiche(cible.dataset.fiche);
