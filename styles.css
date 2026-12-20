@@ -5,9 +5,9 @@
    dégradé bleu, coins arrondis, ombres douces.
 
    Sommaire
-     1.  Couleurs, police et réglages de base (+ mode sombre)
+     1.  Couleurs, police et réglages de base
      2.  Fond et effet verre
-     3.  Menu latéral "push drawer"
+     3.  Rail d'icônes (navigation)
      4.  Barre du haut
      5.  Boutons, champs, icônes
      6.  Cartes produits
@@ -49,21 +49,6 @@
   --largeur-menu: 284px;
   --largeur-page: 1200px;
   --courbe: cubic-bezier(.2, .8, .2, 1);
-}
-
-/* Mode sombre : on ne change que les variables */
-[data-theme="dark"] {
-  --fond:        #07111F;
-  --encre:       #E4EDF6;
-  --gris:        #8FA3B8;
-  --bleu-fonce:  #6CC4FF;
-  --bleu-voile:  rgba(56, 182, 255, .16);
-
-  --verre:       rgba(18, 34, 56, .55);
-  --verre-fort:  rgba(22, 40, 64, .92);
-  --verre-bord:  rgba(255, 255, 255, .08);
-  --trait:       rgba(255, 255, 255, .08);
-  --ombre:       0 18px 40px -18px rgba(0, 0, 0, .75);
 }
 
 *,
@@ -148,136 +133,198 @@ body::before {
 
 
 /* --------------------------------------------------------------------------
-   3. MENU LATÉRAL "PUSH DRAWER"
-   Le menu est fixé à gauche et caché hors de l'écran.
-   Quand <body> a la classe .menu-ouvert :
-     - le menu glisse à l'écran ;
-     - la page se pousse à droite pour lui laisser la place
-       (grand écran : la page rétrécit ; téléphone : la page glisse).
+   3. RAIL D'ICÔNES (NAVIGATION)
+   Une barre étroite, toujours visible, avec une icône et un libellé court
+   par section.
+     - Ordinateur / tablette : à gauche, en colonne ; la page garde une
+       marge à gauche pour ne pas passer dessous.
+     - Téléphone : en bas de l'écran, en ligne, défilable du doigt.
    -------------------------------------------------------------------------- */
-.drawer {
+:root {
+  --largeur-rail: 96px;
+  --hauteur-rail-mobile: 78px;
+}
+
+.rail {
   position: fixed;
   top: 12px;
   bottom: 12px;
   left: 12px;
   z-index: 30;
-  width: calc(var(--largeur-menu) - 24px);
+  width: calc(var(--largeur-rail) - 12px);
   display: flex;
   flex-direction: column;
-  padding: 16px 12px;
-  border-radius: 22px;
-  background: var(--verre-fort);
-  transform: translateX(calc(-100% - 24px));
-  transition: transform .4s var(--courbe);
-}
-
-body.menu-ouvert .drawer {
-  transform: translateX(0);
-}
-
-.drawer__logo {
-  padding: 6px 8px 16px;
-  border-bottom: 1px solid var(--trait);
-}
-
-.drawer__logo img {
-  width: 100%;
-  height: auto;
-}
-
-.drawer__nav {
-  flex: 1;
-  overflow-y: auto;
-  padding: 10px 0;
-}
-
-/* Un bouton de section */
-.menu__bouton {
-  display: flex;
   align-items: center;
-  gap: 12px;
+  padding: 12px 6px;
+  border-radius: 24px;
+  background: var(--verre-fort);
+}
+
+/* Logo carré en haut du rail */
+.rail__logo {
+  flex: none;
+  padding: 0;
+  margin-bottom: 10px;
+  border: 0;
+  border-radius: 13px;
+  background: transparent;
+  box-shadow: 0 8px 18px -8px var(--bleu);
+}
+
+.rail__logo img {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+}
+
+/* Liste des boutons (défile si l'écran est trop petit) */
+.rail__nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
   width: 100%;
-  margin: 3px 0;
-  padding: 8px 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--trait);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.rail__nav::-webkit-scrollbar {
+  display: none;
+}
+
+/* Un bouton : pastille ronde + libellé dessous */
+.rail__bouton {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 6px 2px;
   border: 0;
   border-radius: 14px;
   background: transparent;
-  font-weight: 500;
-  text-align: left;
+  color: var(--gris);
   transition: background .2s, color .2s;
 }
 
-.menu__bouton:hover {
+.rail__bouton:hover {
   background: var(--bleu-voile);
+  color: var(--encre);
 }
 
-.menu__bouton[aria-current="page"] {
-  background: linear-gradient(135deg, var(--bleu), var(--bleu-clair));
-  color: #fff;
-  box-shadow: 0 10px 22px -12px var(--bleu);
-}
-
-/* Pastille ronde avec l'image de la section */
-.menu__icone {
+.rail__icone {
   display: grid;
   place-items: center;
-  flex: none;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: #fff;
   overflow: hidden;
-  box-shadow: 0 2px 6px rgba(14, 39, 64, .12);
+  box-shadow: 0 2px 6px rgba(14, 39, 64, .14);
+  transition: box-shadow .2s, transform .2s var(--courbe);
 }
 
-.menu__icone img {
+.rail__icone img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.menu__compte {
-  margin-left: auto;
-  font-size: 12px;
-  opacity: .7;
+.rail__libelle {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
-.drawer__bas {
-  padding-top: 12px;
-  border-top: 1px solid var(--trait);
+/* Section active : anneau bleu autour de l'icône + libellé bleu */
+.rail__bouton[aria-current="page"] {
+  color: var(--bleu-fonce);
 }
 
-/* La page qui se fait pousser */
+.rail__bouton[aria-current="page"] .rail__icone {
+  box-shadow: 0 0 0 3px var(--bleu), 0 8px 18px -6px var(--bleu);
+  transform: scale(1.04);
+}
+
+/* Petit trait indicateur à gauche de la section active */
+.rail__bouton[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 14px;
+  width: 4px;
+  height: 28px;
+  border-radius: 0 4px 4px 0;
+  background: var(--bleu);
+}
+
+/* La page laisse la place du rail à gauche */
 .page {
   min-height: 100vh;
-  transition: padding-left .4s var(--courbe), transform .4s var(--courbe);
+  padding-left: var(--largeur-rail);
 }
 
-/* Grand écran : la page rétrécit et le contenu se réorganise */
-@media (min-width: 1024px) {
-  body.menu-ouvert .page {
-    padding-left: var(--largeur-menu);
+/* ---- Téléphone : le rail passe en bas de l'écran ---- */
+@media (max-width: 700px) {
+  .rail {
+    top: auto;
+    right: 8px;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    left: 8px;
+    width: auto;
+    height: var(--hauteur-rail-mobile);
+    flex-direction: row;
+    padding: 6px 8px;
+    border-radius: 22px;
   }
-}
 
-/* Téléphone / tablette : toute la page glisse vers la droite */
-@media (max-width: 1023px) {
-  body.menu-ouvert .page {
-    transform: translateX(var(--largeur-menu));
-  }
-}
-
-/* Voile posé sur la partie visible de la page poussée (téléphone) */
-.voile {
-  position: fixed;
-  inset: 0 0 0 var(--largeur-menu);
-  z-index: 25;
-  background: rgba(14, 39, 64, .28);
-}
-
-@media (min-width: 1024px) {
-  .voile {
+  /* Le logo est déjà dans la barre du haut */
+  .rail__logo {
     display: none;
+  }
+
+  .rail__nav {
+    flex-direction: row;
+    height: 100%;
+    padding: 0;
+    border-top: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+  }
+
+  .rail__bouton {
+    width: 70px;
+    scroll-snap-align: center;
+  }
+
+  .rail__icone {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Le trait indicateur passe au-dessus de l'icône */
+  .rail__bouton[aria-current="page"]::before {
+    left: 50%;
+    top: -6px;
+    width: 26px;
+    height: 4px;
+    border-radius: 0 0 4px 4px;
+    transform: translateX(-50%);
+  }
+
+  .page {
+    padding-left: 0;
+    padding-bottom: calc(var(--hauteur-rail-mobile) + 16px);
   }
 }
 
@@ -297,8 +344,16 @@ body.menu-ouvert .drawer {
   border-radius: 18px;
 }
 
+.topbar__logo {
+  flex: none;
+  width: auto;
+  height: 30px;
+}
+
 .topbar__titre {
   min-width: 0;
+  padding-left: 14px;
+  border-left: 1px solid var(--trait);
 }
 
 .topbar h1 {
@@ -338,17 +393,6 @@ body.menu-ouvert .drawer {
 .icone svg {
   width: 100%;
   height: 100%;
-}
-
-.bouton-icone {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--trait);
-  border-radius: 12px;
-  background: var(--verre-fort);
 }
 
 .bouton {
@@ -1059,6 +1103,7 @@ input[type="search"]::-webkit-search-cancel-button {
    13. TÉLÉPHONE, ANIMATIONS RÉDUITES, IMPRESSION
    -------------------------------------------------------------------------- */
 @media (max-width: 700px) {
+
   .declencheur-recherche {
     width: auto;
   }
@@ -1070,6 +1115,16 @@ input[type="search"]::-webkit-search-cancel-button {
 
   .topbar h1 {
     font-size: 18px;
+  }
+
+  /* Sur téléphone : le titre de la section remplace le logo */
+  .topbar__logo {
+    display: none;
+  }
+
+  .topbar__titre {
+    padding-left: 4px;
+    border-left: 0;
   }
 
   /* Ligne de compatibilité sur deux rangées */
@@ -1107,16 +1162,14 @@ input[type="search"]::-webkit-search-cancel-button {
 
 @media print {
   body::before,
-  .drawer,
+  .rail,
   .topbar,
-  .voile,
   .toast {
     display: none !important;
   }
 
-  body.menu-ouvert .page {
+  .page {
     padding: 0;
-    transform: none;
   }
 
   .glass {

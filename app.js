@@ -12,7 +12,7 @@
      2.  État de l'application (ce qui est sélectionné)
      3.  Petits outils (raccourcis, mémoire, recherche tolérante)
      4.  Icônes SVG
-     5.  Menu latéral "push drawer" et thème
+     5.  Rail d'icônes (navigation)
      6.  Morceaux d'affichage réutilisables (référence, photo, carte)
      7.  Affichage des sections
      8.  Fenêtre de fiche technique
@@ -27,10 +27,16 @@
    1. RÉGLAGES
    -------------------------------------------------------------------------- */
 
-// Largeur d'écran à partir de laquelle le menu reste ouvert par défaut
-const LARGEUR_ORDINATEUR = 1024;
+// Libellés courts affichés sous les icônes du rail (place limitée).
+// Le nom complet reste visible au survol et dans le titre de la page.
+const LIBELLES_COURTS = {
+  'Caméras IOS': 'Caméras',
+  'Impression 3D': 'Impression',
+  'Scanners labo': 'Labo',
+  'Post-traitement': 'Post-trait.'
+};
 
-// Section affichée au premier lancement
+// Section affichée au tout premier lancement
 const SECTION_PAR_DEFAUT = 'Kits IPG';
 
 // Nombre maximum de résultats dans la recherche globale
@@ -163,7 +169,7 @@ function referenceConnue(ref) {
   return Boolean(ref) && !/^(à confirmer|pas de ref|selon)/i.test(ref);
 }
 
-// Mémoire du téléphone (dernière section ouverte, thème, menu).
+// Mémoire du téléphone (dernière section ouverte).
 // Protégée par try/catch : certains navigateurs privés la refusent.
 function lireMemoire(cle) {
   try {
@@ -193,10 +199,6 @@ function compter(nombre, singulier, pluriel) {
   return nombre + ' ' + (nombre > 1 ? pluriel : singulier);
 }
 
-// Vrai si l'écran est assez large pour garder le menu ouvert
-function grandEcran() {
-  return window.innerWidth >= LARGEUR_ORDINATEUR;
-}
 
 
 /* --------------------------------------------------------------------------
@@ -207,8 +209,6 @@ const TRACES_ICONES = {
   loupe:  '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   fermer: '<path d="M6 6l12 12M18 6 6 18"/>',
   copier: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
-  lune:   '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
-  soleil: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   lien:   '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
   kit:    '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M7 12h.01M12 12h.01M17 12h.01M7 16h.01M12 16h.01M17 16h.01"/>'
 };
@@ -237,63 +237,38 @@ function remplirIcones() {
 
 
 /* --------------------------------------------------------------------------
-   5. MENU LATÉRAL "PUSH DRAWER" ET THÈME
+   5. RAIL D'ICÔNES (NAVIGATION)
+   Le rail est une barre étroite toujours visible : une icône + un libellé
+   court par section. Sur ordinateur il est à gauche, sur téléphone en bas
+   (la mise en place est gérée par le CSS).
    -------------------------------------------------------------------------- */
 
-// Construit les boutons du menu à partir de SECTIONS (data.js)
+// Crée un bouton du rail
+function boutonRail(nom, pastille) {
+  const bouton = creer('button', {
+    classe: 'rail__bouton',
+    attributs: { type: 'button', 'data-section': nom, title: nom }
+  }, [
+    pastille,
+    creer('span', { classe: 'rail__libelle', texte: LIBELLES_COURTS[nom] || nom })
+  ]);
+
+  if (nom === sectionActive) bouton.setAttribute('aria-current', 'page');
+  return bouton;
+}
+
+// Construit le rail : un bouton par section de data.js
 function afficherMenu() {
-  const boutons = SECTIONS.map(section => {
-    const bouton = creer('button', {
-      classe: 'menu__bouton',
-      attributs: { type: 'button', 'data-section': section.nom }
-    }, [
-      creer('span', { classe: 'menu__icone' }, [
-        creer('img', { attributs: { src: section.icone, alt: '' } })
-      ]),
-      section.nom
-    ]);
+  const sections = SECTIONS.map(section => boutonRail(section.nom,
+    creer('span', { classe: 'rail__icone' }, [
+      creer('img', { attributs: { src: section.icone, alt: '' } })
+    ])
+  ));
 
-    if (section.nom === sectionActive) bouton.setAttribute('aria-current', 'page');
-    return bouton;
-  });
+  $('menu').replaceChildren(...sections);
 
-  $('menu').replaceChildren(...boutons);
-}
-
-// Ouvre ou ferme le menu. Le CSS pousse la page grâce à la classe .menu-ouvert
-function reglerMenu(ouvert, { memoriser = false } = {}) {
-  document.body.classList.toggle('menu-ouvert', ouvert);
-  $('boutonMenu').setAttribute('aria-expanded', String(ouvert));
-
-  // Le voile n'existe que sur téléphone
-  $('voile').hidden = !ouvert || grandEcran();
-
-  // On ne mémorise le choix que sur grand écran
-  if (memoriser && grandEcran()) ecrireMemoire('menu', ouvert ? 'ouvert' : 'ferme');
-}
-
-function basculerMenu() {
-  reglerMenu(!document.body.classList.contains('menu-ouvert'), { memoriser: true });
-}
-
-// Applique le thème clair ou sombre
-function appliquerTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  $('libelleTheme').textContent = theme === 'dark' ? 'Mode clair' : 'Mode sombre';
-  document.querySelector('#boutonTheme .icone').innerHTML = codeIcone(theme === 'dark' ? 'soleil' : 'lune');
-}
-
-function basculerTheme() {
-  const suivant = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  ecrireMemoire('theme', suivant);
-  appliquerTheme(suivant);
-}
-
-// Thème au démarrage : choix enregistré, sinon réglage du téléphone
-function themeDeDepart() {
-  const enregistre = lireMemoire('theme');
-  if (enregistre) return enregistre;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  // Sur téléphone, le rail défile horizontalement : on garde l'icône active visible
+  $('menu').querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 
 // Change de section
@@ -305,9 +280,6 @@ function choisirSection(nom) {
   afficherMenu();
   afficherSection();
   window.scrollTo({ top: 0 });
-
-  // Sur téléphone, on referme le menu après un choix
-  if (!grandEcran()) reglerMenu(false);
 }
 
 
@@ -916,18 +888,13 @@ function choisirResultat(index) {
    Un seul « écouteur » par zone, qui regarde sur quoi on a cliqué.
    -------------------------------------------------------------------------- */
 function brancherEvenements() {
-  // Menu latéral
-  $('boutonMenu').addEventListener('click', basculerMenu);
-  $('voile').addEventListener('click', () => reglerMenu(false));
-  $('boutonTheme').addEventListener('click', basculerTheme);
+  // Rail d'icônes
 
   $('menu').addEventListener('click', event => {
     const bouton = event.target.closest('[data-section]');
     if (bouton) choisirSection(bouton.dataset.section);
   });
 
-  // Le voile ne doit exister que sur téléphone : on le met à jour au redimensionnement
-  window.addEventListener('resize', () => reglerMenu(document.body.classList.contains('menu-ouvert')));
 
   // Clic dans le contenu : copier, ouvrir une fiche, agrandir, filtre, module
   $('contenu').addEventListener('click', event => {
@@ -996,8 +963,6 @@ function brancherEvenements() {
     } else if (event.key === '/' && !enTrainDeTaper) {
       event.preventDefault();
       ouvrirPalette();
-    } else if (event.key === 'Escape' && !grandEcran() && document.body.classList.contains('menu-ouvert')) {
-      reglerMenu(false);
     }
   });
 }
@@ -1007,8 +972,6 @@ function brancherEvenements() {
    12. DÉMARRAGE + MODE HORS CONNEXION
    -------------------------------------------------------------------------- */
 remplirIcones();
-appliquerTheme(themeDeDepart());
-reglerMenu(grandEcran() && lireMemoire('menu') !== 'ferme');
 brancherEvenements();
 afficherMenu();
 afficherSection();

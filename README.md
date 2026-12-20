@@ -1,6 +1,6 @@
 # Shining 3D Finder
 
-**V3** : design glassy (verre dépoli), menu latéral qui pousse la page, recherche globale `Ctrl + K` tolérante aux fautes, mode sombre.
+**V3** : design glassy (verre dépoli), rail d'icônes (à gauche sur ordinateur, en bas sur téléphone), recherche globale `Ctrl + K` tolérante aux fautes.
 
 Catalogue dentaire SHINING 3D en application web installable (PWA), hébergée sur Render.
 
@@ -11,7 +11,7 @@ Catalogue dentaire SHINING 3D en application web installable (PWA), hébergée s
 | `index.html` | La structure de la page |
 | `styles.css` | Tout le visuel (couleurs en haut du fichier) |
 | `data.js` | **Le catalogue** : produits, références, kits IPG, résines, fiches techniques |
-| `app.js` | La logique, en 12 sections commentées : menu push drawer, sections, fiches, copie des références, recherche globale |
+| `app.js` | La logique, en 12 sections commentées : rail d'icônes, sections, fiches, copie des références, recherche globale |
 | `sw.js` | Mode hors connexion (charge toujours la version en ligne en priorité) |
 | `manifest.webmanifest` | Nom et icônes de l'app installée |
 | `icons/` | Logo, icône d'écran d'accueil (iPhone et Android), favicon |
