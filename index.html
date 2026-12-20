@@ -112,6 +112,70 @@
     <p id="paletteEtat" class="palette__etat"></p>
   </dialog>
 
+  <!-- Fenêtre d'installation : affichée à l'ouverture sur smartphone
+       pour expliquer comment ajouter l'app à l'écran d'accueil.
+       app.js montre la partie iPhone OU la partie Android. -->
+  <dialog class="installation glass" id="installation" aria-labelledby="installation-titre">
+    <div class="installation__contenu">
+
+      <img class="installation__icone" src="icons/icon-192.png" alt="" width="72" height="72">
+      <h2 id="installation-titre">Installez Shining 3D Finder</h2>
+      <p class="installation__intro">
+        Ajoutez l'application sur l'écran d'accueil de votre téléphone :
+        elle s'ouvrira en plein écran, comme une vraie application, et fonctionnera même sans réseau.
+      </p>
+
+      <!-- Étapes pour iPhone / iPad (Safari) -->
+      <ol class="installation__etapes" id="etapesIOS" hidden>
+        <li>
+          <span class="installation__numero">1</span>
+          <span>Touchez le bouton <strong>Partager</strong>
+            <span class="installation__symbole" data-icone="partager"></span>
+            en bas de Safari.</span>
+        </li>
+        <li>
+          <span class="installation__numero">2</span>
+          <span>Choisissez <strong>« Sur l'écran d'accueil »</strong>
+            <span class="installation__symbole" data-icone="ajouter"></span>.</span>
+        </li>
+        <li>
+          <span class="installation__numero">3</span>
+          <span>Touchez <strong>Ajouter</strong> en haut à droite.</span>
+        </li>
+      </ol>
+
+      <!-- Étapes pour Android (Chrome) -->
+      <ol class="installation__etapes" id="etapesAndroid" hidden>
+        <li>
+          <span class="installation__numero">1</span>
+          <span>Touchez le menu <strong>⋮</strong> en haut à droite de Chrome.</span>
+        </li>
+        <li>
+          <span class="installation__numero">2</span>
+          <span>Choisissez <strong>« Installer l'application »</strong>
+            ou <strong>« Ajouter à l'écran d'accueil »</strong>.</span>
+        </li>
+        <li>
+          <span class="installation__numero">3</span>
+          <span>Confirmez avec <strong>Installer</strong>.</span>
+        </li>
+      </ol>
+
+      <!-- Bouton d'installation directe (seulement si le navigateur le propose) -->
+      <button type="button" class="bouton bouton--principal bouton--plein" id="installerMaintenant" hidden>
+        Installer maintenant
+      </button>
+
+      <!-- Case « ne plus afficher » -->
+      <label class="installation__case">
+        <input type="checkbox" id="nePlusAfficher">
+        <span>Ne plus afficher cette fenêtre</span>
+      </label>
+
+      <button type="button" class="bouton bouton--plein" id="fermerInstallation" autofocus>J'ai compris</button>
+    </div>
+  </dialog>
+
   <!-- Petit message « Référence copiée » -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

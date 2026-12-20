@@ -19,7 +19,8 @@
      9.  Copier une référence
      10. Recherche globale (Ctrl + K)
      11. Clics et saisie
-     12. Démarrage + mode hors connexion
+     12. Fenêtre d'installation (écran d'accueil du smartphone)
+     13. Démarrage + mode hors connexion
    ========================================================================== */
 
 
@@ -210,6 +211,8 @@ const TRACES_ICONES = {
   fermer: '<path d="M6 6l12 12M18 6 6 18"/>',
   copier: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
   lien:   '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  partager: '<path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/>',
+  ajouter:  '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>',
   kit:    '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M7 12h.01M12 12h.01M17 12h.01M7 16h.01M12 16h.01M17 16h.01"/>'
 };
 
@@ -969,12 +972,100 @@ function brancherEvenements() {
 
 
 /* --------------------------------------------------------------------------
-   12. DÉMARRAGE + MODE HORS CONNEXION
+   12. FENÊTRE D'INSTALLATION (écran d'accueil du smartphone)
+   S'affiche à chaque ouverture sur téléphone, sauf si :
+     - l'application est déjà installée (ouverte depuis l'écran d'accueil) ;
+     - l'utilisateur a coché « Ne plus afficher cette fenêtre ».
+   -------------------------------------------------------------------------- */
+
+// Événement fourni par Chrome (Android) pour proposer l'installation directe
+let demandeInstallation = null;
+
+// iPhone / iPad ? (les iPad récents se présentent comme un Mac tactile)
+function estIOS() {
+  return /iphone|ipad|ipod/i.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
+// Téléphone ou tablette ?
+function estMobile() {
+  return estIOS() || /android|mobile/i.test(navigator.userAgent);
+}
+
+// Vrai si l'app est déjà ouverte depuis l'écran d'accueil (mode application)
+function dejaInstallee() {
+  return window.matchMedia('(display-mode: standalone)').matches
+    || navigator.standalone === true;
+}
+
+// Affiche la fenêtre si c'est utile
+function proposerInstallation() {
+  if (!estMobile() || dejaInstallee()) return;
+  if (lireMemoire('popup-installation') === 'masquee') return;
+
+  // On montre uniquement les étapes du bon téléphone
+  $('etapesIOS').hidden = !estIOS();
+  $('etapesAndroid').hidden = estIOS();
+
+  const fenetreInstallation = $('installation');
+  if (typeof fenetreInstallation.showModal === 'function') fenetreInstallation.showModal();
+  else fenetreInstallation.setAttribute('open', '');
+}
+
+// Ferme la fenêtre et retient le choix de la case à cocher
+function fermerInstallation() {
+  if ($('nePlusAfficher').checked) ecrireMemoire('popup-installation', 'masquee');
+
+  const fenetreInstallation = $('installation');
+  if (typeof fenetreInstallation.close === 'function') fenetreInstallation.close();
+  else fenetreInstallation.removeAttribute('open');
+}
+
+function brancherInstallation() {
+  // Chrome (Android) prévient quand l'installation directe est possible
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();               // on garde la demande pour notre bouton
+    demandeInstallation = event;
+    $('installerMaintenant').hidden = false;
+  });
+
+  // Bouton « Installer maintenant » : ouvre la fenêtre d'installation de Chrome
+  $('installerMaintenant').addEventListener('click', async () => {
+    if (!demandeInstallation) return;
+    demandeInstallation.prompt();
+    const choix = await demandeInstallation.userChoice;
+    demandeInstallation = null;
+    $('installerMaintenant').hidden = true;
+    if (choix.outcome === 'accepted') {
+      ecrireMemoire('popup-installation', 'masquee');
+      fermerInstallation();
+    }
+  });
+
+  // Une fois installée, on ne propose plus la fenêtre
+  window.addEventListener('appinstalled', () => ecrireMemoire('popup-installation', 'masquee'));
+
+  // Bouton « J'ai compris », touche Échap, ou toucher le fond autour
+  $('fermerInstallation').addEventListener('click', fermerInstallation);
+  $('installation').addEventListener('cancel', event => {
+    event.preventDefault();
+    fermerInstallation();
+  });
+  $('installation').addEventListener('click', event => {
+    if (event.target === $('installation')) fermerInstallation();
+  });
+}
+
+
+/* --------------------------------------------------------------------------
+   13. DÉMARRAGE + MODE HORS CONNEXION
    -------------------------------------------------------------------------- */
 remplirIcones();
 brancherEvenements();
+brancherInstallation();
 afficherMenu();
 afficherSection();
+proposerInstallation();
 
 // Le service worker (sw.js) garde une copie de l'app pour l'ouvrir
 // même sans réseau. Il charge toujours la version en ligne en priorité.

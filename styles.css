@@ -78,6 +78,11 @@ img {
   max-width: 100%;
 }
 
+/* Un élément marqué hidden reste toujours caché, même s'il a un display dans ce fichier */
+[hidden] {
+  display: none !important;
+}
+
 button,
 input {
   font: inherit;
@@ -847,6 +852,129 @@ button.ref:hover {
   border-left: 3px solid var(--bleu);
   border-radius: 10px;
   background: var(--bleu-voile);
+}
+
+
+/* --------------------------------------------------------------------------
+   FENÊTRE D'INSTALLATION (écran d'accueil du smartphone)
+   -------------------------------------------------------------------------- */
+.installation {
+  width: min(420px, calc(100vw - 24px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border-radius: 26px;
+  background: var(--verre-fort);
+  color: var(--encre);
+  overflow-y: auto;
+}
+
+.installation[open] {
+  animation: apparition .35s var(--courbe);
+}
+
+.installation::backdrop {
+  background: rgba(14, 39, 64, .45);
+  backdrop-filter: blur(6px);
+}
+
+.installation__contenu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 22px 22px;
+  text-align: center;
+}
+
+.installation__icone {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 14px;
+  border-radius: 18px;
+  box-shadow: 0 12px 24px -10px var(--bleu);
+}
+
+.installation h2 {
+  margin-bottom: 8px;
+  font-size: 21px;
+  font-weight: 800;
+  font-variation-settings: "wdth" 112;
+}
+
+.installation__intro {
+  margin: 0 0 18px;
+  color: var(--gris);
+  font-size: 15px;
+}
+
+/* Liste des étapes numérotées */
+.installation__etapes {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.installation__etapes li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--bleu-voile);
+  font-size: 15px;
+}
+
+.installation__numero {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bleu);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* Petit symbole (partager, ajouter) dans le texte des étapes */
+.installation__symbole {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  vertical-align: -3px;
+  color: var(--bleu-fonce);
+}
+
+.installation__symbole svg {
+  width: 100%;
+  height: 100%;
+}
+
+.bouton--plein {
+  width: 100%;
+  padding: 12px 16px;
+  margin-top: 8px;
+}
+
+/* Case à cocher « Ne plus afficher » */
+.installation__case {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 4px;
+  color: var(--gris);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.installation__case input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--bleu);
 }
 
 
