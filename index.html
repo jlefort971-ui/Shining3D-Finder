@@ -1,12 +1,16 @@
 <!doctype html>
-<html lang="fr">
+<!--
+  ======================================================================
+  SHINING 3D FINDER — PAGE PRINCIPALE (V3)
+  Structure de la page :
+    1. Le menu latéral (push drawer) : les sections du catalogue
+    2. La "page" (barre du haut + contenu), poussée à droite quand le menu s'ouvre
+    3. Les fenêtres : fiche technique, recherche globale, message "copié"
+  Le contenu est généré par app.js à partir des données de data.js.
+  ======================================================================
+-->
+<html lang="fr" data-theme="light">
 <head>
-  <!-- ======================================================================
-       SHINING 3D FINDER — PAGE PRINCIPALE
-       Cette page ne contient que la structure. Le contenu est généré par
-       app.js à partir des données de data.js. Le style est dans styles.css.
-       ====================================================================== -->
-
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Shining 3D Finder</title>
@@ -28,7 +32,7 @@
   <!-- Icône de l'onglet du navigateur -->
   <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
 
-  <!-- Police Archivo (une seule famille, en largeur normale et élargie) -->
+  <!-- Police Archivo -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
@@ -38,36 +42,87 @@
 
 <body>
 
-  <!-- ===== En-tête : logo, toujours visible en haut ===== -->
-  <header class="entete">
-    <div class="entete__contenu">
-      <img class="entete__logo" src="icons/logo-finder.png" alt="Shining 3D Finder" width="2132" height="521">
+  <!-- ============================================================
+       1. MENU LATÉRAL (PUSH DRAWER)
+       ============================================================ -->
+  <aside id="menuLateral" class="drawer glass" aria-label="Sections du catalogue">
+
+    <!-- Logo -->
+    <div class="drawer__logo">
+      <img src="icons/logo-finder.png" alt="Shining 3D Finder" width="2132" height="521">
     </div>
-  </header>
 
-  <!-- ===== Menu des sections (rempli par app.js) ===== -->
-  <nav class="menu" id="menu" aria-label="Sections du catalogue"></nav>
+    <!-- Boutons des sections (remplis par app.js à partir de SECTIONS) -->
+    <nav id="menu" class="drawer__nav"></nav>
 
-  <main class="page">
+    <!-- Bas du menu : thème clair / sombre -->
+    <div class="drawer__bas">
+      <button type="button" id="boutonTheme" class="bouton bouton--discret bouton--large">
+        <span class="icone" data-icone="lune"></span>
+        <span id="libelleTheme">Mode sombre</span>
+      </button>
+    </div>
+  </aside>
 
-    <!-- Titre de la section en cours -->
-    <section class="titre-section">
-      <h1 class="titre-section__nom" id="titre"></h1>
-      <p class="titre-section__intro" id="intro"></p>
-    </section>
 
-    <!-- Contenu de la section (rempli par app.js) -->
-    <div id="contenu"></div>
+  <!-- ============================================================
+       2. LA PAGE (poussée par le menu)
+       ============================================================ -->
+  <div id="page" class="page">
 
-  </main>
+    <!-- Barre du haut -->
+    <header class="topbar glass">
+      <button type="button" id="boutonMenu" class="bouton-icone" aria-controls="menuLateral" aria-expanded="false" title="Menu">
+        <span class="icone" data-icone="menu"></span>
+      </button>
 
-  <footer class="pied">
-    Catalogue indicatif. Vérifiez les références, les résines homologuées et les
-    compatibilités implantaires auprès du fabricant.
-  </footer>
+      <div class="topbar__titre">
+        <h1 id="titre">Shining 3D Finder</h1>
+      </div>
 
-  <!-- Fenêtre des fiches techniques (remplie par app.js) -->
-  <dialog class="fiche" id="fiche" aria-labelledby="fiche-titre"></dialog>
+      <button type="button" id="boutonRecherche" class="declencheur-recherche">
+        <span class="icone" data-icone="loupe"></span>
+        <span class="declencheur-recherche__texte">Rechercher un produit, une marque d'implant…</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+    </header>
+
+    <main class="contenu-principal">
+      <!-- Phrase d'introduction de la section -->
+      <p class="intro" id="intro"></p>
+
+      <!-- Contenu de la section (rempli par app.js) -->
+      <div id="contenu"></div>
+    </main>
+
+    <footer class="pied">
+      Catalogue indicatif. Vérifiez les références, les résines homologuées et les
+      compatibilités implantaires auprès du fabricant.
+    </footer>
+  </div>
+
+  <!-- Voile cliquable qui referme le menu sur téléphone -->
+  <div id="voile" class="voile" hidden></div>
+
+
+  <!-- ============================================================
+       3. FENÊTRES
+       ============================================================ -->
+
+  <!-- Fiche technique (remplie par app.js) -->
+  <dialog class="fiche glass" id="fiche" aria-labelledby="fiche-titre"></dialog>
+
+  <!-- Recherche globale (Ctrl + K) -->
+  <dialog class="palette glass" id="palette" aria-label="Recherche globale">
+    <div class="palette__saisie">
+      <span class="icone" data-icone="loupe"></span>
+      <input id="paletteChamp" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="Ex. Aoralscan, Nobel, DM12, FabCure…">
+      <kbd>Échap</kbd>
+    </div>
+    <ul id="paletteResultats" class="palette__resultats" role="listbox"></ul>
+    <p id="paletteEtat" class="palette__etat"></p>
+  </dialog>
 
   <!-- Petit message « Référence copiée » -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
