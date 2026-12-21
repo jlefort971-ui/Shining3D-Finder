@@ -18,6 +18,7 @@
      11. Fiche technique
      12. Recherche globale, message "copié", pied de page
      13. Téléphone, animations réduites, impression
+     14. Thème « Bleu glacier » (Liquid Glass)
    ========================================================================== */
 
 
@@ -1301,6 +1302,182 @@ input[type="search"]::-webkit-search-cancel-button {
   }
 
   .glass {
+    background: #fff;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+}
+
+
+/* ==========================================================================
+   14. THÈME « BLEU GLACIER » — LIQUID GLASS
+   Fond givré avec fissures de glace, blocs de verre épais à reflets,
+   boutons et menu en capsules. Ce bloc vient en dernier : il remplace les
+   réglages de couleur et de verre ci-dessus. Pour revenir à l'ancien style,
+   il suffit de supprimer ce bloc.
+   ========================================================================== */
+:root {
+  --fond:        #DCE9FF;
+  --encre:       #0E1E4A;              /* texte principal, bleu nuit */
+  --gris:        rgba(14, 30, 74, .62);
+  --verre:       rgba(255, 255, 255, .30);
+  --verre-fort:  rgba(255, 255, 255, .45);
+  --verre-bord:  rgba(255, 255, 255, .9);
+  --trait:       rgba(14, 30, 74, .09);
+  --ombre:       0 14px 34px rgba(40, 80, 170, .18);
+  --rayon:       28px;
+  --rayon-petit: 999px;
+  --reflets:     inset 0 2px 1px rgba(255, 255, 255, .95),     /* liseré lumineux en haut */
+                 inset 0 16px 26px rgba(255, 255, 255, .32),   /* lumière dans l'épaisseur */
+                 inset 0 -10px 20px rgba(30, 70, 160, .10);    /* ombre dans le bas du verre */
+}
+
+/* Fond : dégradé bleu pâle + fissures de glace (plus de taches floues) */
+body {
+  background: var(--fond);
+}
+
+body::before {
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.3' stroke-opacity='.85'%3E%3Cpath d='M0 60 L70 80 L110 30 L180 60 L220 40 M70 80 L90 150 L40 210 M90 150 L170 140 L220 180 M110 30 L120 0 M170 140 L180 60 M40 210 L0 190'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(170deg, #EEF5FF 0%, #C4DAFF 50%, #8DB4FF 100%);
+  background-size: 220px 220px, cover;
+  filter: none;
+}
+
+/* Verre épais : flou léger pour laisser voir la glace, reflets intérieurs */
+.glass {
+  background: var(--verre);
+  border: 1px solid var(--verre-bord);
+  box-shadow: var(--reflets), var(--ombre);
+  backdrop-filter: blur(6px) saturate(160%);
+  -webkit-backdrop-filter: blur(6px) saturate(160%);
+}
+
+/* Reflet en diagonale, comme la tranche d'un bloc de verre */
+.carte,
+.compat__ligne,
+.recherche,
+.modules__panneau {
+  position: relative;
+}
+
+.carte::after,
+.compat__ligne::after,
+.recherche::after,
+.topbar::after,
+.rail::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: inherit;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, .2));
+  pointer-events: none;
+}
+
+/* Éléments flottants : verre plus opaque pour rester lisibles */
+.rail,
+.topbar {
+  background: rgba(240, 246, 255, .62);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+}
+
+.topbar {
+  border-radius: 28px;
+}
+
+.rail {
+  border-radius: 36px;
+}
+
+/* Menu : la section active est posée dans une bulle de verre */
+.rail__bouton {
+  border-radius: 26px;
+}
+
+.rail__bouton[aria-current="page"] {
+  background: rgba(255, 255, 255, .75);
+  box-shadow: inset 0 2px 1px #fff, inset 0 -4px 8px rgba(30, 70, 160, .10), 0 4px 10px rgba(40, 80, 170, .12);
+}
+
+.rail__bouton[aria-current="page"]::before {
+  display: none;                         /* la bulle remplace le petit trait */
+}
+
+.rail__icone {
+  border: 1px solid #fff;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, .9), 0 3px 8px rgba(40, 80, 170, .16);
+}
+
+@media (max-width: 700px) {
+  .rail {
+    border-radius: 39px;
+  }
+}
+
+/* Boutons et champs en capsules de verre */
+.bouton,
+.declencheur-recherche {
+  border: 1px solid rgba(255, 255, 255, .95);
+  background: rgba(255, 255, 255, .45);
+  box-shadow: inset 0 2px 1px rgba(255, 255, 255, .95), inset 0 -6px 12px rgba(30, 70, 160, .08), 0 6px 16px rgba(40, 80, 170, .12);
+  backdrop-filter: blur(10px) saturate(170%);
+  -webkit-backdrop-filter: blur(10px) saturate(170%);
+}
+
+.declencheur-recherche {
+  border-radius: 999px;
+}
+
+.bouton--principal {
+  border-color: rgba(255, 255, 255, .7);
+  background: rgba(10, 132, 214, .88);
+  box-shadow: inset 0 2px 1px rgba(255, 255, 255, .7), inset 0 -6px 12px rgba(0, 60, 130, .25), 0 10px 24px rgba(10, 132, 214, .32);
+}
+
+.bouton--discret {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Cartes produits : coins plus ronds, photo dans un cadre blanc arrondi */
+.carte__photo {
+  margin: 8px 8px 0;
+  border-radius: 22px;
+  box-shadow: inset 0 1px 2px rgba(30, 70, 160, .08);
+}
+
+/* Fenêtres (fiche, recherche, installation) : verre givré épais */
+.fiche,
+.palette,
+.installation {
+  background: rgba(240, 246, 255, .82);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border-radius: 30px;
+}
+
+.fiche::backdrop,
+.palette::backdrop {
+  background: rgba(14, 30, 74, .22);
+}
+
+/* Message « copié » : capsule de verre */
+.toast {
+  border: 1px solid #fff;
+  border-radius: 999px;
+  background: rgba(240, 246, 255, .85);
+  color: var(--encre);
+  font-weight: 700;
+  box-shadow: var(--reflets), var(--ombre);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+@media print {
+  .glass,
+  .fiche {
     background: #fff;
     box-shadow: none;
     backdrop-filter: none;
