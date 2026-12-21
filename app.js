@@ -246,32 +246,108 @@ function remplirIcones() {
    (la mise en place est gérée par le CSS).
    -------------------------------------------------------------------------- */
 
-// Crée un bouton du rail
-function boutonRail(nom, pastille) {
+// Vrai si le téléphone demande de réduire les animations
+const animationsReduites = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Vrai sur iPhone / iPad : Safari ne connaît pas navigator.vibrate,
+// mais son interrupteur natif donne un petit retour tactile.
+const vibrationIPhone = !navigator.vibrate
+  && navigator.maxTouchPoints > 0
+  && 'switch' in HTMLInputElement.prototype;
+
+// Crée un onglet du rail : le bouton, et sur iPhone la zone tactile qui vibre
+function ongletRail(nom, pastille) {
   const bouton = creer('button', {
     classe: 'rail__bouton',
-    attributs: { type: 'button', 'data-section': nom, title: nom }
+    attributs: { type: 'button', title: nom }
   }, [
     pastille,
     creer('span', { classe: 'rail__libelle', texte: LIBELLES_COURTS[nom] || nom })
   ]);
 
-  if (nom === sectionActive) bouton.setAttribute('aria-current', 'page');
-  return bouton;
+  const onglet = creer('div', { classe: 'rail__onglet', attributs: { 'data-section': nom } }, [bouton]);
+
+  // iPhone : une étiquette invisible couvre le bouton. Le doigt touche
+  // l'étiquette, qui bascule l'interrupteur caché : c'est lui qui vibre.
+  // (Depuis iOS 26.5, seul un vrai appui du doigt fait vibrer.)
+  if (vibrationIPhone) {
+    onglet.append(creer('label', {
+      classe: 'rail__toucher',
+      attributs: { for: 'interrupteurVibration', 'aria-hidden': 'true' }
+    }));
+  }
+  return onglet;
 }
 
-// Construit le rail : un bouton par section de data.js
-function afficherMenu() {
-  const sections = SECTIONS.map(section => boutonRail(section.nom,
+// Construit le rail une seule fois : un onglet par section de data.js
+function construireMenu() {
+  const onglets = SECTIONS.map(section => ongletRail(section.nom,
     creer('span', { classe: 'rail__icone' }, [
       creer('img', { attributs: { src: section.icone, alt: '' } })
     ])
   ));
 
-  $('menu').replaceChildren(...sections);
+  // La bulle de verre qui glisse sous l'onglet actif
+  $('menu').replaceChildren(creer('span', { classe: 'rail__bulle', attributs: { 'aria-hidden': 'true' } }), ...onglets);
 
-  // Sur téléphone, le rail défile horizontalement : on garde l'icône active visible
-  $('menu').querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  // iPhone : l'interrupteur caché, partagé par tous les onglets
+  if (vibrationIPhone) {
+    document.body.append(creer('input', {
+      classe: 'interrupteur-vibration',
+      attributs: { type: 'checkbox', switch: '', id: 'interrupteurVibration', tabindex: '-1', 'aria-hidden': 'true' }
+    }));
+  }
+
+  // La bulle suit l'onglet si la taille du rail change (rotation du téléphone)
+  new ResizeObserver(() => placerBulle(false)).observe($('menu'));
+}
+
+// Pose la bulle sous l'onglet actif, en glissant ou directement
+function placerBulle(glisser) {
+  const bulle = $('menu').querySelector('.rail__bulle');
+  const actif = $('menu').querySelector('[aria-current="page"]')?.parentElement;
+  if (!bulle || !actif) return;
+
+  bulle.classList.toggle('rail__bulle--glisse', glisser);
+  bulle.style.width = actif.offsetWidth + 'px';
+  bulle.style.height = actif.offsetHeight + 'px';
+  bulle.style.transform = `translate(${actif.offsetLeft}px, ${actif.offsetTop}px)`;
+}
+
+// Met à jour le rail : onglet actif, bulle et défilement
+function afficherMenu() {
+  const premiereFois = !$('menu').querySelector('.rail__bulle');
+  if (premiereFois) construireMenu();
+
+  $('menu').querySelectorAll('.rail__onglet').forEach(onglet => {
+    const bouton = onglet.querySelector('.rail__bouton');
+    if (onglet.dataset.section === sectionActive) bouton.setAttribute('aria-current', 'page');
+    else bouton.removeAttribute('aria-current');
+  });
+
+  placerBulle(!premiereFois);
+
+  // Sur téléphone, le rail défile : on ramène l'onglet actif au centre
+  const surTelephone = window.matchMedia('(max-width: 700px)').matches;
+  const actif = $('menu').querySelector('[aria-current="page"]')?.parentElement;
+  if (actif) {
+    $('menu').scrollTo({
+      left: actif.offsetLeft - ($('menu').clientWidth - actif.offsetWidth) / 2,
+      top: surTelephone ? 0 : actif.offsetTop - ($('menu').clientHeight - actif.offsetHeight) / 2,
+      behavior: premiereFois || animationsReduites() ? 'auto' : 'smooth'
+    });
+  }
+}
+
+// Retour au toucher : l'icône rebondit et le téléphone vibre un court instant
+function reagirAuToucher(onglet) {
+  // Android : 15 millisecondes. L'iPhone vibre grâce à l'étiquette ci-dessus.
+  if (navigator.vibrate) navigator.vibrate(15);
+
+  // On retire puis remet la classe pour relancer l'animation à chaque appui
+  onglet.classList.remove('rail__onglet--touche');
+  void onglet.offsetWidth;
+  onglet.classList.add('rail__onglet--touche');
 }
 
 // Change de section
@@ -894,8 +970,10 @@ function brancherEvenements() {
   // Rail d'icônes
 
   $('menu').addEventListener('click', event => {
-    const bouton = event.target.closest('[data-section]');
-    if (bouton) choisirSection(bouton.dataset.section);
+    const onglet = event.target.closest('[data-section]');
+    if (!onglet) return;
+    reagirAuToucher(onglet);
+    choisirSection(onglet.dataset.section);
   });
 
 
