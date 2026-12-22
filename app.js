@@ -288,7 +288,12 @@ function construireMenu() {
   ));
 
   // La bulle de verre qui glisse sous l'onglet actif
-  $('menu').replaceChildren(creer('span', { classe: 'rail__bulle', attributs: { 'aria-hidden': 'true' } }), ...onglets);
+  // Ordinateur : bulle de verre sous l'onglet actif.
+  // Téléphone : bouton rond qui flotte au-dessus de la barre, avec l'icône active.
+  const bulle = creer('span', { classe: 'rail__bulle', attributs: { 'aria-hidden': 'true' } }, [
+    creer('img', { classe: 'rail__bulle-icone', attributs: { src: '', alt: '' } })
+  ]);
+  $('menu').replaceChildren(bulle, ...onglets);
 
   // iPhone : l'interrupteur caché, partagé par tous les onglets
   if (vibrationIPhone) {
@@ -309,9 +314,17 @@ function placerBulle(glisser) {
   if (!bulle || !actif) return;
 
   bulle.classList.toggle('rail__bulle--glisse', glisser);
-  bulle.style.width = actif.offsetWidth + 'px';
-  bulle.style.height = actif.offsetHeight + 'px';
-  bulle.style.transform = `translate(${actif.offsetLeft}px, ${actif.offsetTop}px)`;
+
+  // Position et taille de l'onglet actif, lues par le CSS
+  bulle.style.setProperty('--x', actif.offsetLeft + 'px');
+  bulle.style.setProperty('--y', actif.offsetTop + 'px');
+  bulle.style.setProperty('--largeur', actif.offsetWidth + 'px');
+  bulle.style.setProperty('--hauteur', actif.offsetHeight + 'px');
+
+  // Le bouton flottant emporte l'icône de l'onglet actif
+  const icone = bulle.querySelector('.rail__bulle-icone');
+  const source = actif.querySelector('.rail__icone img').getAttribute('src');
+  if (icone.getAttribute('src') !== source) icone.setAttribute('src', source);
 }
 
 // Met à jour le rail : onglet actif, bulle et défilement
@@ -345,9 +358,12 @@ function reagirAuToucher(onglet) {
   if (navigator.vibrate) navigator.vibrate(15);
 
   // On retire puis remet la classe pour relancer l'animation à chaque appui
+  const bulle = $('menu').querySelector('.rail__bulle');
   onglet.classList.remove('rail__onglet--touche');
+  bulle.classList.remove('rail__bulle--touche');
   void onglet.offsetWidth;
   onglet.classList.add('rail__onglet--touche');
+  bulle.classList.add('rail__bulle--touche');
 }
 
 // Change de section
@@ -648,18 +664,132 @@ function ouvrirFenetre(elements) {
 
   fenetre.replaceChildren(
     creer('div', { classe: 'fiche__defilement' }, [
-      creer('div', { classe: 'fiche__haut' }, [boutonFermer]),
+      creer('div', { classe: 'fiche__haut' }, [
+        creer('span', { classe: 'fiche__poignee', attributs: { 'aria-hidden': 'true' } }),
+        boutonFermer
+      ]),
       ...elements
     ])
   );
 
+  if (!fenetre.open) bloquerPage();
   if (typeof fenetre.showModal === 'function') fenetre.showModal();
   else fenetre.setAttribute('open', '');
 }
 
+// Ferme la fiche : elle glisse vers le bas (téléphone) ou s'efface (ordinateur)
 function fermerFenetre() {
+  if (!fenetre.open || fenetre.classList.contains('fiche--sortie')) return;
+
+  if (animationsReduites()) {
+    fermerSansAnimation();
+    return;
+  }
+
+  const surTelephone = window.matchMedia('(max-width: 700px)').matches;
+  fenetre.classList.add('fiche--sortie');
+  fenetre.style.transition = 'transform .28s cubic-bezier(.4, 0, 1, 1), opacity .28s';
+  fenetre.style.transform = surTelephone ? 'translateY(105%)' : 'translateY(16px) scale(.97)';
+  if (!surTelephone) fenetre.style.opacity = '0';
+  setTimeout(fermerSansAnimation, 280);
+}
+
+function fermerSansAnimation() {
   if (typeof fenetre.close === 'function') fenetre.close();
-  else fenetre.removeAttribute('open');
+  else {
+    fenetre.removeAttribute('open');
+    remettreFiche();
+  }
+}
+
+// Après la fermeture : on efface les réglages du glissement et on rend la page
+function remettreFiche() {
+  fenetre.classList.remove('fiche--sortie');
+  fenetre.style.transition = '';
+  fenetre.style.transform = '';
+  fenetre.style.opacity = '';
+  fenetre.style.removeProperty('--tirage');
+  debloquerPage();
+}
+
+// Bloque la page derrière la fiche : elle ne bouge plus quand on fait
+// défiler la fiche. On garde la position pour y revenir à la fermeture.
+let positionPage = 0;
+
+function bloquerPage() {
+  positionPage = window.scrollY;
+  document.body.style.top = -positionPage + 'px';
+  document.body.classList.add('page-bloquee');
+}
+
+function debloquerPage() {
+  if (!document.body.classList.contains('page-bloquee')) return;
+  document.body.classList.remove('page-bloquee');
+  document.body.style.top = '';
+  window.scrollTo({ top: positionPage, behavior: 'instant' });
+}
+
+// Fermer la fiche d'un glissement du doigt vers le bas.
+// Le glissement ne démarre que si la fiche est déjà tout en haut ;
+// sinon le doigt fait simplement défiler son contenu.
+function brancherGlissementFiche() {
+  let geste = null;
+
+  fenetre.addEventListener('touchstart', event => {
+    if (event.touches.length !== 1 || fenetre.classList.contains('fiche--sortie')) return;
+    const zone = fenetre.querySelector('.fiche__defilement');
+    geste = {
+      departY: event.touches[0].clientY,
+      enHaut: !zone || zone.scrollTop <= 0,
+      ecart: 0,
+      tire: false,
+      points: []                         // dernières positions, pour la vitesse
+    };
+  }, { passive: true });
+
+  fenetre.addEventListener('touchmove', event => {
+    if (!geste || !geste.enHaut) return;
+    const ecart = event.touches[0].clientY - geste.departY;
+
+    if (!geste.tire) {
+      if (ecart < -6) geste = null;      // vers le haut : défilement normal
+      if (ecart < 8) return;
+      geste.tire = true;
+      fenetre.style.transition = 'none';
+    }
+
+    event.preventDefault();              // la page et la fiche ne défilent pas
+    geste.ecart = Math.max(0, ecart - 8);
+    geste.points.push({ y: geste.ecart, t: event.timeStamp });
+    if (geste.points.length > 5) geste.points.shift();
+
+    fenetre.style.transform = `translateY(${geste.ecart}px)`;
+    fenetre.style.setProperty('--tirage', Math.min(1, geste.ecart / fenetre.offsetHeight).toFixed(3));
+  }, { passive: false });
+
+  const finirGeste = () => {
+    if (!geste || !geste.tire) {
+      geste = null;
+      return;
+    }
+
+    // Vitesse du doigt sur les derniers instants (pixels par milliseconde)
+    const [premier, dernier] = [geste.points[0], geste.points[geste.points.length - 1]];
+    const vitesse = premier && dernier && dernier.t > premier.t ? (dernier.y - premier.y) / (dernier.t - premier.t) : 0;
+
+    if (geste.ecart > Math.min(140, fenetre.offsetHeight * .25) || vitesse > .5) {
+      fermerFenetre();
+    } else {
+      // Pas assez loin : la fiche remonte avec un petit rebond
+      fenetre.style.transition = 'transform .38s cubic-bezier(.3, 1.3, .5, 1)';
+      fenetre.style.transform = '';
+      fenetre.style.removeProperty('--tirage');
+    }
+    geste = null;
+  };
+
+  fenetre.addEventListener('touchend', finirGeste);
+  fenetre.addEventListener('touchcancel', finirGeste);
 }
 
 // Photo en haut de la fiche
@@ -1004,6 +1134,14 @@ function brancherEvenements() {
     recherche = event.target.value;
     afficherResultatsIPG();
   });
+
+  // Fiche : la page est rendue à la fermeture (aussi avec la touche Échap)
+  fenetre.addEventListener('close', remettreFiche);
+  fenetre.addEventListener('cancel', event => {
+    event.preventDefault();
+    fermerFenetre();
+  });
+  brancherGlissementFiche();
 
   // Fenêtre de fiche : bouton Fermer, référence copiable, ou fond sombre autour
   fenetre.addEventListener('click', event => {

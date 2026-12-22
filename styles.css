@@ -1404,6 +1404,9 @@ body::before {
   position: absolute;
   top: 0;
   left: 0;
+  width: var(--largeur, 0);
+  height: var(--hauteur, 0);
+  transform: translate(var(--x, 0), var(--y, 0));
   border-radius: 26px;
   background: rgba(255, 255, 255, .75);
   box-shadow: inset 0 2px 1px #fff, inset 0 -4px 8px rgba(30, 70, 160, .10), 0 4px 10px rgba(40, 80, 170, .12);
@@ -1586,5 +1589,234 @@ body::before {
     background: #fff;
     box-shadow: none;
     backdrop-filter: none;
+  }
+}
+
+
+/* ==========================================================================
+   15. BARRE DU BAS « BOUTON FLOTTANT » (téléphone)
+   L'onglet actif sort de la barre dans un bouton rond lumineux. Au toucher,
+   le bouton glisse jusqu'au nouvel onglet et la barre se bombe sous lui.
+   ========================================================================== */
+.rail__bulle-icone {
+  display: none;                         /* sur ordinateur, la bulle reste vide */
+}
+
+@media (max-width: 700px) {
+  :root {
+    --hauteur-bosse: 30px;               /* place au-dessus de la barre pour le bouton */
+  }
+
+  /* Le cadre du rail devient transparent : la barre est dessinée par ::before,
+     plus bas, pour laisser dépasser le bouton au-dessus */
+  .rail {
+    height: calc(var(--hauteur-rail-mobile) + var(--hauteur-bosse));
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .rail::before {
+    content: "";
+    position: absolute;
+    inset: var(--hauteur-bosse) 0 0;
+    border: 1px solid var(--verre-bord);
+    border-radius: 36px;
+    background: rgba(240, 246, 255, .62);
+    box-shadow: var(--reflets), var(--ombre);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+  }
+
+  .rail::after {
+    top: calc(var(--hauteur-bosse) + 5px);
+    border-radius: 32px;
+  }
+
+  .rail__nav {
+    margin: 0 8px;
+    padding-top: var(--hauteur-bosse);
+  }
+
+  /* Le bouton flottant, centré au-dessus de l'onglet actif.
+     La bulle porte la bosse (::before) ; le rond bleu, c'est l'image. */
+  .rail__bulle {
+    top: 6px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: none;
+    box-shadow: none;
+    transform: translateX(calc(var(--x, 0px) + var(--largeur, 0px) / 2 - 26px));
+  }
+
+  /* La bosse de la barre sous le bouton (même verre que la barre) */
+  .rail__bulle::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -10px;
+    width: 116px;
+    height: 36px;
+    margin-left: -58px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 116 36'%3E%3Cpath d='M0 35 C26 35 28 1 58 1 C88 1 90 35 116 35 L116 36 L0 36 Z' fill='%23F3F8FF' fill-opacity='.9'/%3E%3Cpath d='M0 35 C26 35 28 1 58 1 C88 1 90 35 116 35' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat;
+    background-size: 100% 100%;
+  }
+
+  .rail__bulle-icone {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+    border: 2px solid rgba(255, 255, 255, .95);
+    border-radius: 50%;
+    object-fit: contain;
+    background: radial-gradient(circle at 35% 28%, #7FB0FF, var(--bleu) 62%, var(--bleu-fonce));
+    box-shadow: 0 0 0 5px rgba(80, 140, 255, .16), 0 10px 22px -4px var(--bleu), inset 0 2px 2px rgba(255, 255, 255, .6);
+  }
+
+  /* Sur téléphone, pas de reflet qui reste sur l'onglet après le toucher */
+  .rail__bouton:hover {
+    background: transparent;
+  }
+
+  .rail__bulle--glisse {
+    transition: transform .45s cubic-bezier(.3, 1.3, .5, 1);
+  }
+
+  /* L'icône de l'onglet actif s'efface : elle est dans le bouton */
+  .rail__icone {
+    transition: opacity .2s, transform .2s;
+  }
+
+  .rail__bouton[aria-current="page"] .rail__icone {
+    opacity: 0;
+    transform: scale(.6);
+  }
+
+  /* Au toucher : le bouton rebondit et une onde part autour */
+  .rail__onglet--touche .rail__icone,
+  .rail__onglet--touche::after {
+    animation: none;
+  }
+
+  .rail__onglet--touche::after {
+    display: none;
+  }
+
+  .rail__bulle--touche .rail__bulle-icone {
+    animation: rebond .45s cubic-bezier(.3, 1.2, .5, 1);
+  }
+
+  .rail__bulle--touche::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border: 2px solid var(--bleu);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    animation: onde .55s ease-out;
+  }
+
+  .page {
+    padding-bottom: calc(var(--hauteur-rail-mobile) + var(--hauteur-bosse) + 16px);
+  }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  .rail__bulle--glisse {
+    transition: none;
+  }
+
+  .rail__bulle--touche .rail__bulle-icone,
+  .rail__bulle--touche::after {
+    animation: none;
+  }
+}
+
+
+/* ==========================================================================
+   16. FICHE : PAGE BLOQUÉE DERRIÈRE + FERMETURE PAR GLISSEMENT
+   ========================================================================== */
+
+/* Pendant qu'une fiche est ouverte, la page derrière ne bouge plus */
+body.page-bloquee {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.fiche__defilement {
+  overscroll-behavior: contain;          /* le défilement ne passe pas à la page */
+}
+
+/* Le fond sombre s'éclaircit pendant qu'on tire la fiche vers le bas */
+.fiche::backdrop {
+  opacity: calc(1 - var(--tirage, 0));
+  transition: opacity .28s;
+}
+
+.fiche--sortie::backdrop {
+  opacity: 0;
+}
+
+.fiche__poignee {
+  display: none;
+}
+
+/* Téléphone : la fiche monte du bas de l'écran, comme une feuille */
+@media (max-width: 700px) {
+  .fiche {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 44px);
+    margin: auto 0 0;
+    border-width: 1px 0 0;
+    border-radius: 30px 30px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .fiche[open] {
+    animation: monter .36s cubic-bezier(.2, .9, .3, 1);
+  }
+
+  .fiche__defilement {
+    max-height: calc(100dvh - 44px);
+  }
+
+  /* Petite barre en haut : on voit qu'on peut tirer la fiche */
+  .fiche__poignee {
+    display: block;
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 42px;
+    height: 5px;
+    margin-left: -21px;
+    border-radius: 3px;
+    background: rgba(14, 30, 74, .25);
+  }
+
+  .fiche__haut {
+    touch-action: none;                  /* tirer depuis le haut ne fait jamais défiler */
+  }
+}
+
+@keyframes monter {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fiche[open] {
+    animation: none;
   }
 }
