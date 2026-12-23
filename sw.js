@@ -9,7 +9,7 @@
    Pour forcer un nettoyage complet, augmentez le numéro de VERSION.
    ========================================================================== */
 
-const VERSION = 'finder-v14';
+const VERSION = 'finder-v15';
 
 // Fichiers indispensables, gardés dès l'installation
 const FICHIERS_DE_BASE = [
@@ -18,7 +18,6 @@ const FICHIERS_DE_BASE = [
   'styles.css',
   'data.js',
   'app.js',
-  'animations.js',
   'manifest.webmanifest',
   'icons/logo-finder.png',
   'icons/apple-touch-icon.png',

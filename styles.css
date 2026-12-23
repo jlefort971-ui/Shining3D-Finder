@@ -19,10 +19,8 @@
      12. Recherche globale, message "copié", pied de page
      13. Téléphone, animations réduites, impression
      14. Thème « Bleu glacier » (Liquid Glass)
-     15. Barre du bas « bouton flottant »
-     16. Fiche : page bloquée et fermeture par glissement
-     17. Effet goutte d'eau (téléphone)
-     18. Animations « Fluide »
+     15 à 17. Bulle du menu, fiche, effet goutte
+     18. Capsules de verre (barre du bas, onglets MetiSmile, filtres Résines)
    ========================================================================== */
 
 
@@ -1829,13 +1827,10 @@ body.page-bloquee {
 /* ==========================================================================
    17. EFFET GOUTTE D'EAU (TÉLÉPHONE)
    Quand on change d'onglet, la goutte bleue s'étire et se penche dans le sens
-   du déplacement, une petite gouttelette la suit avec un léger retard, puis
-   la goutte se reforme avec un petit rebond en arrivant.
+   du déplacement, puis se reforme avec un petit rebond en arrivant.
+   (Depuis la section 18, la goutte est remplacée par une capsule de verre :
+   ces animations ne servent plus que si l'on supprime la section 18.)
    ========================================================================== */
-.rail__gouttelette {
-  display: none;                         /* sur ordinateur, pas de gouttelette */
-}
-
 @media (max-width: 700px) {
   .rail__bulle-icone {
     transform-origin: center;
@@ -1847,28 +1842,6 @@ body.page-bloquee {
 
   .rail__bulle.liquide--gauche .rail__bulle-icone {
     animation: goutte-gauche .75s cubic-bezier(.3, .7, .3, 1);
-  }
-
-  /* La gouttelette : même centre que la goutte, mais elle arrive plus tard */
-  .rail__gouttelette {
-    position: absolute;
-    top: 22px;
-    left: 0;
-    display: block;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 28%, #7FB0FF, var(--bleu) 62%, var(--bleu-fonce));
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, .7);
-    opacity: 0;
-    pointer-events: none;
-    transform: translateX(calc(var(--x, 0px) + var(--largeur, 0px) / 2 - 9px));
-    transition: transform .8s cubic-bezier(.25, .8, .25, 1);
-  }
-
-  .rail__gouttelette.liquide--droite,
-  .rail__gouttelette.liquide--gauche {
-    animation: gouttelette .8s ease-out;
   }
 }
 
@@ -1890,111 +1863,217 @@ body.page-bloquee {
   100% { transform: scale(1, 1); }
 }
 
-@keyframes gouttelette {
-  0%   { opacity: 0; scale: .4; }
-  15%  { opacity: .95; scale: 1; }
-  70%  { opacity: .8; scale: .7; }
-  100% { opacity: 0; scale: .2; }
-}
+/* ==========================================================================
+   18. CAPSULES DE VERRE : BARRE DU BAS, ONGLETS METISMILE, FILTRES RÉSINES
+   La barre du bas est un tube de verre transparent : bord légèrement foncé,
+   long reflet blanc à l'intérieur, deux points de lumière et une ombre douce.
+   L'onglet actif est une petite capsule du même verre qui glisse dedans.
+   ========================================================================== */
+@media (max-width: 700px) {
+  :root {
+    --hauteur-bosse: 0px;                /* plus de bosse : tout tient dans le tube */
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  .rail__gouttelette {
+  /* Le tube */
+  .rail::before {
+    inset: 0;
+    border-radius: 999px;
+    border: 1px solid rgba(90, 110, 140, .45);
+    background-color: rgba(235, 243, 255, .35);
+    background-image:
+      radial-gradient(14px 9px at 7% 28%, rgba(255, 255, 255, .95), transparent 70%),   /* point de lumière à gauche */
+      radial-gradient(10px 7px at 94% 76%, rgba(255, 255, 255, .9), transparent 70%),   /* point de lumière à droite */
+      linear-gradient(180deg, rgba(255, 255, 255, .34) 0%, rgba(255, 255, 255, .10) 45%, rgba(255, 255, 255, .22) 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, .55),     /* liseré clair intérieur */
+      inset 0 -8px 14px rgba(255, 255, 255, .35),   /* lumière qui remonte du bas */
+      inset 0 8px 14px rgba(40, 60, 90, .10),       /* ombre en haut du tube */
+      0 16px 22px -10px rgba(20, 40, 80, .45);      /* ombre portée sous la capsule */
+    backdrop-filter: blur(10px) saturate(170%);
+    -webkit-backdrop-filter: blur(10px) saturate(170%);
+  }
+
+  /* Le long reflet blanc, en haut du tube */
+  .rail::after {
+    top: 9px;
+    left: 34px;
+    right: 34px;
+    bottom: auto;
+    height: 7px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .85) 12%, rgba(255, 255, 255, .55) 70%, rgba(255, 255, 255, 0));
+    z-index: 3;
+  }
+
+  .rail__nav {
+    margin: 0 8px;
+    padding: 0 8px;                      /* place pour la capsule de l'onglet au bord */
+  }
+
+  /* L'onglet actif : une petite capsule de verre qui glisse */
+  .rail__bulle {
+    top: 9px;
+    width: calc(var(--largeur, 0px) + 14px);
+    height: calc(var(--hauteur-rail-mobile) - 18px);
+    border-radius: 999px;
+    transform: translateX(calc(var(--x, 0px) - 7px));
+    border: 1px solid rgba(80, 110, 150, .45);
+    background:
+      radial-gradient(9px 6px at 18% 26%, rgba(255, 255, 255, .95), transparent 70%),
+      radial-gradient(7px 5px at 84% 78%, rgba(255, 255, 255, .85), transparent 70%),
+      linear-gradient(180deg, rgba(255, 255, 255, .82), rgba(232, 242, 255, .62) 50%, rgba(255, 255, 255, .78));
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, .7),
+      inset 0 -6px 10px rgba(255, 255, 255, .45),
+      inset 0 6px 10px rgba(40, 60, 90, .10),
+      0 8px 14px -6px rgba(20, 40, 80, .35);
+  }
+
+  .rail__bulle::before {                 /* reflet allongé dans la petite capsule */
+    left: 18%;
+    top: 6px;
+    width: 64%;
+    height: 4px;
+    margin-left: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .85);
+  }
+
+  .rail__bulle-icone {                   /* plus de rond bleu flottant */
     display: none;
+  }
+
+  .rail__bouton[aria-current="page"] .rail__icone {
+    opacity: 1;
+    transform: none;
+    border-color: #fff;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, .9), 0 3px 8px rgba(40, 80, 170, .16);
+  }
+
+  .rail__bulle--touche::after {          /* pas d'onde bleue : la capsule suffit */
+    display: none;
+  }
+
+  .rail__bouton[aria-current="page"] .rail__libelle {
+    color: var(--bleu-fonce);
+  }
+
+  .rail__bulle--glisse {
+    transition: transform .5s cubic-bezier(.3, 1.25, .5, 1), width .3s;
+  }
+
+  /* En glissant, la capsule s'allonge un peu puis reprend sa forme */
+  .rail__bulle.liquide--droite,
+  .rail__bulle.liquide--gauche {
+    animation: capsule-etire .6s cubic-bezier(.3, .7, .3, 1);
+  }
+
+  .page {
+    padding-bottom: calc(var(--hauteur-rail-mobile) + 24px);
   }
 }
 
-
-/* ==========================================================================
-   18. ANIMATIONS « FLUIDE »
-   Les réglages visuels utilisés par animations.js.
-   ========================================================================== */
-
-/* Les éléments qui arrivent de côté n'élargissent pas la page */
-.page {
-  overflow-x: clip;
+@keyframes capsule-etire {
+  0%   { scale: 1 1; }
+  25%  { scale: 1.25 .92; }
+  65%  { scale: .96 1.04; }
+  100% { scale: 1 1; }
 }
 
-/* Les boutons s'enfoncent légèrement sous le doigt */
-.ref,
-.bouton,
-.bouton-fiche,
-.puce,
-.declencheur-recherche,
-button.carte__photo {
-  transition: scale .15s cubic-bezier(.22, 1, .36, 1), transform .15s, background .2s, border-color .2s, color .2s;
-}
-
-.ref:active,
-.bouton:active,
-.bouton-fiche:active,
-.puce:active,
-.declencheur-recherche:active,
-button.carte__photo:active {
-  scale: .97;
-  transition-duration: .08s;
-}
-
-div.ref:active {
-  scale: 1;                              /* référence inconnue : ce n'est pas un bouton */
-}
-
-/* Éléments retirés d'une liste : ils s'effacent sans prendre de place */
-#grilleResines,
-#resultatsIPG {
-  position: relative;
-}
-
-.en-sortie {
-  position: absolute;
-  margin: 0;
-  pointer-events: none;
-}
-
-/* Compteur : l'ancien chiffre est posé sur le nouveau pendant l'échange */
-.compteur {
-  font-variant-numeric: tabular-nums;
-}
-
-.chiffre {
-  position: relative;
-  display: inline-block;
-}
-
-.chiffre__ancien {
-  position: absolute;
-  inset: 0;
-  text-align: center;
-}
-
-.chiffre__nouveau {
-  display: inline-block;
-}
-
-/* MetiSmile : la pastille bleue passe derrière le texte des onglets */
+/* --- Onglets des machines (modules MetiSmile) : le même tube de verre --- */
 .modules__onglets {
   position: relative;
+  padding: 5px;
+  border: 1px solid rgba(90, 110, 140, .45);
+  border-radius: 999px;
+  background-color: rgba(235, 243, 255, .35);
+  background-image:
+    radial-gradient(12px 8px at 5% 30%, rgba(255, 255, 255, .95), transparent 70%),
+    radial-gradient(9px 6px at 96% 74%, rgba(255, 255, 255, .9), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, .34) 0%, rgba(255, 255, 255, .10) 45%, rgba(255, 255, 255, .22) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .55),
+    inset 0 -6px 12px rgba(255, 255, 255, .35),
+    inset 0 6px 12px rgba(40, 60, 90, .10),
+    0 12px 18px -10px rgba(20, 40, 80, .4);
+  backdrop-filter: blur(10px) saturate(170%);
+  -webkit-backdrop-filter: blur(10px) saturate(170%);
+}
+
+.modules__onglets::after {                /* long reflet blanc en haut du tube */
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 22px;
+  right: 22px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .85) 12%, rgba(255, 255, 255, .5) 70%, rgba(255, 255, 255, 0));
+  pointer-events: none;
 }
 
 .modules__onglet {
+  border-radius: 999px;
+}
+
+/* l'onglet choisi : une petite capsule de verre claire */
+.modules__onglet[aria-selected="true"] {
+  border: 1px solid rgba(80, 110, 150, .45);
+  background:
+    radial-gradient(8px 5px at 16% 28%, rgba(255, 255, 255, .95), transparent 70%),
+    radial-gradient(6px 4px at 86% 76%, rgba(255, 255, 255, .85), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, .85), rgba(232, 242, 255, .65) 50%, rgba(255, 255, 255, .8));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .7),
+    inset 0 -4px 8px rgba(255, 255, 255, .45),
+    inset 0 4px 8px rgba(40, 60, 90, .10),
+    0 6px 12px -6px rgba(20, 40, 80, .35);
+  color: var(--bleu-fonce);
+}
+
+/* --- Filtres des résines : chaque puce est une petite capsule de verre --- */
+.puce {
   position: relative;
-  z-index: 1;
+  border: 1px solid rgba(90, 110, 140, .4);
+  border-radius: 999px;
+  background:
+    radial-gradient(8px 5px at 14% 30%, rgba(255, 255, 255, .95), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .18) 50%, rgba(255, 255, 255, .38));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .6),
+    inset 0 -4px 8px rgba(255, 255, 255, .35),
+    inset 0 4px 8px rgba(40, 60, 90, .08),
+    0 6px 12px -8px rgba(20, 40, 80, .35);
+  backdrop-filter: blur(8px) saturate(170%);
+  -webkit-backdrop-filter: blur(8px) saturate(170%);
 }
 
-.modules__pastille {
-  position: absolute;
-  z-index: 0;
-  border-radius: 10px;
-  background: var(--bleu);
-  pointer-events: none;
+/* filtre coché : capsule teintée de bleu */
+.puce[aria-pressed="true"] {
+  border-color: rgba(10, 100, 180, .55);
+  background:
+    radial-gradient(8px 5px at 14% 30%, rgba(255, 255, 255, .95), transparent 70%),
+    linear-gradient(180deg, rgba(120, 180, 255, .55), rgba(10, 132, 214, .35) 50%, rgba(120, 190, 255, .5));
+  color: var(--bleu-fonce);
 }
 
-.modules__onglets--glisse .modules__onglet[aria-selected="true"] {
-  background: transparent;
-}
-
-/* Téléphone : le message « copiée » passe au-dessus du menu au lieu de le couvrir */
+/* Sur téléphone, les onglets MetiSmile restent sur une seule ligne qui défile */
 @media (max-width: 700px) {
-  .toast {
-    bottom: calc(var(--hauteur-rail-mobile) + var(--hauteur-bosse) + 20px + env(safe-area-inset-bottom));
+  .modules__onglets {
+    display: flex;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .modules__onglets::-webkit-scrollbar {
+    display: none;
+  }
+
+  .modules__onglet {
+    flex: none;
+    white-space: nowrap;
   }
 }
+

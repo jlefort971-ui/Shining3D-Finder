@@ -293,9 +293,7 @@ function construireMenu() {
   const bulle = creer('span', { classe: 'rail__bulle', attributs: { 'aria-hidden': 'true' } }, [
     creer('img', { classe: 'rail__bulle-icone', attributs: { src: '', alt: '' } })
   ]);
-  // Téléphone : petite gouttelette qui suit la goutte quand elle change d'onglet
-  const gouttelette = creer('span', { classe: 'rail__gouttelette', attributs: { 'aria-hidden': 'true' } });
-  $('menu').replaceChildren(gouttelette, bulle, ...onglets);
+  $('menu').replaceChildren(bulle, ...onglets);
 
   // iPhone : l'interrupteur caché, partagé par tous les onglets
   if (vibrationIPhone) {
@@ -318,28 +316,21 @@ function placerBulle(glisser) {
   bulle.classList.toggle('rail__bulle--glisse', glisser);
 
   // Effet goutte d'eau : en changeant d'onglet, la goutte s'étire dans le sens
-  // du déplacement, une gouttelette la suit, puis elle se reforme en arrivant
+  // du déplacement, puis elle se reforme en arrivant
   const ancienX = parseFloat(bulle.style.getPropertyValue('--x'));
   const nouveauX = actif.offsetLeft;
-  const gouttelette = $('menu').querySelector('.rail__gouttelette');
   if (glisser && !isNaN(ancienX) && ancienX !== nouveauX && !animationsReduites()) {
     const sens = nouveauX > ancienX ? 'droite' : 'gauche';
-    [bulle, gouttelette].forEach(el => {
-      if (!el) return;
-      el.classList.remove('liquide--droite', 'liquide--gauche');
-      void el.offsetWidth;                 // relance l'animation à chaque changement
-      el.classList.add('liquide--' + sens);
-    });
+    bulle.classList.remove('liquide--droite', 'liquide--gauche');
+    void bulle.offsetWidth;                // relance l'animation à chaque changement
+    bulle.classList.add('liquide--' + sens);
   }
 
-  // Position et taille de l'onglet actif, lues par le CSS (goutte et gouttelette)
-  [bulle, gouttelette].forEach(el => {
-    if (!el) return;
-    el.style.setProperty('--x', nouveauX + 'px');
-    el.style.setProperty('--y', actif.offsetTop + 'px');
-    el.style.setProperty('--largeur', actif.offsetWidth + 'px');
-    el.style.setProperty('--hauteur', actif.offsetHeight + 'px');
-  });
+  // Position et taille de l'onglet actif, lues par le CSS
+  bulle.style.setProperty('--x', nouveauX + 'px');
+  bulle.style.setProperty('--y', actif.offsetTop + 'px');
+  bulle.style.setProperty('--largeur', actif.offsetWidth + 'px');
+  bulle.style.setProperty('--hauteur', actif.offsetHeight + 'px');
 
   // Le bouton flottant emporte l'icône de l'onglet actif
   const icone = bulle.querySelector('.rail__bulle-icone');
@@ -667,6 +658,11 @@ function afficherModulesMetiSmile() {
       ])
     ])
   );
+
+  // Sur téléphone, les onglets défilent sur une ligne : on ramène l'onglet choisi au centre
+  const barre = $('modules').querySelector('.modules__onglets');
+  const choisi = barre.querySelector('[aria-selected="true"]');
+  if (choisi) barre.scrollLeft = choisi.offsetLeft - (barre.clientWidth - choisi.offsetWidth) / 2;
 }
 
 
