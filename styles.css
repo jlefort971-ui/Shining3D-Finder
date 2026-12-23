@@ -19,6 +19,10 @@
      12. Recherche globale, message "copié", pied de page
      13. Téléphone, animations réduites, impression
      14. Thème « Bleu glacier » (Liquid Glass)
+     15. Barre du bas « bouton flottant »
+     16. Fiche : page bloquée et fermeture par glissement
+     17. Effet goutte d'eau (téléphone)
+     18. Animations « Fluide »
    ========================================================================== */
 
 
@@ -1896,5 +1900,101 @@ body.page-bloquee {
 @media (prefers-reduced-motion: reduce) {
   .rail__gouttelette {
     display: none;
+  }
+}
+
+
+/* ==========================================================================
+   18. ANIMATIONS « FLUIDE »
+   Les réglages visuels utilisés par animations.js.
+   ========================================================================== */
+
+/* Les éléments qui arrivent de côté n'élargissent pas la page */
+.page {
+  overflow-x: clip;
+}
+
+/* Les boutons s'enfoncent légèrement sous le doigt */
+.ref,
+.bouton,
+.bouton-fiche,
+.puce,
+.declencheur-recherche,
+button.carte__photo {
+  transition: scale .15s cubic-bezier(.22, 1, .36, 1), transform .15s, background .2s, border-color .2s, color .2s;
+}
+
+.ref:active,
+.bouton:active,
+.bouton-fiche:active,
+.puce:active,
+.declencheur-recherche:active,
+button.carte__photo:active {
+  scale: .97;
+  transition-duration: .08s;
+}
+
+div.ref:active {
+  scale: 1;                              /* référence inconnue : ce n'est pas un bouton */
+}
+
+/* Éléments retirés d'une liste : ils s'effacent sans prendre de place */
+#grilleResines,
+#resultatsIPG {
+  position: relative;
+}
+
+.en-sortie {
+  position: absolute;
+  margin: 0;
+  pointer-events: none;
+}
+
+/* Compteur : l'ancien chiffre est posé sur le nouveau pendant l'échange */
+.compteur {
+  font-variant-numeric: tabular-nums;
+}
+
+.chiffre {
+  position: relative;
+  display: inline-block;
+}
+
+.chiffre__ancien {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+}
+
+.chiffre__nouveau {
+  display: inline-block;
+}
+
+/* MetiSmile : la pastille bleue passe derrière le texte des onglets */
+.modules__onglets {
+  position: relative;
+}
+
+.modules__onglet {
+  position: relative;
+  z-index: 1;
+}
+
+.modules__pastille {
+  position: absolute;
+  z-index: 0;
+  border-radius: 10px;
+  background: var(--bleu);
+  pointer-events: none;
+}
+
+.modules__onglets--glisse .modules__onglet[aria-selected="true"] {
+  background: transparent;
+}
+
+/* Téléphone : le message « copiée » passe au-dessus du menu au lieu de le couvrir */
+@media (max-width: 700px) {
+  .toast {
+    bottom: calc(var(--hauteur-rail-mobile) + var(--hauteur-bosse) + 20px + env(safe-area-inset-bottom));
   }
 }

@@ -12,6 +12,7 @@ Catalogue dentaire SHINING 3D en application web installable (PWA), hébergée s
 | `styles.css` | Tout le visuel (couleurs en haut du fichier) |
 | `data.js` | **Le catalogue** : produits, références, kits IPG, résines, fiches techniques |
 | `app.js` | La logique, en 12 sections commentées : rail d'icônes, sections, fiches, copie des références, recherche globale |
+| `animations.js` | Les animations « Fluide », ajoutées par-dessus `app.js` (à retirer d'une ligne dans `index.html`) |
 | `sw.js` | Mode hors connexion (charge toujours la version en ligne en priorité) |
 | `manifest.webmanifest` | Nom et icônes de l'app installée |
 | `icons/` | Logo, icône d'écran d'accueil (iPhone et Android), favicon |
