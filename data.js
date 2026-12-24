@@ -49,7 +49,7 @@ const PRODUITS = [
   {
     section:     "Caméras IOS",
     nom:         "Aoralscan Elite Wireless",
-    ref:         "À confirmer",
+    ref:         "À confirmer selon le kit",
     description: "Scanner intraoral sans fil avec technologie IPG.",
     image:       "assets/shining_elite_ipg.png"
   },
@@ -63,7 +63,7 @@ const PRODUITS = [
   {
     section:     "Caméras IOS",
     nom:         "Aoralscan Elite filaire",
-    ref:         "À confirmer",
+    ref:         "À confirmer selon le kit",
     description: "Scanner intraoral avec photogrammétrie IPG intégrée.",
     image:       "assets/elite_filaire.png"
   },
