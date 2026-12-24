@@ -37,8 +37,8 @@ const LIBELLES_COURTS = {
   'Post-traitement': 'Post-trait.'
 };
 
-// Section affichée au tout premier lancement
-const SECTION_PAR_DEFAUT = 'Kits IPG';
+// Écran affiché à l'ouverture : le Catalogue (liste des sections)
+const CATALOGUE = null;
 
 // Nombre maximum de résultats dans la recherche globale
 const MAX_RESULTATS = 30;
@@ -48,11 +48,9 @@ const MAX_RESULTATS = 30;
    2. ÉTAT DE L'APPLICATION
    -------------------------------------------------------------------------- */
 
-// Section affichée : on reprend la dernière ouverte si elle existe encore
-let sectionActive = lireMemoire('section') || SECTION_PAR_DEFAUT;
-if (!SECTIONS.some(section => section.nom === sectionActive)) {
-  sectionActive = SECTION_PAR_DEFAUT;
-}
+// Section affichée (CATALOGUE = l'écran d'accueil qui liste toutes les sections).
+// L'app s'ouvre toujours sur le Catalogue.
+let sectionActive = CATALOGUE;
 
 // Texte tapé dans la recherche des kits IPG
 let recherche = '';
@@ -213,7 +211,9 @@ const TRACES_ICONES = {
   lien:   '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
   partager: '<path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/>',
   ajouter:  '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>',
-  kit:    '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M7 12h.01M12 12h.01M17 12h.01M7 16h.01M12 16h.01M17 16h.01"/>'
+  kit:    '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M7 12h.01M12 12h.01M17 12h.01M7 16h.01M12 16h.01M17 16h.01"/>',
+  chevron: '<path d="m9 5 7 7-7 7"/>',
+  retour:  '<path d="m15 5-7 7 7 7"/>'
 };
 
 // Code SVG d'une icône
@@ -311,6 +311,7 @@ function construireMenu() {
 function placerBulle(glisser) {
   const bulle = $('menu').querySelector('.rail__bulle');
   const actif = $('menu').querySelector('[aria-current="page"]')?.parentElement;
+  if (bulle) bulle.classList.toggle('rail__bulle--cachee', !actif);   // Catalogue : aucune section active
   if (!bulle || !actif) return;
 
   bulle.classList.toggle('rail__bulle--glisse', glisser);
@@ -381,7 +382,6 @@ function reagirAuToucher(onglet) {
 function choisirSection(nom) {
   sectionActive = nom;
   recherche = '';
-  ecrireMemoire('section', nom);
 
   afficherMenu();
   afficherSection();
@@ -487,6 +487,10 @@ function grilleProduits(produits) {
 
 // Point d'entrée : affiche la section active
 function afficherSection() {
+  // Bouton « ‹ Catalogue » : visible seulement dans une section
+  $('retourCatalogue').hidden = sectionActive === CATALOGUE;
+  if (sectionActive === CATALOGUE) return afficherCatalogue();
+
   const section = SECTIONS.find(s => s.nom === sectionActive);
   $('titre').textContent = section.nom;
   $('intro').textContent = section.intro;
@@ -495,6 +499,38 @@ function afficherSection() {
   if (sectionActive === 'Kits IPG') afficherKitsIPG();
   else if (sectionActive === 'Résines') afficherResines();
   else afficherProduits();
+}
+
+// --- 7·0. Le Catalogue : l'écran d'accueil, une liste groupée des 8 sections ---
+function afficherCatalogue() {
+  $('titre').textContent = 'Shining 3D Finder';
+  $('intro').textContent = 'Catalogue dentaire et références fabricant.';
+  document.title = 'Shining 3D Finder';
+
+  const lignes = SECTIONS.map(section => creer('button', {
+    classe: 'catalogue__ligne',
+    attributs: { type: 'button', 'data-ouvrir': section.nom }
+  }, [
+    creer('img', { classe: 'catalogue__icone', attributs: { src: section.icone, alt: '', loading: 'lazy' } }),
+    creer('span', { classe: 'catalogue__texte' }, [
+      creer('span', { classe: 'catalogue__nom', texte: section.nom }),
+      creer('span', { classe: 'catalogue__detail', texte: detailSection(section.nom) })
+    ]),
+    icone('chevron')
+  ]));
+
+  $('contenu').replaceChildren(
+    creer('h2', { classe: 'groupe__titre', texte: 'Catalogue' }),
+    creer('div', { classe: 'groupe' }, lignes)
+  );
+}
+
+// Petite ligne sous le nom de chaque section : combien de produits elle contient
+function detailSection(nom) {
+  if (nom === 'Kits IPG') return compter(COMPATIBILITES_IPG.length, 'marque d\'implant', 'marques d\'implants');
+  if (nom === 'Résines') return compter(RESINES.length, 'résine', 'résines');
+  const nombre = PRODUITS.filter(p => p.section === nom).length;
+  return compter(nombre, 'produit', 'produits');
 }
 
 // --- 7a. Sections « classiques » (caméras, imprimantes, chariots…) ---
@@ -634,8 +670,6 @@ function afficherResultatsIPG() {
 
 // --- 7d. Les trois modules MetiSmile ---
 function afficherModulesMetiSmile() {
-  const module = MODULES_METISMILE[moduleActif];
-
   const onglets = MODULES_METISMILE.map((m, index) => creer('button', {
     classe: 'modules__onglet',
     texte: m.titre,
@@ -645,19 +679,38 @@ function afficherModulesMetiSmile() {
   $('modules').replaceChildren(
     creer('h2', { classe: 'sous-titre', texte: 'Ce que fait MetiSmile' }),
     creer('div', { classe: 'modules__onglets', attributs: { role: 'tablist', 'aria-label': 'Fonctions MetiSmile' } }, onglets),
-    creer('div', { classe: 'modules__panneau glass', attributs: { role: 'tabpanel' } }, [
-      creer('h3', { texte: module.titre }),
-      creer('p', {}, [creer('strong', { texte: module.introduction })]),
-      creer('p', { texte: module.description }),
-      creer('h4', { texte: 'Fonctionnalités' }),
-      creer('ul', {}, module.points.map(point => creer('li', { texte: point }))),
-      creer('div', { classe: 'interet' }, [
-        creer('strong', { texte: 'Intérêt clinique' }),
-        creer('br'),
-        module.interet
-      ])
-    ])
+    creer('div', { classe: 'modules__panneau glass', attributs: { role: 'tabpanel' } }, contenuModule())
   );
+}
+
+// Contenu du panneau pour le module choisi
+function contenuModule() {
+  const module = MODULES_METISMILE[moduleActif];
+  return [
+    creer('h3', { texte: module.titre }),
+    creer('p', {}, [creer('strong', { texte: module.introduction })]),
+    creer('p', { texte: module.description }),
+    creer('h4', { texte: 'Fonctionnalités' }),
+    creer('ul', {}, module.points.map(point => creer('li', { texte: point }))),
+    creer('div', { classe: 'interet' }, [
+      creer('strong', { texte: 'Intérêt clinique' }),
+      creer('br'),
+      module.interet
+    ])
+  ];
+}
+
+// Changement d'onglet : on ne reconstruit pas le bloc (ce qui faisait clignoter
+// le verre sur iPhone) ; on change seulement l'onglet choisi et le texte du panneau
+function choisirModule(index) {
+  moduleActif = index;
+  const zone = $('modules');
+  const panneau = zone.querySelector('.modules__panneau');
+  if (!panneau) return afficherModulesMetiSmile();
+  zone.querySelectorAll('.modules__onglet').forEach(onglet => {
+    onglet.setAttribute('aria-selected', String(Number(onglet.dataset.module) === index));
+  });
+  panneau.replaceChildren(...contenuModule());
 }
 
 
@@ -1120,6 +1173,9 @@ function brancherEvenements() {
 
   // Clic dans le contenu : copier, ouvrir une fiche, agrandir, filtre, module
   $('contenu').addEventListener('click', event => {
+    const ouvrir = event.target.closest('[data-ouvrir]');
+    if (ouvrir) return choisirSection(ouvrir.dataset.ouvrir);
+
     const cible = event.target.closest('[data-copier], [data-fiche], [data-zoom], [data-module], [data-usage]');
     if (!cible) return;
 
@@ -1134,8 +1190,7 @@ function brancherEvenements() {
       usagesCoches.has(usage) ? usagesCoches.delete(usage) : usagesCoches.add(usage);
       afficherListeResines();
     } else if (cible.dataset.module !== undefined) {
-      moduleActif = Number(cible.dataset.module);
-      afficherModulesMetiSmile();
+      choisirModule(Number(cible.dataset.module));
     }
   });
 
@@ -1166,6 +1221,10 @@ function brancherEvenements() {
 
   // Recherche globale
   $('boutonRecherche').addEventListener('click', ouvrirPalette);
+
+  // Retour au Catalogue : bouton « ‹ Catalogue » et logo du menu
+  $('retourCatalogue').addEventListener('click', () => choisirSection(CATALOGUE));
+  document.querySelector('.rail__logo').addEventListener('click', () => choisirSection(CATALOGUE));
   $('paletteChamp').addEventListener('input', () => {
     indexPalette = 0;
     afficherPalette();

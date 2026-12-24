@@ -18,11 +18,9 @@
      11. Fiche technique
      12. Recherche globale, message "copié", pied de page
      13. Téléphone, animations réduites, impression
-     14. Thème « Bleu glacier » (Liquid Glass)
-     15 à 17. Bulle du menu, fiche, effet goutte
-     18. Capsules de verre (barre du bas, onglets MetiSmile, filtres Résines)
-     19. Fond « réseau » bleu nuit
-     20. Onglets MetiSmile empilés
+     15. Barre du bas sur téléphone
+     16. Fiche : fermeture par glissement
+     21. Style Apple (fond gris clair, listes groupées, capsule de verre)
    ========================================================================== */
 
 
@@ -1310,294 +1308,6 @@ input[type="search"]::-webkit-search-cancel-button {
 
 
 /* ==========================================================================
-   14. THÈME « BLEU GLACIER » — LIQUID GLASS
-   Fond givré avec fissures de glace, blocs de verre épais à reflets,
-   boutons et menu en capsules. Ce bloc vient en dernier : il remplace les
-   réglages de couleur et de verre ci-dessus. Pour revenir à l'ancien style,
-   il suffit de supprimer ce bloc.
-   ========================================================================== */
-:root {
-  --fond:        #DCE9FF;
-  --encre:       #0E1E4A;              /* texte principal, bleu nuit */
-  --gris:        rgba(14, 30, 74, .62);
-  --verre:       rgba(255, 255, 255, .30);
-  --verre-fort:  rgba(255, 255, 255, .45);
-  --verre-bord:  rgba(255, 255, 255, .9);
-  --trait:       rgba(14, 30, 74, .09);
-  --ombre:       0 14px 34px rgba(40, 80, 170, .18);
-  --rayon:       28px;
-  --rayon-petit: 999px;
-  --reflets:     inset 0 2px 1px rgba(255, 255, 255, .95),     /* liseré lumineux en haut */
-                 inset 0 16px 26px rgba(255, 255, 255, .32),   /* lumière dans l'épaisseur */
-                 inset 0 -10px 20px rgba(30, 70, 160, .10);    /* ombre dans le bas du verre */
-}
-
-/* Fond : dégradé bleu pâle + fissures de glace (plus de taches floues) */
-body {
-  background: var(--fond);
-}
-
-body::before {
-  inset: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.3' stroke-opacity='.85'%3E%3Cpath d='M0 60 L70 80 L110 30 L180 60 L220 40 M70 80 L90 150 L40 210 M90 150 L170 140 L220 180 M110 30 L120 0 M170 140 L180 60 M40 210 L0 190'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(170deg, #EEF5FF 0%, #C4DAFF 50%, #8DB4FF 100%);
-  background-size: 220px 220px, cover;
-  filter: none;
-}
-
-/* Verre épais : flou léger pour laisser voir la glace, reflets intérieurs */
-.glass {
-  background: var(--verre);
-  border: 1px solid var(--verre-bord);
-  box-shadow: var(--reflets), var(--ombre);
-  backdrop-filter: blur(6px) saturate(160%);
-  -webkit-backdrop-filter: blur(6px) saturate(160%);
-}
-
-/* Reflet en diagonale, comme la tranche d'un bloc de verre */
-.carte,
-.compat__ligne,
-.recherche,
-.modules__panneau {
-  position: relative;
-}
-
-.carte::after,
-.compat__ligne::after,
-.recherche::after,
-.topbar::after,
-.rail::after {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border-radius: inherit;
-  background: linear-gradient(160deg, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, .2));
-  pointer-events: none;
-}
-
-/* Éléments flottants : verre plus opaque pour rester lisibles */
-.rail,
-.topbar {
-  background: rgba(240, 246, 255, .62);
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-}
-
-.topbar {
-  border-radius: 28px;
-}
-
-.rail {
-  border-radius: 36px;
-}
-
-/* Menu : la section active est posée dans une bulle de verre */
-.rail__bouton {
-  border-radius: 26px;
-}
-
-.rail__bouton[aria-current="page"]::before {
-  display: none;                         /* la bulle remplace le petit trait */
-}
-
-/* Bulle de verre : elle glisse sous l'onglet actif */
-.rail__nav {
-  position: relative;
-}
-
-.rail__bulle {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: var(--largeur, 0);
-  height: var(--hauteur, 0);
-  transform: translate(var(--x, 0), var(--y, 0));
-  border-radius: 26px;
-  background: rgba(255, 255, 255, .75);
-  box-shadow: inset 0 2px 1px #fff, inset 0 -4px 8px rgba(30, 70, 160, .10), 0 4px 10px rgba(40, 80, 170, .12);
-  pointer-events: none;
-}
-
-.rail__bulle--glisse {
-  transition: transform .42s cubic-bezier(.3, 1.35, .5, 1);
-}
-
-/* Un onglet = le bouton + (iPhone) la zone tactile qui fait vibrer */
-.rail__onglet {
-  position: relative;
-  flex: none;
-  width: 100%;
-}
-
-.rail__toucher {
-  position: absolute;
-  inset: 0;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.interrupteur-vibration {
-  position: fixed;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* Au toucher : l'icône s'enfonce puis rebondit, une onde bleue s'ouvre */
-.rail__bouton {
-  -webkit-tap-highlight-color: transparent;
-}
-
-.rail__onglet--touche .rail__icone {
-  animation: rebond .45s cubic-bezier(.3, 1.2, .5, 1);
-}
-
-.rail__onglet--touche::after {
-  content: "";
-  position: absolute;
-  top: 6px;
-  left: 50%;
-  width: 44px;
-  height: 44px;
-  margin-left: -22px;
-  border: 2px solid var(--bleu);
-  border-radius: 50%;
-  opacity: 0;
-  pointer-events: none;
-  animation: onde .5s ease-out;
-}
-
-@keyframes rebond {
-  0%   { transform: scale(1); }
-  25%  { transform: scale(.82); }
-  60%  { transform: scale(1.1); }
-  100% { transform: scale(1.04); }
-}
-
-@keyframes onde {
-  0%   { opacity: .55; transform: scale(.8); }
-  100% { opacity: 0;   transform: scale(1.5); }
-}
-
-@media (max-width: 700px) {
-  .rail__onglet {
-    width: 70px;
-    scroll-snap-align: center;
-  }
-
-  .rail__onglet--touche::after {
-    width: 40px;
-    height: 40px;
-    margin-left: -20px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rail__bulle--glisse {
-    transition: none;
-  }
-
-  .rail__onglet--touche .rail__icone,
-  .rail__onglet--touche::after {
-    animation: none;
-  }
-}
-
-/* Icônes du menu : sans rond blanc derrière */
-.rail__icone {
-  border: 1px solid transparent;
-  background: none;
-  box-shadow: none;
-}
-
-.rail__icone img {
-  filter: drop-shadow(0 3px 5px rgba(20, 50, 120, .25));
-}
-
-@media (max-width: 700px) {
-  .rail {
-    border-radius: 39px;
-  }
-}
-
-/* Boutons et champs en capsules de verre */
-.bouton,
-.declencheur-recherche {
-  border: 1px solid rgba(255, 255, 255, .95);
-  background: rgba(255, 255, 255, .45);
-  box-shadow: inset 0 2px 1px rgba(255, 255, 255, .95), inset 0 -6px 12px rgba(30, 70, 160, .08), 0 6px 16px rgba(40, 80, 170, .12);
-  backdrop-filter: blur(10px) saturate(170%);
-  -webkit-backdrop-filter: blur(10px) saturate(170%);
-}
-
-.declencheur-recherche {
-  border-radius: 999px;
-}
-
-.bouton--principal {
-  border-color: rgba(255, 255, 255, .7);
-  background: rgba(10, 132, 214, .88);
-  box-shadow: inset 0 2px 1px rgba(255, 255, 255, .7), inset 0 -6px 12px rgba(0, 60, 130, .25), 0 10px 24px rgba(10, 132, 214, .32);
-}
-
-.bouton--discret {
-  border-color: transparent;
-  background: transparent;
-  box-shadow: none;
-}
-
-/* Cartes produits : la photo n'a plus de cadre blanc, juste une marge */
-.carte__photo {
-  width: auto;                           /* évite que la photo dépasse à droite */
-  margin: 8px 8px 0;
-  border-radius: 22px;
-}
-
-/* Ombre douce sous le produit : les appareils blancs restent bien visibles */
-.carte__photo img,
-.fiche__photo img {
-  filter: drop-shadow(0 10px 12px rgba(20, 50, 120, .26));
-}
-
-/* Fenêtres (fiche, recherche, installation) : verre givré épais */
-.fiche,
-.palette,
-.installation {
-  background: rgba(240, 246, 255, .82);
-  backdrop-filter: blur(24px) saturate(170%);
-  -webkit-backdrop-filter: blur(24px) saturate(170%);
-  border-radius: 30px;
-}
-
-.fiche::backdrop,
-.palette::backdrop {
-  background: rgba(14, 30, 74, .22);
-}
-
-/* Message « copié » : capsule de verre */
-.toast {
-  border: 1px solid #fff;
-  border-radius: 999px;
-  background: rgba(240, 246, 255, .85);
-  color: var(--encre);
-  font-weight: 700;
-  box-shadow: var(--reflets), var(--ombre);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-}
-
-@media print {
-  .glass,
-  .fiche {
-    background: #fff;
-    box-shadow: none;
-    backdrop-filter: none;
-  }
-}
-
-
-/* ==========================================================================
    15. BARRE DU BAS « BOUTON FLOTTANT » (téléphone)
    L'onglet actif sort de la barre dans un bouton rond lumineux. Au toucher,
    le bouton glisse jusqu'au nouvel onglet et la barre se bombe sous lui.
@@ -1827,348 +1537,688 @@ body.page-bloquee {
 
 
 /* ==========================================================================
-   17. EFFET GOUTTE D'EAU (TÉLÉPHONE)
-   Quand on change d'onglet, la goutte bleue s'étire et se penche dans le sens
-   du déplacement, puis se reforme avec un petit rebond en arrivant.
-   (Depuis la section 18, la goutte est remplacée par une capsule de verre :
-   ces animations ne servent plus que si l'on supprime la section 18.)
+   21. STYLE APPLE
+   Inspiré des règles d'Apple (iOS) : fond gris très clair, police système,
+   grands titres resserrés, contenu rangé en listes groupées sur fond blanc,
+   barres en verre translucide sous lesquelles le contenu défile, retour
+   visuel dès que le doigt se pose. Ce bloc vient en dernier : il remplace
+   les couleurs et les formes des sections précédentes.
    ========================================================================== */
+:root {
+  --fond:        #F2F2F7;                 /* gris très clair d'iOS */
+  --cellule:     #FFFFFF;                 /* fond des listes et des cartes */
+  --encre:       #000000;                 /* texte principal */
+  --gris:        rgba(60, 60, 67, .62);   /* texte secondaire */
+  --gris-leger:  rgba(60, 60, 67, .3);    /* chevrons, poignées */
+  --remplissage: rgba(118, 118, 128, .12);/* champs, pastilles, appui */
+  --trait:       rgba(60, 60, 67, .18);   /* séparateurs fins */
+  --bleu:        #0A84D6;                 /* bleu SHINING 3D, couleur d'accent */
+  --bleu-fonce:  #0071BC;
+  --bleu-voile:  #E8F3FC;
+  --verre:       rgba(255, 255, 255, .72);
+  --police: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --large: 100;                           /* plus de police élargie */
+  --rayon: 20px;
+  --rayon-petit: 12px;
+  --ombre-flottante: 0 10px 30px rgba(0, 0, 0, .12);
+}
+
+body {
+  background: var(--fond);
+  color: var(--encre);
+  letter-spacing: -.01em;
+}
+
+body::before {
+  display: none;                          /* plus de taches de couleur ni de fond décoratif */
+}
+
+/* Les blocs de contenu sont des cellules blanches, sans verre ni ombre */
+.glass {
+  background: var(--cellule);
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Appui : la zone touchée se grise tout de suite (au moment où le doigt se pose) */
+.catalogue__ligne:active,
+.carte:active,
+.compat__ligne:active,
+.palette__resultats button:active {
+  background: #E5E5EA;
+  transition: none;
+}
+
+/* --- Barre du haut : retour, grand titre, champ de recherche --- */
+.topbar {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 16px;
+  margin: 0 0 4px;
+  padding: 6px 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.topbar::after,
+.topbar__logo {
+  display: none;                          /* pas de logo dans la barre, comme les apps d'Apple */
+}
+
+.topbar__titre {
+  flex: 1 1 280px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 40px;
+  margin: 0 0 2px -6px;
+  padding: 0 6px 0 0;
+  border: 0;
+  background: none;
+  color: var(--bleu);
+  font-size: 17px;
+  letter-spacing: -.02em;
+}
+
+.retour .icone svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2.4;
+}
+
+.retour:active {
+  opacity: .4;
+}
+
+#titre {
+  font-family: var(--police);
+  font-size: clamp(30px, 8vw, 36px);
+  font-weight: 700;
+  font-stretch: 100%;
+  font-variation-settings: normal;
+  line-height: 1.08;
+  letter-spacing: -.024em;               /* resserré : les grands titres se lisent mieux ainsi */
+  color: var(--encre);
+  text-transform: none;
+}
+
+/* Champ de recherche gris arrondi, comme dans iOS */
+.declencheur-recherche {
+  flex: 1 1 320px;
+  max-width: 520px;
+  height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--rayon-petit);
+  background: var(--remplissage);
+  box-shadow: none;
+  color: var(--gris);
+  font-size: 17px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.declencheur-recherche kbd {
+  border: 0;
+  background: rgba(118, 118, 128, .12);
+}
+
+.declencheur-recherche:active {
+  background: rgba(118, 118, 128, .2);
+}
+
+/* Phrase sous le titre et petits titres de groupe */
+.intro {
+  margin: 6px 4px 22px;
+  color: var(--gris);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.compteur,
+.groupe__titre,
+.sous-titre {
+  margin: 0 16px 8px;
+  color: var(--gris);
+  font-family: var(--police);
+  font-size: 13px;
+  font-weight: 400;
+  font-stretch: 100%;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.sous-titre {
+  margin-top: 28px;
+}
+
+/* --- Catalogue : liste groupée des sections --- */
+.groupe {
+  overflow: hidden;
+  border-radius: var(--rayon);
+  background: var(--cellule);
+}
+
+.catalogue__ligne {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 14px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.catalogue__ligne + .catalogue__ligne::before {   /* séparateur fin, décalé après l'icône */
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 72px;
+  height: .5px;
+  background: var(--trait);
+}
+
+.catalogue__icone {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  object-fit: cover;
+  background: #fff;
+  box-shadow: 0 0 0 .5px var(--trait);
+}
+
+.catalogue__texte {
+  flex: 1;
+  min-width: 0;
+}
+
+.catalogue__nom {
+  display: block;
+  font-size: 17px;
+  letter-spacing: -.02em;
+}
+
+.catalogue__detail {
+  display: block;
+  margin-top: 1px;
+  color: var(--gris);
+  font-size: 14px;
+}
+
+.catalogue__ligne > .icone svg {
+  width: 18px;
+  height: 18px;
+  color: var(--gris-leger);
+  stroke-width: 2.4;
+}
+
+/* --- Produits : cartes blanches ; sur téléphone, une liste groupée --- */
+.carte {
+  border-radius: var(--rayon);
+  transition: background .15s;
+}
+
+.carte::after {
+  display: none;
+}
+
+.carte__photo {
+  margin: 10px 10px 0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 0 0 .5px var(--trait);
+}
+
+.carte__nom {
+  font-family: var(--police);
+  font-size: 17px;
+  font-weight: 600;
+  font-stretch: 100%;
+  letter-spacing: -.02em;
+}
+
+.carte__texte,
+.carte__usage {
+  color: var(--gris);
+  font-size: 14px;
+}
+
+/* Référence : une pastille bleue qu'on touche pour copier */
+.ref {
+  border: 0;
+  border-radius: var(--rayon-petit);
+  background: var(--bleu-voile);
+  box-shadow: none;
+}
+
+.ref__code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-stretch: 100%;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--bleu-fonce);
+}
+
+.ref__libelle {
+  color: var(--gris);
+  letter-spacing: .02em;
+}
+
+.ref--inconnue {
+  border: 0;
+  background: rgba(255, 149, 0, .12);
+}
+
+.ref--inconnue .ref__code {
+  color: #B25E00;
+  font-family: var(--police);
+}
+
+.ref:active {
+  background: #D6E9F8;
+}
+
+.bouton-fiche {
+  border: 0;
+  border-radius: var(--rayon-petit);
+  background: var(--remplissage);
+  color: var(--bleu);
+  font-weight: 600;
+}
+
+.bouton-fiche:active {
+  background: rgba(118, 118, 128, .2);
+}
+
+.bouton {
+  border: 0;
+  border-radius: 14px;
+  background: var(--remplissage);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.bouton--principal {
+  background: var(--bleu);
+  color: #fff;
+}
+
 @media (max-width: 700px) {
-  .rail__bulle-icone {
-    transform-origin: center;
+  /* Les cartes se rangent en une liste groupée : photo à gauche, texte à droite */
+  .grille {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--rayon);
+    background: var(--cellule);
   }
 
-  .rail__bulle.liquide--droite .rail__bulle-icone {
-    animation: goutte-droite .75s cubic-bezier(.3, .7, .3, 1);
+  .carte {
+    position: relative;
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 0 14px;
+    padding: 12px 14px;
+    border-radius: 0;
+    background: transparent;
   }
 
-  .rail__bulle.liquide--gauche .rail__bulle-icone {
-    animation: goutte-gauche .75s cubic-bezier(.3, .7, .3, 1);
+  .carte + .carte::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 104px;
+    height: .5px;
+    background: var(--trait);
+  }
+
+  .carte__photo {
+    width: 76px;
+    height: 76px;
+    margin: 0;
+    padding: 4px;
+    aspect-ratio: auto;
+  }
+
+  .carte__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .carte__corps {
+    padding: 0;
+  }
+
+  .carte__bas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
   }
 }
 
-@keyframes goutte-droite {
-  0%   { transform: scale(1, 1); border-radius: 50%; }
-  18%  { transform: scale(1.38, .78) skewX(-8deg); border-radius: 40% 60% 60% 40% / 50%; }
-  55%  { transform: scale(1.12, .9) skewX(-3deg); }
-  75%  { transform: scale(.9, 1.1); border-radius: 50%; }
-  90%  { transform: scale(1.04, .97); }
-  100% { transform: scale(1, 1); }
+/* --- Kits IPG --- */
+.recherche {
+  border-radius: var(--rayon-petit);
+  background: var(--remplissage);
 }
 
-@keyframes goutte-gauche {
-  0%   { transform: scale(1, 1); border-radius: 50%; }
-  18%  { transform: scale(1.38, .78) skewX(8deg); border-radius: 60% 40% 40% 60% / 50%; }
-  55%  { transform: scale(1.12, .9) skewX(3deg); }
-  75%  { transform: scale(.9, 1.1); border-radius: 50%; }
-  90%  { transform: scale(1.04, .97); }
-  100% { transform: scale(1, 1); }
+.recherche::after {
+  display: none;
 }
 
-/* ==========================================================================
-   18. CAPSULES DE VERRE : BARRE DU BAS, ONGLETS METISMILE, FILTRES RÉSINES
-   La barre du bas est un tube de verre transparent : bord légèrement foncé,
-   long reflet blanc à l'intérieur, deux points de lumière et une ombre douce.
-   L'onglet actif est une petite capsule du même verre qui glisse dedans.
-   ========================================================================== */
+.compat__ligne {
+  border-radius: 0;
+}
+
+.compat {
+  overflow: hidden;
+  gap: 0;
+  border-radius: var(--rayon);
+  background: var(--cellule);
+}
+
+.compat__ligne + .compat__ligne {
+  box-shadow: inset 0 .5px 0 var(--trait);
+}
+
+.compat__marque {
+  font-family: var(--police);
+  font-stretch: 100%;
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: -.02em;
+}
+
+.compat__kit {
+  border-radius: 7px;
+  background: var(--bleu-voile);
+  color: var(--bleu-fonce);
+}
+
+.tableau-conteneur {
+  border-radius: var(--rayon);
+}
+
+/* --- Résines : filtres en pastilles --- */
+.puce {
+  border: 0;
+  border-radius: 999px;
+  background: var(--cellule);
+  box-shadow: 0 0 0 .5px var(--trait);
+}
+
+.puce[aria-pressed="true"] {
+  background: var(--bleu);
+  color: #fff;
+  box-shadow: none;
+}
+
+/* --- MetiSmile : les 3 onglets les uns sous les autres, en liste groupée --- */
+.modules__onglets {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 560px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: var(--rayon);
+  background: var(--cellule);
+}
+
+.modules__onglet {
+  position: relative;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--encre);
+  font-size: 16px;
+  font-weight: 400;
+  text-align: left;
+  transition: none;
+}
+
+.modules__onglet + .modules__onglet {
+  box-shadow: inset 0 .5px 0 var(--trait);
+}
+
+.modules__onglet[aria-selected="true"] {
+  background: transparent;
+  color: var(--bleu);
+  font-weight: 600;
+}
+
+.modules__onglet[aria-selected="true"]::after {   /* coche, comme une liste de choix iOS */
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  width: 6px;
+  height: 12px;
+  border: solid var(--bleu);
+  border-width: 0 2.2px 2.2px 0;
+  transform: translateY(-65%) rotate(45deg);
+}
+
+.modules__panneau {
+  border-radius: var(--rayon);
+}
+
+/* --- Fiche technique : une feuille qui monte du bas --- */
+.fiche,
+.palette,
+.installation {
+  border: 0;
+  background: var(--fond);
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, .18);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.fiche::backdrop,
+.palette::backdrop {
+  background: rgba(0, 0, 0, .3);
+}
+
+.toast {
+  border: 0;
+  border-radius: 999px;
+  background: rgba(30, 30, 30, .88);
+  color: #fff;
+}
+
+/* --- Menu : sur ordinateur, une barre latérale claire --- */
+.rail {
+  background: var(--verre);
+  border: 0;
+  box-shadow: 0 0 0 .5px var(--trait);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+.rail__logo {
+  cursor: pointer;
+}
+
+.rail__bouton[aria-current="page"] {
+  background: var(--remplissage);
+}
+
+.rail__bouton[aria-current="page"] .rail__libelle {
+  color: var(--bleu);
+  font-weight: 600;
+}
+
+.rail__bouton[aria-current="page"] .rail__icone {
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.rail__bulle--cachee {
+  opacity: 0;
+}
+
+.pied {
+  color: var(--gris);
+}
+
+/* --- Téléphone : la barre du bas est une capsule de verre qui flotte,
+       avec les 8 sections qui défilent ; la section active est dans une
+       pastille grise. --- */
 @media (max-width: 700px) {
   :root {
-    --hauteur-bosse: 0px;                /* plus de bosse : tout tient dans le tube */
+    --hauteur-bosse: 0px;
   }
 
-  /* Le tube */
-  .rail::before {
+  .rail {
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .rail::before {                         /* la capsule */
     inset: 0;
+    border: 0;
     border-radius: 999px;
-    border: 1px solid rgba(90, 110, 140, .45);
-    background-color: rgba(235, 243, 255, .35);
-    background-image:
-      radial-gradient(14px 9px at 7% 28%, rgba(255, 255, 255, .95), transparent 70%),   /* point de lumière à gauche */
-      radial-gradient(10px 7px at 94% 76%, rgba(255, 255, 255, .9), transparent 70%),   /* point de lumière à droite */
-      linear-gradient(180deg, rgba(255, 255, 255, .34) 0%, rgba(255, 255, 255, .10) 45%, rgba(255, 255, 255, .22) 100%);
-    box-shadow:
-      inset 0 0 0 1px rgba(255, 255, 255, .55),     /* liseré clair intérieur */
-      inset 0 -8px 14px rgba(255, 255, 255, .35),   /* lumière qui remonte du bas */
-      inset 0 8px 14px rgba(40, 60, 90, .10),       /* ombre en haut du tube */
-      0 16px 22px -10px rgba(20, 40, 80, .45);      /* ombre portée sous la capsule */
-    backdrop-filter: blur(10px) saturate(170%);
-    -webkit-backdrop-filter: blur(10px) saturate(170%);
+    background: var(--verre);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 0 0 .5px var(--trait), var(--ombre-flottante);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
   }
 
-  /* Le long reflet blanc, en haut du tube */
   .rail::after {
-    top: 9px;
-    left: 34px;
-    right: 34px;
-    bottom: auto;
-    height: 7px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .85) 12%, rgba(255, 255, 255, .55) 70%, rgba(255, 255, 255, 0));
-    z-index: 3;
+    display: none;
   }
 
   .rail__nav {
-    margin: 0 8px;
-    padding: 0 8px;                      /* place pour la capsule de l'onglet au bord */
+    margin: 0 6px;
+    padding: 0 4px;
+    -webkit-mask: linear-gradient(90deg, #000 90%, transparent);   /* fondu à droite : la suite défile */
+    mask: linear-gradient(90deg, #000 90%, transparent);
   }
 
-  /* L'onglet actif : une petite capsule de verre qui glisse */
-  .rail__bulle {
-    top: 9px;
-    width: calc(var(--largeur, 0px) + 14px);
-    height: calc(var(--hauteur-rail-mobile) - 18px);
-    border-radius: 999px;
-    transform: translateX(calc(var(--x, 0px) - 7px));
-    border: 1px solid rgba(80, 110, 150, .45);
-    background:
-      radial-gradient(9px 6px at 18% 26%, rgba(255, 255, 255, .95), transparent 70%),
-      radial-gradient(7px 5px at 84% 78%, rgba(255, 255, 255, .85), transparent 70%),
-      linear-gradient(180deg, rgba(255, 255, 255, .82), rgba(232, 242, 255, .62) 50%, rgba(255, 255, 255, .78));
-    box-shadow:
-      inset 0 0 0 1px rgba(255, 255, 255, .7),
-      inset 0 -6px 10px rgba(255, 255, 255, .45),
-      inset 0 6px 10px rgba(40, 60, 90, .10),
-      0 8px 14px -6px rgba(20, 40, 80, .35);
-  }
-
-  .rail__bulle::before {                 /* reflet allongé dans la petite capsule */
-    left: 18%;
+  .rail__bulle {                          /* pastille grise sous la section active */
     top: 6px;
-    width: 64%;
-    height: 4px;
-    margin-left: 0;
+    width: var(--largeur, 0px);
+    height: calc(var(--hauteur-rail-mobile) - 12px);
+    border: 0;
     border-radius: 999px;
-    background: rgba(255, 255, 255, .85);
+    background: var(--remplissage);
+    box-shadow: none;
+    transform: translateX(var(--x, 0px));
   }
 
-  .rail__bulle-icone {                   /* plus de rond bleu flottant */
+  .rail__bulle::before,
+  .rail__bulle::after,
+  .rail__bulle-icone {
     display: none;
+  }
+
+  .rail__bulle--glisse {
+    transition: transform .35s cubic-bezier(.25, 1, .5, 1), opacity .2s;   /* glisse sans rebond */
+  }
+
+  .rail__bouton[aria-current="page"] {
+    background: transparent;
   }
 
   .rail__bouton[aria-current="page"] .rail__icone {
     opacity: 1;
     transform: none;
-    border-color: #fff;
-    box-shadow: inset 0 1px 2px rgba(255, 255, 255, .9), 0 3px 8px rgba(40, 80, 170, .16);
   }
 
-  .rail__bulle--touche::after {          /* pas d'onde bleue : la capsule suffit */
-    display: none;
+  .rail__icone {
+    border: 0;
+    border-radius: 9px;
+    box-shadow: 0 0 0 .5px var(--trait);
   }
 
-  .rail__bouton[aria-current="page"] .rail__libelle {
-    color: var(--bleu-fonce);
+  .rail__libelle {
+    color: var(--gris);
+    font-weight: 500;
   }
 
-  .rail__bulle--glisse {
-    transition: transform .5s cubic-bezier(.3, 1.25, .5, 1), width .3s;
-  }
-
-  /* En glissant, la capsule s'allonge un peu puis reprend sa forme */
-  .rail__bulle.liquide--droite,
-  .rail__bulle.liquide--gauche {
-    animation: capsule-etire .6s cubic-bezier(.3, .7, .3, 1);
+  .rail__onglet--touche::after,
+  .rail__bulle--touche::after {
+    display: none;                        /* pas d'onde : la pastille suffit */
   }
 
   .page {
-    padding-bottom: calc(var(--hauteur-rail-mobile) + 24px);
+    padding-bottom: calc(var(--hauteur-rail-mobile) + 30px);
   }
 }
 
-@keyframes capsule-etire {
-  0%   { scale: 1 1; }
-  25%  { scale: 1.25 .92; }
-  65%  { scale: .96 1.04; }
-  100% { scale: 1 1; }
-}
-
-/* --- Onglets des machines (modules MetiSmile) : le même tube de verre --- */
-.modules__onglets {
-  position: relative;
-  padding: 5px;
-  border: 1px solid rgba(90, 110, 140, .45);
-  border-radius: 999px;
-  background-color: rgba(235, 243, 255, .35);
-  background-image:
-    radial-gradient(12px 8px at 5% 30%, rgba(255, 255, 255, .95), transparent 70%),
-    radial-gradient(9px 6px at 96% 74%, rgba(255, 255, 255, .9), transparent 70%),
-    linear-gradient(180deg, rgba(255, 255, 255, .34) 0%, rgba(255, 255, 255, .10) 45%, rgba(255, 255, 255, .22) 100%);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, .55),
-    inset 0 -6px 12px rgba(255, 255, 255, .35),
-    inset 0 6px 12px rgba(40, 60, 90, .10),
-    0 12px 18px -10px rgba(20, 40, 80, .4);
-  backdrop-filter: blur(10px) saturate(170%);
-  -webkit-backdrop-filter: blur(10px) saturate(170%);
-}
-
-.modules__onglets::after {                /* long reflet blanc en haut du tube */
-  content: "";
-  position: absolute;
-  top: 5px;
-  left: 22px;
-  right: 22px;
-  height: 4px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .85) 12%, rgba(255, 255, 255, .5) 70%, rgba(255, 255, 255, 0));
-  pointer-events: none;
-}
-
-.modules__onglet {
-  border-radius: 999px;
-}
-
-/* l'onglet choisi : une petite capsule de verre claire */
-.modules__onglet[aria-selected="true"] {
-  border: 1px solid rgba(80, 110, 150, .45);
-  background:
-    radial-gradient(8px 5px at 16% 28%, rgba(255, 255, 255, .95), transparent 70%),
-    radial-gradient(6px 4px at 86% 76%, rgba(255, 255, 255, .85), transparent 70%),
-    linear-gradient(180deg, rgba(255, 255, 255, .85), rgba(232, 242, 255, .65) 50%, rgba(255, 255, 255, .8));
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, .7),
-    inset 0 -4px 8px rgba(255, 255, 255, .45),
-    inset 0 4px 8px rgba(40, 60, 90, .10),
-    0 6px 12px -6px rgba(20, 40, 80, .35);
-  color: var(--bleu-fonce);
-}
-
-/* --- Filtres des résines : chaque puce est une petite capsule de verre --- */
-.puce {
-  position: relative;
-  border: 1px solid rgba(90, 110, 140, .4);
-  border-radius: 999px;
-  background:
-    radial-gradient(8px 5px at 14% 30%, rgba(255, 255, 255, .95), transparent 70%),
-    linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .18) 50%, rgba(255, 255, 255, .38));
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, .6),
-    inset 0 -4px 8px rgba(255, 255, 255, .35),
-    inset 0 4px 8px rgba(40, 60, 90, .08),
-    0 6px 12px -8px rgba(20, 40, 80, .35);
-  backdrop-filter: blur(8px) saturate(170%);
-  -webkit-backdrop-filter: blur(8px) saturate(170%);
-}
-
-/* filtre coché : capsule teintée de bleu */
-.puce[aria-pressed="true"] {
-  border-color: rgba(10, 100, 180, .55);
-  background:
-    radial-gradient(8px 5px at 14% 30%, rgba(255, 255, 255, .95), transparent 70%),
-    linear-gradient(180deg, rgba(120, 180, 255, .55), rgba(10, 132, 214, .35) 50%, rgba(120, 190, 255, .5));
-  color: var(--bleu-fonce);
-}
-
-/* Sur téléphone, les onglets MetiSmile restent sur une seule ligne qui défile */
-@media (max-width: 700px) {
-  .modules__onglets {
-    display: flex;
-    flex-wrap: nowrap;
-    max-width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .modules__onglets::-webkit-scrollbar {
-    display: none;
-  }
-
-  .modules__onglet {
-    flex: none;
-    white-space: nowrap;
-  }
-}
-
-/* ==========================================================================
-   19. FOND « RÉSEAU » BLEU NUIT
-   Points lumineux reliés par des lignes, triangles translucides et
-   particules (image générée, sans droits tiers). Les blocs de verre
-   deviennent plus opaques pour rester lisibles sur le fond sombre.
-   ========================================================================== */
-:root {
-  --fond: #06163A;
-  --verre: rgba(255, 255, 255, .74);
-  --verre-fort: rgba(255, 255, 255, .84);
-}
-
-body {
-  background: var(--fond);
-}
-
-body::before {
-  inset: 0;
-  background: url("assets/fond-reseau-paysage.webp") center / cover no-repeat, var(--fond);
-  filter: none;
-}
-
-@media (max-width: 700px) {
-  body::before {
-    background: url("assets/fond-reseau-portrait.webp") center bottom / cover no-repeat, var(--fond);
-  }
-}
-
-/* Verre plus dense : on devine le réseau derrière sans gêner la lecture */
-.glass {
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-}
-
-.rail,
-.topbar {
-  background: rgba(240, 246, 255, .8);
-}
-
-/* Textes posés directement sur le fond sombre : en clair */
-.intro,
-.compteur {
-  color: rgba(225, 236, 255, .82);
-}
-
-.sous-titre {
-  color: #F2F7FF;
-}
-
-/* Étiquette du kit (D43-A…) : bleu nuit sur blanc, au lieu de sombre sur sombre */
-.compat__kit {
-  background: #0E1E4A;
-  color: #FFFFFF;
-}
-
-/* Sur ordinateur seulement : la barre de menu verticale reste un bloc de verre clair.
-   Sur téléphone, la capsule du bas garde sa transparence. */
-@media (max-width: 700px) {
-  .rail {
-    background: transparent;
-    border-color: transparent;
-    box-shadow: none;
-    backdrop-filter: none;               /* seul le tube (.rail::before) floute ce qui est derrière */
+@media (prefers-reduced-transparency: reduce) {
+  .rail,
+  .rail::before {
+    background: #F9F9F9;
+    backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
 }
 
-
-/* ==========================================================================
-   20. « CE QUE FAIT METISMILE » : ONGLETS LES UNS SOUS LES AUTRES
-   Les 3 onglets des modules sont empilés dans un bloc de verre vertical ;
-   l'onglet choisi garde sa capsule claire, sur toute la largeur.
-   ========================================================================== */
-.modules__onglets,
-.modules__onglets:not(#x) {               /* :not(#x) passe devant la règle « une seule ligne » du téléphone */
-  display: flex;
-  flex-direction: column;
-  flex-wrap: nowrap;
-  gap: 4px;
-  width: 100%;
-  max-width: 520px;
-  overflow: visible;
-  border-radius: 26px;
-  background-color: rgba(240, 246, 255, .7);   /* plus opaque : lisible sur le fond sombre */
+/* Petites retouches du style Apple */
+.carte__photo {
+  width: auto;                            /* la photo reste dans la carte */
 }
 
-.modules__onglets .modules__onglet {
-  flex: none;
-  width: 100%;
-  padding: 12px 18px;
-  white-space: normal;
-  text-align: left;
+.rail__bouton[aria-current="page"]::before {
+  display: none;                          /* plus de trait bleu à gauche */
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    padding: 6px 16px 0;                  /* titre aligné sur les listes */
+  }
+
+  .declencheur-recherche {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .declencheur-recherche__texte {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .declencheur-recherche__texte {
+    display: block;                       /* le champ dit ce qu'il fait */
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .intro {
+    margin: 4px 20px 22px;
+  }
+
+  .rail__bulle {
+    background: rgba(118, 118, 128, .16);
+  }
 }

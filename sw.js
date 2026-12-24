@@ -9,7 +9,7 @@
    Pour forcer un nettoyage complet, augmentez le numéro de VERSION.
    ========================================================================== */
 
-const VERSION = 'finder-v18';
+const VERSION = 'finder-v20';
 
 // Fichiers indispensables, gardés dès l'installation
 const FICHIERS_DE_BASE = [
@@ -22,8 +22,6 @@ const FICHIERS_DE_BASE = [
   'icons/logo-finder.png',
   'icons/apple-touch-icon.png',
   'icons/icon-192.png',
-  'assets/fond-reseau-portrait.webp',
-  'assets/fond-reseau-paysage.webp'
 ];
 
 // Installation : on garde les fichiers de base
