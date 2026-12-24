@@ -21,6 +21,7 @@
      14. Thème « Bleu glacier » (Liquid Glass)
      15 à 17. Bulle du menu, fiche, effet goutte
      18. Capsules de verre (barre du bas, onglets MetiSmile, filtres Résines)
+     19. Fond « réseau » bleu nuit
    ========================================================================== */
 
 
@@ -2077,3 +2078,69 @@ body.page-bloquee {
   }
 }
 
+/* ==========================================================================
+   19. FOND « RÉSEAU » BLEU NUIT
+   Points lumineux reliés par des lignes, triangles translucides et
+   particules (image générée, sans droits tiers). Les blocs de verre
+   deviennent plus opaques pour rester lisibles sur le fond sombre.
+   ========================================================================== */
+:root {
+  --fond: #06163A;
+  --verre: rgba(255, 255, 255, .74);
+  --verre-fort: rgba(255, 255, 255, .84);
+}
+
+body {
+  background: var(--fond);
+}
+
+body::before {
+  inset: 0;
+  background: url("assets/fond-reseau-paysage.webp") center / cover no-repeat, var(--fond);
+  filter: none;
+}
+
+@media (max-width: 700px) {
+  body::before {
+    background: url("assets/fond-reseau-portrait.webp") center bottom / cover no-repeat, var(--fond);
+  }
+}
+
+/* Verre plus dense : on devine le réseau derrière sans gêner la lecture */
+.glass {
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
+
+.rail,
+.topbar {
+  background: rgba(240, 246, 255, .8);
+}
+
+/* Textes posés directement sur le fond sombre : en clair */
+.intro,
+.compteur {
+  color: rgba(225, 236, 255, .82);
+}
+
+.sous-titre {
+  color: #F2F7FF;
+}
+
+/* Étiquette du kit (D43-A…) : bleu nuit sur blanc, au lieu de sombre sur sombre */
+.compat__kit {
+  background: #0E1E4A;
+  color: #FFFFFF;
+}
+
+/* Sur ordinateur seulement : la barre de menu verticale reste un bloc de verre clair.
+   Sur téléphone, la capsule du bas garde sa transparence. */
+@media (max-width: 700px) {
+  .rail {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    backdrop-filter: none;               /* seul le tube (.rail::before) floute ce qui est derrière */
+    -webkit-backdrop-filter: none;
+  }
+}
