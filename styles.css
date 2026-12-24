@@ -22,6 +22,7 @@
      15 à 17. Bulle du menu, fiche, effet goutte
      18. Capsules de verre (barre du bas, onglets MetiSmile, filtres Résines)
      19. Fond « réseau » bleu nuit
+     20. Onglets MetiSmile empilés
    ========================================================================== */
 
 
@@ -2143,4 +2144,31 @@ body::before {
     backdrop-filter: none;               /* seul le tube (.rail::before) floute ce qui est derrière */
     -webkit-backdrop-filter: none;
   }
+}
+
+
+/* ==========================================================================
+   20. « CE QUE FAIT METISMILE » : ONGLETS LES UNS SOUS LES AUTRES
+   Les 3 onglets des modules sont empilés dans un bloc de verre vertical ;
+   l'onglet choisi garde sa capsule claire, sur toute la largeur.
+   ========================================================================== */
+.modules__onglets,
+.modules__onglets:not(#x) {               /* :not(#x) passe devant la règle « une seule ligne » du téléphone */
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 4px;
+  width: 100%;
+  max-width: 520px;
+  overflow: visible;
+  border-radius: 26px;
+  background-color: rgba(240, 246, 255, .7);   /* plus opaque : lisible sur le fond sombre */
+}
+
+.modules__onglets .modules__onglet {
+  flex: none;
+  width: 100%;
+  padding: 12px 18px;
+  white-space: normal;
+  text-align: left;
 }

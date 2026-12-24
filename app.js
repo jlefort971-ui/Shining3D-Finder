@@ -658,11 +658,6 @@ function afficherModulesMetiSmile() {
       ])
     ])
   );
-
-  // Sur téléphone, les onglets défilent sur une ligne : on ramène l'onglet choisi au centre
-  const barre = $('modules').querySelector('.modules__onglets');
-  const choisi = barre.querySelector('[aria-selected="true"]');
-  if (choisi) barre.scrollLeft = choisi.offsetLeft - (barre.clientWidth - choisi.offsetWidth) / 2;
 }
 
 
