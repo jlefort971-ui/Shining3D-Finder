@@ -973,12 +973,84 @@ function ouvrirFiche(nom) {
 /* --------------------------------------------------------------------------
    8 bis. PHOTO EN GRAND
    Toucher une photo (carte ou fiche) l'affiche en grand, nette.
-   Toucher l'écran, la croix ou la touche Échap la referme.
+   Elle s'envole de sa vignette, et y retourne quand on la referme
+   (toucher la photo, l'écran, la croix ou la touche Échap).
    -------------------------------------------------------------------------- */
 const visionneuse = creer('dialog', { classe: 'visionneuse' });
 document.body.append(visionneuse);
 
-function afficherPhoto(nom) {
+const PHOTO_EN_PLACE = 'translate(0px, 0px) scale(1)';
+let vignetteTouchee = null;               // la photo touchée dans la page
+let photoSeFerme = false;
+
+// Position de la vignette, vue depuis la place finale de la grande photo
+function positionVignette(image) {
+  const cadre = vignetteTouchee && vignetteTouchee.getBoundingClientRect();
+  const visible = cadre && cadre.width && cadre.bottom > 0 && cadre.top < window.innerHeight;
+  if (!visible || !image.offsetWidth) return null;
+
+  const x = cadre.left + cadre.width / 2 - (image.offsetLeft + image.offsetWidth / 2);
+  const y = cadre.top + cadre.height / 2 - (image.offsetTop + image.offsetHeight / 2);
+  const echelle = Math.min(cadre.width / image.offsetWidth, cadre.height / image.offsetHeight);
+  return `translate(${x}px, ${y}px) scale(${echelle})`;
+}
+
+// Fait apparaître (0 vers 1) ou disparaître (1 vers 0) le fond, le nom et la croix
+function animerFondPhoto(debut, fin, duree) {
+  const reglages = { duration: duree, easing: 'ease-out', fill: 'both' };
+  const etat = force => ({
+    backgroundColor: `rgba(242, 242, 247, ${force * .94})`,
+    backdropFilter: `blur(${force * 24}px) saturate(${100 + force * 60}%)`,
+    webkitBackdropFilter: `blur(${force * 24}px) saturate(${100 + force * 60}%)`
+  });
+  visionneuse.animate([etat(debut), etat(fin)], reglages);
+  visionneuse.querySelectorAll('.visionneuse__nom, .visionneuse__fermer')
+    .forEach(element => element.animate({ opacity: [debut, fin] }, reglages));
+}
+
+// La photo quitte sa vignette et grandit jusqu'au centre
+function envolerPhoto(image) {
+  if (!visionneuse.open || photoSeFerme) return;
+  image.style.opacity = '';
+
+  const depart = animationsReduites() ? null : positionVignette(image);
+  if (!depart) {
+    image.animate({ opacity: [0, 1] }, { duration: 200 });
+    return;
+  }
+  vignetteTouchee.style.visibility = 'hidden';
+  image.animate({ transform: [depart, PHOTO_EN_PLACE] }, { duration: 560, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+}
+
+// La photo retourne dans sa vignette, depuis l'endroit où elle se trouve
+function fermerPhoto() {
+  if (!visionneuse.open || photoSeFerme) return;
+  photoSeFerme = true;
+
+  const image = visionneuse.querySelector('.visionneuse__photo');
+  const arrivee = animationsReduites() ? null : positionVignette(image);
+  const position = getComputedStyle(image).transform;
+  image.getAnimations().forEach(animation => animation.cancel());
+  animerFondPhoto(1, 0, arrivee ? 320 : 180);
+
+  const retour = arrivee
+    ? image.animate(
+        { transform: [position === 'none' ? PHOTO_EN_PLACE : position, arrivee] },
+        { duration: 320, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'both' })
+    : image.animate({ opacity: [1, 0] }, { duration: 180, fill: 'both' });
+  retour.onfinish = () => visionneuse.close();
+}
+
+// Une fois fermée : la vignette réapparaît, tout est remis à zéro
+function rangerPhoto() {
+  if (vignetteTouchee) vignetteTouchee.style.visibility = '';
+  vignetteTouchee = null;
+  photoSeFerme = false;
+  visionneuse.getAnimations().forEach(animation => animation.cancel());
+  visionneuse.replaceChildren();
+}
+
+function afficherPhoto(nom, vignette) {
   const produit = trouverProduit(nom);
   if (!produit || !produit.image || visionneuse.open) return;
 
@@ -988,8 +1060,12 @@ function afficherPhoto(nom) {
   image.addEventListener('load', () => {
     const nettete = 1.4 / (window.devicePixelRatio || 1);
     image.style.width = Math.round(image.naturalWidth * nettete) + 'px';
+    requestAnimationFrame(() => envolerPhoto(image));
   });
+  image.addEventListener('error', () => { image.style.opacity = ''; });
+  image.style.opacity = 0;                // cachée jusqu'à son envol
   image.src = produit.image;
+  vignetteTouchee = vignette;
 
   visionneuse.setAttribute('aria-label', 'Photo de ' + nom);
   visionneuse.replaceChildren(
@@ -1001,6 +1077,7 @@ function afficherPhoto(nom) {
     }, [icone('fermer')])
   );
   visionneuse.showModal();
+  animerFondPhoto(0, 1, 260);
 }
 
 
@@ -1225,9 +1302,14 @@ function brancherEvenements() {
   // Photos : toucher pour afficher en grand, toucher pour refermer
   document.addEventListener('click', event => {
     const cadre = event.target.closest('[data-zoom]');
-    if (cadre) afficherPhoto(cadre.dataset.zoom);
+    if (cadre) afficherPhoto(cadre.dataset.zoom, cadre.querySelector('img'));
   });
-  visionneuse.addEventListener('click', () => visionneuse.close());
+  visionneuse.addEventListener('click', fermerPhoto);
+  visionneuse.addEventListener('close', rangerPhoto);
+  visionneuse.addEventListener('cancel', event => {      // touche Échap ou bouton retour
+    event.preventDefault();
+    fermerPhoto();
+  });
 
   // Fiche : la page est rendue à la fermeture (aussi avec la touche Échap)
   fenetre.addEventListener('close', remettreFiche);

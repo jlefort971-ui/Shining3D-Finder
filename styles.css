@@ -2248,7 +2248,7 @@ body::before {
 
 
 /* ==========================================================================
-   22. PHOTO EN GRAND
+   22. PHOTO EN GRAND (l'envol de la photo est géré par app.js, section 8 bis)
    ========================================================================== */
 .visionneuse {
   position: fixed;
@@ -2273,7 +2273,6 @@ body::before {
   align-items: center;
   justify-content: center;
   gap: 28px;
-  animation: visionneuse-fond .2s ease-out;
 }
 
 .visionneuse::backdrop {
@@ -2285,7 +2284,6 @@ body::before {
   min-height: 0;
   max-width: 100%;
   object-fit: contain;
-  animation: visionneuse-photo .35s cubic-bezier(.22, 1, .36, 1);
 }
 
 .visionneuse__nom {
@@ -2314,20 +2312,6 @@ body::before {
 .visionneuse__fermer svg {
   width: 20px;
   height: 20px;
-}
-
-@keyframes visionneuse-fond {
-  from { opacity: 0; }
-}
-
-@keyframes visionneuse-photo {
-  from { transform: scale(.94); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .visionneuse__photo {
-    animation: none;
-  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
