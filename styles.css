@@ -21,7 +21,7 @@
      15. Barre du bas sur téléphone
      16. Fiche : fermeture par glissement
      21. Style Apple (fond gris clair, listes groupées, capsule de verre)
-     22. Zoom photo
+     22. Photo en grand
    ========================================================================== */
 
 
@@ -2248,9 +2248,9 @@ body::before {
 
 
 /* ==========================================================================
-   22. ZOOM PHOTO (le mouvement est géré par zoom.js)
+   22. PHOTO EN GRAND
    ========================================================================== */
-.zoom {
+.visionneuse {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -2258,68 +2258,46 @@ body::before {
   max-width: none;
   max-height: none;
   margin: 0;
-  padding: 0;
+  padding: 72px 20px 40px;
   border: 0;
-  background: none;
-  overflow: hidden;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.zoom::backdrop {
-  background: none;
-}
-
-.zoom__fond {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  background: rgba(242, 242, 247, .9);
+  background: rgba(242, 242, 247, .94);
   backdrop-filter: blur(24px) saturate(160%);
   -webkit-backdrop-filter: blur(24px) saturate(160%);
+  cursor: zoom-out;
+  touch-action: none;                     /* la page ne défile pas derrière */
 }
 
-.zoom__image {
-  position: absolute;
-  top: 0;
-  left: 0;
-  max-width: none;
-  transform-origin: 0 0;
-  cursor: grab;
-  -webkit-user-drag: none;
-  -webkit-touch-callout: none;
+.visionneuse[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  animation: visionneuse-fond .2s ease-out;
 }
 
-.zoom__image:active {
-  cursor: grabbing;
+.visionneuse::backdrop {
+  background: none;
 }
 
-.zoom__legende {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 0 24px max(32px, env(safe-area-inset-bottom));
-  text-align: center;
-  pointer-events: none;
-  opacity: 0;
+.visionneuse__photo {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-width: 100%;
+  object-fit: contain;
+  animation: visionneuse-photo .35s cubic-bezier(.22, 1, .36, 1);
 }
 
-.zoom__legende h2 {
-  font-size: 24px;
+.visionneuse__nom {
+  flex: none;
+  margin: 0;
+  font-size: 22px;
   font-weight: 700;
   letter-spacing: -.02em;
+  text-align: center;
 }
 
-.zoom__legende p {
-  margin: 6px 0 0;
-  color: #48484D;
-  font-size: 15px;
-  font-weight: 500;
-}
-
-.zoom__fermer {
+.visionneuse__fermer {
   position: absolute;
   top: max(14px, env(safe-area-inset-top));
   right: 14px;
@@ -2331,25 +2309,29 @@ body::before {
   border: 0;
   border-radius: 50%;
   background: rgba(118, 118, 128, .2);
-  opacity: 0;
-  transition: transform .1s ease-out;
 }
 
-.zoom__fermer:active {
-  transform: scale(.92);
-}
-
-.zoom__fermer svg {
+.visionneuse__fermer svg {
   width: 20px;
   height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.4;
-  stroke-linecap: round;
+}
+
+@keyframes visionneuse-fond {
+  from { opacity: 0; }
+}
+
+@keyframes visionneuse-photo {
+  from { transform: scale(.94); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visionneuse__photo {
+    animation: none;
+  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .zoom__fond {
+  .visionneuse {
     background: #F2F2F7;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;

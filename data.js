@@ -51,42 +51,42 @@ const PRODUITS = [
     nom:         "Aoralscan Elite Wireless",
     ref:         "À confirmer selon le kit",
     description: "Scanner intraoral sans fil avec technologie IPG.",
-    image:       "assets/shining_elite_ipg.png"
+    image:       "assets/shining_elite_ipg_hd.webp"
   },
   {
     section:     "Caméras IOS",
     nom:         "Aoralscan Elf",
     ref:         "C001801",
     description: "Scanner intraoral.",
-    image:       "assets/elf_detoure.png"
+    image:       "assets/elf_detoure_hd.webp"
   },
   {
     section:     "Caméras IOS",
     nom:         "Aoralscan Elite filaire",
     ref:         "À confirmer selon le kit",
     description: "Scanner intraoral avec photogrammétrie IPG intégrée.",
-    image:       "assets/elite_filaire.png"
+    image:       "assets/elite_filaire_hd.webp"
   },
   {
     section:     "Caméras IOS",
     nom:         "Aoralscan Elite Wireless Neo",
     ref:         "C011695",
     description: "Scanner intraoral sans fil. Configuration IPG à vérifier.",
-    image:       "assets/neo.png"
+    image:       "assets/neo_hd.webp"
   },
   {
     section:     "Caméras IOS",
     nom:         "Aoralscan 3 filaire",
     ref:         "C3143",
     description: "Scanner intraoral filaire.",
-    image:       "assets/aoral_3.png"
+    image:       "assets/aoral_3_hd.webp"
   },
   {
     section:     "Caméras IOS",
     nom:         "Aoralscan 3 Wireless",
     ref:         "C6267",
     description: "Scanner intraoral sans fil.",
-    image:       "assets/aoral_3.png"
+    image:       "assets/aoral_3_hd.webp"
   },
 
   // ----- Impression 3D
@@ -95,28 +95,28 @@ const PRODUITS = [
     nom:         "AccuFab-Aris",
     ref:         "C011740",
     description: "Imprimante 3D dentaire.",
-    image:       "assets/accufab_aris.png"
+    image:       "assets/accufab_aris_hd.webp"
   },
   {
     section:     "Impression 3D",
     nom:         "AccuFab-F1",
     ref:         "C010350",
     description: "Imprimante 3D dentaire.",
-    image:       "assets/accufab-f1.png"
+    image:       "assets/accufab-f1_hd.webp"
   },
   {
     section:     "Impression 3D",
     nom:         "AccuFab-CEL",
     ref:         "C8910",
     description: "Imprimante 3D dentaire.",
-    image:       "assets/accufab_cell.png"
+    image:       "assets/accufab_cell_hd.webp"
   },
   {
     section:     "Impression 3D",
     nom:         "Ceramix Nano",
     ref:         "Pas de ref",
     description: "Équipement chaireside.",
-    image:       "assets/ceramix_nano.png"
+    image:       "assets/ceramix_nano_hd.webp"
   },
 
   // ----- MetiSmile
@@ -125,14 +125,14 @@ const PRODUITS = [
     nom:         "MetiSmile",
     ref:         "C6927",
     description: "Scanner facial 3D.",
-    image:       "assets/metismile.png"
+    image:       "assets/metismile_hd.webp"
   },
   {
     section:     "MetiSmile",
     nom:         "MetiSmile-MR",
     ref:         "C010483",
     description: "Scanner facial avec suivi des mouvements mandibulaires.",
-    image:       "assets/metismile_MR.png"
+    image:       "assets/metismile_MR_hd.webp"
   },
 
   // ----- Cart
@@ -141,14 +141,14 @@ const PRODUITS = [
     nom:         "e-Motion HP Elite",
     ref:         "SS2.10.00.0017",
     description: "Chariot tout-en-un pour Aoralscan Elite.",
-    image:       "assets/emotion_detoure.png"
+    image:       "assets/emotion_detoure_hd.webp"
   },
   {
     section:     "Cart",
     nom:         "e-Motion Mac Elite",
     ref:         "SS2.10.00.0005",
     description: "Chariot tout-en-un avec Mac mini pour Aoralscan Elite.",
-    image:       "assets/emotion_detoure.png"
+    image:       "assets/emotion_detoure_hd.webp"
   },
 
   // ----- Scanners labo
@@ -157,14 +157,14 @@ const PRODUITS = [
     nom:         "AutoScan DS-EX Pro (H)",
     ref:         "C9385",
     description: "Scanner de laboratoire dentaire.",
-    image:       "assets/autoscan_ds_ex_proH.png"
+    image:       "assets/autoscan_ds_ex_proH_hd.webp"
   },
   {
     section:     "Scanners labo",
     nom:         "AutoScan DS-EX Pro (C)",
     ref:         "C9210",
     description: "Scanner de laboratoire dentaire.",
-    image:       "assets/autoscan_ds_ex_proc.png"
+    image:       "assets/autoscan_ds_ex_proc_hd.webp"
   },
 
   // ----- Post-traitement
@@ -173,21 +173,21 @@ const PRODUITS = [
     nom:         "FabWash",
     ref:         "C7126",
     description: "Station de lavage des impressions résine.",
-    image:       "assets/fabwash.png"
+    image:       "assets/fabwash_hd.webp"
   },
   {
     section:     "Post-traitement",
     nom:         "FabCure 2",
     ref:         "C5107",
     description: "Station de post-polymérisation.",
-    image:       "assets/fab_cure_2.png"
+    image:       "assets/fab_cure_2_hd.webp"
   },
   {
     section:     "Post-traitement",
     nom:         "FabCure N2",
     ref:         "C010443",
     description: "Station de post-polymérisation sous azote.",
-    image:       "assets/fab_cure_2N.png"
+    image:       "assets/fab_cure_2N_hd.webp"
   }
 ];
 
@@ -201,13 +201,13 @@ const ACCESSOIRES_IPG = [
     nom:         'Scanflags / Cap Scanbody',
     ref:         'Selon le set',
     description: 'Cap Scanbody pour photogrammétrie IPG.',
-    image:       'assets/scanflag_only.png'
+    image:       'assets/scanflag_only_hd.webp'
   },
   {
     nom:         'Vis détachables',
     ref:         'Selon le set',
     description: 'Vis pour scanbodies codés IPG.',
-    image:       'assets/visses.png'
+    image:       'assets/visses_hd.webp'
   }
 ];
 
@@ -418,91 +418,91 @@ const RESINES = [
     nom:         "DM12",
     ref:         "M00002049",
     usage:       "Modèles",
-    image:       "assets/DM12.png",
+    image:       "assets/DM12_hd.webp",
     description: "Résine pour modèles dentaires."
   },
   {
     nom:         "DM03",
     ref:         "M00003009",
     usage:       "Modèles",
-    image:       "assets/DM03.png",
+    image:       "assets/DM03_hd.webp",
     description: "Résine pour modèles dentaires."
   },
   {
     nom:         "DM01",
     ref:         "M00004602",
     usage:       "Modèles",
-    image:       "assets/DM01.png",
+    image:       "assets/DM01_hd.webp",
     description: "Résine pour modèles dentaires."
   },
   {
     nom:         "RM11",
     ref:         "M00005047",
     usage:       "Modèles",
-    image:       "assets/RM11.png",
+    image:       "assets/RM11_hd.webp",
     description: "Résine pour modèles."
   },
   {
     nom:         "DC12",
     ref:         "M00002467",
     usage:       "Coulée et armatures",
-    image:       "assets/DC12.png",
+    image:       "assets/DC12_hd.webp",
     description: "Résine pour coulée et armatures."
   },
   {
     nom:         "OD02",
     ref:         "M00002465",
     usage:       "Modèles orthodontiques",
-    image:       "assets/OD02.png",
+    image:       "assets/OD02_hd.webp",
     description: "Résine pour modèles orthodontiques."
   },
   {
     nom:         "SG01",
     ref:         "M00002406",
     usage:       "Guides chirurgicaux",
-    image:       "assets/SG01.png",
+    image:       "assets/SG01_hd.webp",
     description: "Résine pour guides chirurgicaux."
   },
   {
     nom:         "TN11",
     ref:         "Selon teinte",
     usage:       "Provisoires et restaurations",
-    image:       "assets/TR01.png",
+    image:       "assets/TR01_hd.webp",
     description: "Résine pour provisoires et restaurations."
   },
   {
     nom:         "Saremco Crowntec",
     ref:         "A1, A2, A3, A3.5, B1, Snow White",
     usage:       "",
-    image:       "assets/caremco_crowntec.png",
+    image:       "assets/caremco_crowntec_hd.webp",
     description: "Matériau de restauration selon indications SAREMCO."
   },
   {
     nom:         "CB12",
     ref:         "A1/A2/A3/A3.5/B1/B2/B3",
     usage:       "Provisoires et restaurations",
-    image:       "assets/CB12.png",
+    image:       "assets/CB12_hd.webp",
     description: "Résine pour provisoires et restaurations."
   },
   {
     nom:         "DT02-LRP",
     ref:         "M00004722",
     usage:       "Prothèses amovibles",
-    image:       "assets/DT02.png",
+    image:       "assets/DT02_hd.webp",
     description: "Résine pour prothèses amovibles, variante LRP."
   },
   {
     nom:         "DT02-LT",
     ref:         "M00004723",
     usage:       "Prothèses amovibles",
-    image:       "assets/DT02.png",
+    image:       "assets/DT02_hd.webp",
     description: "Résine pour prothèses amovibles, variante LT."
   },
   {
     nom:         "DT02-OR",
     ref:         "M00004724",
     usage:       "Prothèses amovibles",
-    image:       "assets/DT02.png",
+    image:       "assets/DT02_hd.webp",
     description: "Résine pour prothèses amovibles, variante OR."
   }
 ];

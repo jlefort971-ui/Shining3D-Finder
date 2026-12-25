@@ -16,6 +16,7 @@
      6.  Morceaux d'affichage réutilisables (référence, photo, carte)
      7.  Affichage des sections
      8.  Fenêtre de fiche technique
+     8 bis. Photo en grand
      9.  Copier une référence
      10. Recherche globale (Ctrl + K)
      11. Clics et saisie
@@ -421,7 +422,7 @@ function plaqueReference(ref, options = {}) {
   return bouton;
 }
 
-// La photo d'une carte. Elle s'agrandit au toucher (voir zoom.js).
+// La photo d'une carte. Elle s'agrandit au toucher (voir la section 8 bis).
 function photoCarte(produit) {
   if (!produit.image) {
     return creer('div', { classe: 'carte__photo' }, [
@@ -856,7 +857,7 @@ function brancherGlissementFiche() {
   fenetre.addEventListener('touchcancel', finirGeste);
 }
 
-// Photo en haut de la fiche. Elle s'agrandit au toucher (voir zoom.js).
+// Photo en haut de la fiche. Elle s'agrandit au toucher (voir la section 8 bis).
 function photoFiche(nom) {
   const produit = trouverProduit(nom);
   if (!produit || !produit.image) return null;
@@ -966,6 +967,40 @@ function ouvrirFiche(nom) {
       ])
     ].filter(Boolean));
   }
+}
+
+
+/* --------------------------------------------------------------------------
+   8 bis. PHOTO EN GRAND
+   Toucher une photo (carte ou fiche) l'affiche en grand, nette.
+   Toucher l'écran, la croix ou la touche Échap la referme.
+   -------------------------------------------------------------------------- */
+const visionneuse = creer('dialog', { classe: 'visionneuse' });
+document.body.append(visionneuse);
+
+function afficherPhoto(nom) {
+  const produit = trouverProduit(nom);
+  if (!produit || !produit.image || visionneuse.open) return;
+
+  const image = creer('img', { classe: 'visionneuse__photo', attributs: { alt: nom } });
+
+  // La photo n'est jamais étirée au-delà de ce que le fichier permet
+  image.addEventListener('load', () => {
+    const nettete = 1.4 / (window.devicePixelRatio || 1);
+    image.style.width = Math.round(image.naturalWidth * nettete) + 'px';
+  });
+  image.src = produit.image;
+
+  visionneuse.setAttribute('aria-label', 'Photo de ' + nom);
+  visionneuse.replaceChildren(
+    image,
+    creer('p', { classe: 'visionneuse__nom', texte: nom }),
+    creer('button', {
+      classe: 'visionneuse__fermer',
+      attributs: { type: 'button', 'aria-label': 'Fermer la photo' }
+    }, [icone('fermer')])
+  );
+  visionneuse.showModal();
 }
 
 
@@ -1186,6 +1221,13 @@ function brancherEvenements() {
     recherche = event.target.value;
     afficherResultatsIPG();
   });
+
+  // Photos : toucher pour afficher en grand, toucher pour refermer
+  document.addEventListener('click', event => {
+    const cadre = event.target.closest('[data-zoom]');
+    if (cadre) afficherPhoto(cadre.dataset.zoom);
+  });
+  visionneuse.addEventListener('click', () => visionneuse.close());
 
   // Fiche : la page est rendue à la fermeture (aussi avec la touche Échap)
   fenetre.addEventListener('close', remettreFiche);
