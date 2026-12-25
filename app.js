@@ -20,6 +20,7 @@
      9.  Copier une référence
      10. Recherche globale (Ctrl + K)
      11. Clics et saisie
+     11 bis. Vibration à chaque toucher
      12. Fenêtre d'installation (écran d'accueil du smartphone)
      13. Démarrage + mode hors connexion
    ========================================================================== */
@@ -250,13 +251,7 @@ function remplirIcones() {
 // Vrai si le téléphone demande de réduire les animations
 const animationsReduites = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Vrai sur iPhone / iPad : Safari ne connaît pas navigator.vibrate,
-// mais son interrupteur natif donne un petit retour tactile.
-const vibrationIPhone = !navigator.vibrate
-  && navigator.maxTouchPoints > 0
-  && 'switch' in HTMLInputElement.prototype;
-
-// Crée un onglet du rail : le bouton, et sur iPhone la zone tactile qui vibre
+// Crée un onglet du rail
 function ongletRail(nom, pastille) {
   const bouton = creer('button', {
     classe: 'rail__bouton',
@@ -266,18 +261,7 @@ function ongletRail(nom, pastille) {
     creer('span', { classe: 'rail__libelle', texte: LIBELLES_COURTS[nom] || nom })
   ]);
 
-  const onglet = creer('div', { classe: 'rail__onglet', attributs: { 'data-section': nom } }, [bouton]);
-
-  // iPhone : une étiquette invisible couvre le bouton. Le doigt touche
-  // l'étiquette, qui bascule l'interrupteur caché : c'est lui qui vibre.
-  // (Depuis iOS 26.5, seul un vrai appui du doigt fait vibrer.)
-  if (vibrationIPhone) {
-    onglet.append(creer('label', {
-      classe: 'rail__toucher',
-      attributs: { for: 'interrupteurVibration', 'aria-hidden': 'true' }
-    }));
-  }
-  return onglet;
+  return creer('div', { classe: 'rail__onglet', attributs: { 'data-section': nom } }, [bouton]);
 }
 
 // Construit le rail une seule fois : un onglet par section de data.js
@@ -295,14 +279,6 @@ function construireMenu() {
     creer('img', { classe: 'rail__bulle-icone', attributs: { src: '', alt: '' } })
   ]);
   $('menu').replaceChildren(bulle, ...onglets);
-
-  // iPhone : l'interrupteur caché, partagé par tous les onglets
-  if (vibrationIPhone) {
-    document.body.append(creer('input', {
-      classe: 'interrupteur-vibration',
-      attributs: { type: 'checkbox', switch: '', id: 'interrupteurVibration', tabindex: '-1', 'aria-hidden': 'true' }
-    }));
-  }
 
   // La bulle suit l'onglet si la taille du rail change (rotation du téléphone)
   new ResizeObserver(() => placerBulle(false)).observe($('menu'));
@@ -365,11 +341,8 @@ function afficherMenu() {
   }
 }
 
-// Retour au toucher : l'icône rebondit et le téléphone vibre un court instant
+// Retour au toucher : l'icône rebondit (la vibration est gérée en section 11 bis)
 function reagirAuToucher(onglet) {
-  // Android : 15 millisecondes. L'iPhone vibre grâce à l'étiquette ci-dessus.
-  if (navigator.vibrate) navigator.vibrate(15);
-
   // On retire puis remet la classe pour relancer l'animation à chaque appui
   const bulle = $('menu').querySelector('.rail__bulle');
   onglet.classList.remove('rail__onglet--touche');
@@ -1368,6 +1341,79 @@ function brancherEvenements() {
 
 
 /* --------------------------------------------------------------------------
+   11 bis. VIBRATION À CHAQUE TOUCHER
+   -------------------------------------------------------------------------- */
+
+// Durée sur Android, en millisecondes (en dessous de 20, beaucoup de téléphones ne la font pas sentir)
+const DUREE_VIBRATION = 20;
+
+// Vrai sur iPhone / iPad : Safari ne connaît pas navigator.vibrate,
+// mais son interrupteur natif (<input type="checkbox" switch>) donne un petit retour tactile.
+const vibrationIPhone = !navigator.vibrate
+  && navigator.maxTouchPoints > 0
+  && 'switch' in HTMLInputElement.prototype;
+
+// Un interrupteur invisible par fenêtre : une fenêtre ouverte bloque ce qui est derrière elle
+const vibreurs = new Map();
+function vibreurDe(element) {
+  const parent = element.closest('dialog') || document.body;
+  if (!vibreurs.has(parent)) {
+    const vibreur = document.createElement('input');
+    vibreur.type = 'checkbox';
+    vibreur.setAttribute('switch', '');
+    vibreur.id = 'vibreur' + vibreurs.size;
+    vibreur.className = 'vibreur';
+    vibreur.tabIndex = -1;
+    vibreur.setAttribute('aria-hidden', 'true');
+    vibreur.addEventListener('click', event => event.stopPropagation());   // l'app ne le voit pas
+    vibreurs.set(parent, vibreur);
+  }
+  const vibreur = vibreurs.get(parent);
+  if (vibreur.parentNode !== parent) parent.append(vibreur);
+  return vibreur;
+}
+
+// Couvre un bouton d'une étiquette invisible. Le doigt touche l'étiquette, qui bascule
+// l'interrupteur (c'est lui qui vibre), puis le vrai clic du bouton part juste après.
+// (Depuis iOS 26.5, seul un vrai appui du doigt fait vibrer, pas un clic lancé par le code.)
+function couvrirBouton(bouton) {
+  const vibreur = vibreurDe(bouton);
+  if (bouton.querySelector(':scope > .zone-vibration')) return;
+
+  const zone = document.createElement('label');
+  zone.className = 'zone-vibration';
+  zone.htmlFor = vibreur.id;
+  zone.setAttribute('aria-hidden', 'true');
+  zone.addEventListener('click', event => {
+    event.stopPropagation();
+    if (bouton.disabled) event.preventDefault();
+    else setTimeout(() => bouton.click(), 0);
+  });
+
+  if (getComputedStyle(bouton).position === 'static') bouton.classList.add('bouton-vibrant');
+  // Photo en grand : la zone passe derrière la croix, qui a la sienne
+  if (bouton === visionneuse) bouton.prepend(zone);
+  else bouton.append(zone);
+}
+
+function brancherVibration() {
+  // Android : une vibration à chaque clic sur un élément actif
+  if (navigator.vibrate) {
+    document.addEventListener('click', event => {
+      if (event.target.closest('button, a, label, .visionneuse')) navigator.vibrate(DUREE_VIBRATION);
+    }, true);
+    return;
+  }
+  if (!vibrationIPhone) return;
+
+  // iPhone : tous les boutons, y compris ceux que l'app crée ou modifie ensuite
+  const couvrirTout = () => document.querySelectorAll('button, .visionneuse').forEach(couvrirBouton);
+  couvrirTout();
+  new MutationObserver(couvrirTout).observe(document.body, { childList: true, subtree: true });
+}
+
+
+/* --------------------------------------------------------------------------
    12. FENÊTRE D'INSTALLATION (écran d'accueil du smartphone)
    S'affiche à chaque ouverture sur téléphone, sauf si :
      - l'application est déjà installée (ouverte depuis l'écran d'accueil) ;
@@ -1458,6 +1504,7 @@ function brancherInstallation() {
    -------------------------------------------------------------------------- */
 remplirIcones();
 brancherEvenements();
+brancherVibration();
 brancherInstallation();
 afficherMenu();
 afficherSection();

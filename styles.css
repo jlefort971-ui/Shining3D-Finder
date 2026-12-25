@@ -22,6 +22,7 @@
      16. Fiche : fermeture par glissement
      21. Style Apple (fond gris clair, listes groupées, capsule de verre)
      22. Photo en grand
+     23. Vibration sur iPhone
    ========================================================================== */
 
 
@@ -2320,4 +2321,31 @@ body::before {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
+}
+
+
+/* ==========================================================================
+   23. VIBRATION
+   ========================================================================== */
+/* Vibration sur iPhone (voir app.js) : étiquette invisible posée sur chaque bouton */
+.zone-vibration {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  cursor: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bouton-vibrant {
+  position: relative;
+}
+
+.vibreur {
+  position: fixed;
+  top: 0;
+  left: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
 }
