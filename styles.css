@@ -21,6 +21,7 @@
      15. Barre du bas sur téléphone
      16. Fiche : fermeture par glissement
      21. Style Apple (fond gris clair, listes groupées, capsule de verre)
+     22. Zoom photo
    ========================================================================== */
 
 
@@ -553,17 +554,25 @@ kbd {
   overflow: hidden;
 }
 
-/* L'image est posée dans le cadre avec une marge de 16 px, sans jamais déborder */
+/* L'image est centrée dans le cadre avec une marge, sans jamais déborder */
 .carte__photo img {
   position: absolute;
-  inset: 16px;
-  width: calc(100% - 32px);
-  height: calc(100% - 32px);
+  inset: 0;
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
+  margin: auto;
   object-fit: contain;
 }
 
+/* Toucher la photo l'agrandit : elle s'enfonce un peu dès l'appui */
 button.carte__photo {
   cursor: zoom-in;
+  touch-action: manipulation;
+  transition: transform .1s ease-out;
+}
+
+button.carte__photo:active {
+  transform: scale(.97);
 }
 
 .carte__sans-photo {
@@ -1016,10 +1025,15 @@ button.ref:hover {
 
 .fiche__photo {
   position: relative;
-  height: 280px;
+  display: block;
+  width: 100%;
+  height: 300px;
   margin-top: -64px;
+  padding: 0;
+  border: 0;
   background: none;
   overflow: hidden;
+  cursor: zoom-in;
 }
 
 /* Même principe que les cartes : la photo reste dans son cadre */
@@ -1029,10 +1043,6 @@ button.ref:hover {
   width: calc(100% - 48px);
   height: calc(100% - 48px);
   object-fit: contain;
-}
-
-.fiche__photo--grande {
-  height: 70vh;
 }
 
 .fiche__corps {
@@ -1261,10 +1271,6 @@ input[type="search"]::-webkit-search-cancel-button {
 
   .compat__ligne .ref {
     grid-column: span 1;
-  }
-
-  .fiche__photo {
-    height: 200px;
   }
 
   .specs {
@@ -1864,57 +1870,74 @@ body::before {
 }
 
 @media (max-width: 700px) {
-  /* Les cartes se rangent en une liste groupée : photo à gauche, texte à droite */
+  /* Les cartes se rangent deux par ligne : photo en haut, texte dessous */
   .grille {
-    display: block;
-    overflow: hidden;
-    border-radius: var(--rayon);
-    background: var(--cellule);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .carte {
-    position: relative;
-    display: grid;
-    grid-template-columns: 76px 1fr;
-    gap: 0 14px;
-    padding: 12px 14px;
-    border-radius: 0;
-    background: transparent;
-  }
-
-  .carte + .carte::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 104px;
-    height: .5px;
-    background: var(--trait);
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 10px;
+    background: var(--cellule);
   }
 
   .carte__photo {
-    width: 76px;
-    height: 76px;
+    height: 170px;
     margin: 0;
-    padding: 4px;
     aspect-ratio: auto;
-  }
-
-  .carte__photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+    box-shadow: none;
   }
 
   .carte__corps {
-    padding: 0;
+    padding: 0 10px;
   }
 
+  .carte__nom {
+    font-size: 16px;
+  }
+
+  .carte__texte {
+    font-size: 13px;
+  }
+
+  /* Référence puis bouton, toujours alignés en bas de la carte */
   .carte__bas {
     display: flex;
-    flex-wrap: wrap;
+    flex-flow: column nowrap;
     gap: 8px;
-    margin-top: 8px;
+    margin-top: auto;
+  }
+
+  .carte__bas > * {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .carte__bas .ref {
+    padding-inline: 10px;
+  }
+
+  /* Les longues références tiennent sur une ligne */
+  .carte__bas .ref__code {
+    font-size: 13px;
+    letter-spacing: -.02em;
+  }
+
+  .carte__bas .ref__libelle {
+    font-size: 11px;
+  }
+
+  .carte__bas .ref__copier {
+    display: none;                        /* toucher la référence la copie toujours */
+  }
+
+  .carte__bas .bouton-fiche {
+    padding-inline: 4px;
+    font-size: 14px;
   }
 }
 
@@ -2220,5 +2243,115 @@ body::before {
 
   .rail__bulle {
     background: rgba(118, 118, 128, .16);
+  }
+}
+
+
+/* ==========================================================================
+   22. ZOOM PHOTO (le mouvement est géré par zoom.js)
+   ========================================================================== */
+.zoom {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.zoom::backdrop {
+  background: none;
+}
+
+.zoom__fond {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: rgba(242, 242, 247, .9);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+}
+
+.zoom__image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  cursor: grab;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+.zoom__image:active {
+  cursor: grabbing;
+}
+
+.zoom__legende {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 24px max(32px, env(safe-area-inset-bottom));
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.zoom__legende h2 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+.zoom__legende p {
+  margin: 6px 0 0;
+  color: #48484D;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.zoom__fermer {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(118, 118, 128, .2);
+  opacity: 0;
+  transition: transform .1s ease-out;
+}
+
+.zoom__fermer:active {
+  transform: scale(.92);
+}
+
+.zoom__fermer svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .zoom__fond {
+    background: #F2F2F7;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }

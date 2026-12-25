@@ -421,8 +421,8 @@ function plaqueReference(ref, options = {}) {
   return bouton;
 }
 
-// La photo d'une carte. Sur les chariots (Cart), elle s'agrandit au toucher.
-function photoCarte(produit, agrandissable) {
+// La photo d'une carte. Elle s'agrandit au toucher (voir zoom.js).
+function photoCarte(produit) {
   if (!produit.image) {
     return creer('div', { classe: 'carte__photo' }, [
       creer('span', { classe: 'carte__sans-photo', texte: 'Photo à venir' })
@@ -433,19 +433,19 @@ function photoCarte(produit, agrandissable) {
     attributs: { src: produit.image, alt: produit.nom, loading: 'lazy' }
   });
 
+  const cadre = creer('button', {
+    classe: 'carte__photo',
+    attributs: { type: 'button', 'data-zoom': produit.nom, 'aria-label': 'Agrandir la photo de ' + produit.nom }
+  }, [image]);
+
   // Si la photo ne se charge pas, on affiche un texte à la place
   image.addEventListener('error', () => {
-    image.replaceWith(creer('span', { classe: 'carte__sans-photo', texte: 'Photo indisponible' }));
+    cadre.replaceWith(creer('div', { classe: 'carte__photo' }, [
+      creer('span', { classe: 'carte__sans-photo', texte: 'Photo indisponible' })
+    ]));
   }, { once: true });
 
-  if (agrandissable) {
-    return creer('button', {
-      classe: 'carte__photo',
-      attributs: { type: 'button', 'data-zoom': produit.nom, 'aria-label': 'Agrandir la photo de ' + produit.nom }
-    }, [image]);
-  }
-
-  return creer('div', { classe: 'carte__photo' }, [image]);
+  return cadre;
 }
 
 // Une carte produit complète
@@ -465,7 +465,7 @@ function carteProduit(produit) {
     : null;
 
   return creer('article', { classe: 'carte glass', attributs: { 'data-produit': produit.nom } }, [
-    photoCarte(produit, sectionActive === 'Cart'),
+    photoCarte(produit),
     creer('div', { classe: 'carte__corps' }, [
       creer('h2', { classe: 'carte__nom', texte: produit.nom }),
       produit.usage ? creer('p', { classe: 'carte__usage', texte: produit.usage }) : null,
@@ -856,11 +856,14 @@ function brancherGlissementFiche() {
   fenetre.addEventListener('touchcancel', finirGeste);
 }
 
-// Photo en haut de la fiche
+// Photo en haut de la fiche. Elle s'agrandit au toucher (voir zoom.js).
 function photoFiche(nom) {
   const produit = trouverProduit(nom);
   if (!produit || !produit.image) return null;
-  return creer('div', { classe: 'fiche__photo' }, [
+  return creer('button', {
+    classe: 'fiche__photo',
+    attributs: { type: 'button', 'data-zoom': nom, 'aria-label': 'Agrandir la photo de ' + nom }
+  }, [
     creer('img', { attributs: { src: produit.image, alt: '' } })
   ]);
 }
@@ -963,21 +966,6 @@ function ouvrirFiche(nom) {
       ])
     ].filter(Boolean));
   }
-}
-
-// Photo agrandie (chariots e-Motion)
-function agrandirPhoto(nom) {
-  const produit = trouverProduit(nom);
-  if (!produit) return;
-
-  ouvrirFenetre([
-    creer('div', { classe: 'fiche__photo fiche__photo--grande' }, [
-      creer('img', { attributs: { src: produit.image, alt: nom } })
-    ]),
-    creer('div', { classe: 'fiche__corps' }, [
-      creer('h2', { texte: nom, attributs: { id: 'fiche-titre' } })
-    ])
-  ]);
 }
 
 
@@ -1171,20 +1159,18 @@ function brancherEvenements() {
   });
 
 
-  // Clic dans le contenu : copier, ouvrir une fiche, agrandir, filtre, module
+  // Clic dans le contenu : copier, ouvrir une fiche, filtre, module
   $('contenu').addEventListener('click', event => {
     const ouvrir = event.target.closest('[data-ouvrir]');
     if (ouvrir) return choisirSection(ouvrir.dataset.ouvrir);
 
-    const cible = event.target.closest('[data-copier], [data-fiche], [data-zoom], [data-module], [data-usage]');
+    const cible = event.target.closest('[data-copier], [data-fiche], [data-module], [data-usage]');
     if (!cible) return;
 
     if (cible.dataset.copier) {
       copier(cible.dataset.copier);
     } else if (cible.dataset.fiche) {
       ouvrirFiche(cible.dataset.fiche);
-    } else if (cible.dataset.zoom) {
-      agrandirPhoto(cible.dataset.zoom);
     } else if (cible.dataset.usage) {
       const usage = cible.dataset.usage;
       usagesCoches.has(usage) ? usagesCoches.delete(usage) : usagesCoches.add(usage);
