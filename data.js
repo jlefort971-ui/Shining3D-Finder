@@ -20,18 +20,18 @@ const SECTIONS = [
     intro: "Scanners intra-oraux Aoralscan, filaires et sans fil." },
   { nom: "Kits IPG", icone: "assets/Logo-kit.png",
     intro: "Trouvez le kit de scanbodies et les vis adaptés à une marque d'implant." },
-  { nom: "Impression 3D", icone: "assets/logo-print.png",
-    intro: "Imprimantes AccuFab et Ceramix Nano, avec leur fiche technique." },
-  { nom: "MetiSmile", icone: "assets/Logo-meti.png",
-    intro: "Scanner facial 3D et analyse des mouvements mandibulaires." },
   { nom: "Cart", icone: "assets/logo-emotion.png",
     intro: "Chariots e-Motion tout-en-un pour Aoralscan Elite." },
-  { nom: "Scanners labo", icone: "assets/Logo-Autoscan.png",
-    intro: "Scanners de laboratoire AutoScan." },
+  { nom: "Impression 3D", icone: "assets/logo-print.png",
+    intro: "Imprimantes AccuFab et Ceramix Nano, avec leur fiche technique." },
   { nom: "Post-traitement", icone: "assets/Logo-poste-traitement.png",
     intro: "Lavage et post-polymérisation des pièces imprimées." },
   { nom: "Résines", icone: "assets/Logo-resines.png",
-    intro: "Résines SHINING 3D, à filtrer par indication." }
+    intro: "Résines SHINING 3D, à filtrer par indication." },
+  { nom: "Scanners labo", icone: "assets/Logo-Autoscan.png",
+    intro: "Scanners de laboratoire AutoScan." },
+  { nom: "MetiSmile", icone: "assets/Logo-meti.png",
+    intro: "Scanner facial 3D et analyse des mouvements mandibulaires." }
 ];
 
 
@@ -55,17 +55,17 @@ const PRODUITS = [
   },
   {
     section:     "Caméras IOS",
-    nom:         "Aoralscan Elf",
-    ref:         "C001801",
-    description: "Scanner intraoral.",
-    image:       "assets/elf_detoure_hd.webp"
-  },
-  {
-    section:     "Caméras IOS",
     nom:         "Aoralscan Elite filaire",
     ref:         "À confirmer selon le kit",
     description: "Scanner intraoral avec photogrammétrie IPG intégrée.",
     image:       "assets/elite_filaire_hd.webp"
+  },
+  {
+    section:     "Caméras IOS",
+    nom:         "Aoralscan Elf",
+    ref:         "C001801",
+    description: "Scanner intraoral.",
+    image:       "assets/elf_detoure_hd.webp"
   },
   {
     section:     "Caméras IOS",
@@ -79,7 +79,7 @@ const PRODUITS = [
     nom:         "Aoralscan 3 filaire",
     ref:         "C3143",
     description: "Scanner intraoral filaire.",
-    image:       "assets/aoral_3_hd.webp"
+    image:       "assets/aoral_3_filaire_hd.webp"
   },
   {
     section:     "Caméras IOS",
@@ -90,6 +90,13 @@ const PRODUITS = [
   },
 
   // ----- Impression 3D
+  {
+    section:     "Impression 3D",
+    nom:         "Ceramix Nano",
+    ref:         "Pas de ref",
+    description: "Équipement chaireside.",
+    image:       "assets/ceramix_nano_hd.webp"
+  },
   {
     section:     "Impression 3D",
     nom:         "AccuFab-Aris",
@@ -110,13 +117,6 @@ const PRODUITS = [
     ref:         "C8910",
     description: "Imprimante 3D dentaire.",
     image:       "assets/accufab_cell_hd.webp"
-  },
-  {
-    section:     "Impression 3D",
-    nom:         "Ceramix Nano",
-    ref:         "Pas de ref",
-    description: "Équipement chaireside.",
-    image:       "assets/ceramix_nano_hd.webp"
   },
 
   // ----- MetiSmile

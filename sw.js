@@ -9,7 +9,7 @@
    Pour forcer un nettoyage complet, augmentez le numéro de VERSION.
    ========================================================================== */
 
-const VERSION = 'finder-v25';
+const VERSION = 'finder-v26';
 
 // Fichiers indispensables, gardés dès l'installation
 const FICHIERS_DE_BASE = [

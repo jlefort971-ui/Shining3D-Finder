@@ -1517,3 +1517,9 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => { /* sans effet */ });
   });
 }
+
+// Une app laissée ouverte se recharge quand on y revient un autre jour : elle reçoit les nouvelles références
+const jourOuverture = new Date().toDateString();
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && new Date().toDateString() !== jourOuverture) location.reload();
+});
