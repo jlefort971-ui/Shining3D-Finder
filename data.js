@@ -724,9 +724,21 @@ Configuration exacte à confirmer à la commande. Vérifier si le scanner intra-
 
 
 /* --------------------------------------------------------------------------
-   7. DIMENSIONS DES MACHINES DE POST-TRAITEMENT (largeur × profondeur × hauteur)
+   7. DIMENSIONS DU POST-TRAITEMENT ET DES CHARIOTS (largeur × profondeur × hauteur)
    -------------------------------------------------------------------------- */
 const DIMENSIONS_POST = {
+
+  "e-Motion HP Elite": {
+    dimensions: "Écran sans support : 538,8 × 54,1 × 321 mm",
+    poids:      "Non communiqué par SHINING 3D",
+    complement: "Dimensions du chariot complet non publiées par SHINING 3D : à demander avant installation. Repère : l’ancien chariot AoStation mesure 495 × 445 × 1290 mm et pèse 26,5 kg avec l’écran."
+  },
+
+  "e-Motion Mac Elite": {
+    dimensions: "Écran sans support : 538,8 × 54,1 × 321 mm",
+    poids:      "Non communiqué par SHINING 3D",
+    complement: "Dimensions du chariot complet non publiées par SHINING 3D : à demander avant installation. Repère : l’ancien chariot AoStation mesure 495 × 445 × 1290 mm et pèse 26,5 kg avec l’écran."
+  },
 
   "FabWash": {
     dimensions: "340 × 303 × 450 mm",
