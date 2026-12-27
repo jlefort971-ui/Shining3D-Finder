@@ -611,8 +611,23 @@ const DESCRIPTIFS = {
 
   "e-Motion HP Elite": {
     description:  "Chariot mobile tout-en-un avec ordinateur HP, pour Aoralscan Elite. Il réunit sur un seul poste le scan intra-oral, la photogrammétrie IPG, le scan facial et le suivi des mouvements mandibulaires.",
-    applications: "Empreintes numériques, implants All-on-X avec l’IPG de l’Aoralscan Elite, patient virtuel (CBCT, visage et arcades), analyse des mouvements mandibulaires et transfert vers exocad.",
-    aSavoir: `Configuration Windows annoncée par SHINING 3D :
+    applications: "Empreintes numériques, implants All-on-X avec l’IPG de l’Aoralscan Elite, patient virtuel dynamique (CBCT, visage et arcades), analyse des mouvements mandibulaires et transfert vers exocad.",
+    aSavoir: `Points forts :
+
+• Adapté aux caméras SHINING 3D
+• Batterie intégrée au chariot
+• Support pour le MetiSmile
+
+Point faible :
+
+• Pas de rangement pour les accessoires
+
+Références distributeur :
+
+• Cart e-Motion Elite filaire : 841-7236
+• Cart e-Motion Elite Wireless : 841-7237
+
+Configuration Windows annoncée par SHINING 3D :
 
 • Écran 23,8 pouces Full HD (1920 × 1080)
 • Processeur Intel i7-12700 ou supérieur
@@ -626,8 +641,23 @@ Configuration exacte à confirmer à la commande. Vérifier si le scanner intra-
 
   "e-Motion Mac Elite": {
     description:  "Chariot mobile tout-en-un avec Mac mini, pour Aoralscan Elite. L’ordinateur, l’écran et le support du scanner sont réunis sur un seul poste, facile à déplacer d’une salle à l’autre.",
-    applications: "Empreintes numériques au fauteuil et implants All-on-X avec l’IPG de l’Aoralscan Elite.",
-    aSavoir:      "SHINING 3D ne détaille en ligne que la configuration Windows. Confirmer avant commande le modèle de Mac mini et les logiciels compatibles Mac, notamment pour MetiSmile. Vérifier si le scanner est inclus.",
+    applications: "Empreintes numériques au fauteuil et implants All-on-X avec l’IPG de l’Aoralscan Elite. Avec un scanner facial et le suivi des mouvements mandibulaires : patient virtuel dynamique.",
+    aSavoir: `Points forts :
+
+• Adapté aux caméras SHINING 3D
+• Batterie intégrée au chariot
+• Support pour le MetiSmile
+
+Point faible :
+
+• Pas de rangement pour les accessoires
+
+Références distributeur :
+
+• Cart e-Motion Elite filaire : 841-7236
+• Cart e-Motion Elite Wireless : 841-7237
+
+SHINING 3D ne détaille en ligne que la configuration Windows. Confirmer avant commande le modèle de Mac mini et les logiciels compatibles Mac, notamment pour MetiSmile. Vérifier si le scanner est inclus.`,
     lien:         "https://www.shining3ddental.com/fr/chariot/e-motion-station-de-dentisterie-num%C3%A9rique"
   },
 
@@ -729,15 +759,15 @@ Configuration exacte à confirmer à la commande. Vérifier si le scanner intra-
 const DIMENSIONS_POST = {
 
   "e-Motion HP Elite": {
-    dimensions: "Écran sans support : 538,8 × 54,1 × 321 mm",
+    dimensions: "445 × 495 × 1290 mm",
     poids:      "Non communiqué par SHINING 3D",
-    complement: "Dimensions du chariot complet non publiées par SHINING 3D : à demander avant installation. Repère : l’ancien chariot AoStation mesure 495 × 445 × 1290 mm et pèse 26,5 kg avec l’écran."
+    complement: "Chariot complet, sur roulettes. Écran seul, sans support : 538,8 × 54,1 × 321 mm."
   },
 
   "e-Motion Mac Elite": {
-    dimensions: "Écran sans support : 538,8 × 54,1 × 321 mm",
+    dimensions: "445 × 495 × 1290 mm",
     poids:      "Non communiqué par SHINING 3D",
-    complement: "Dimensions du chariot complet non publiées par SHINING 3D : à demander avant installation. Repère : l’ancien chariot AoStation mesure 495 × 445 × 1290 mm et pèse 26,5 kg avec l’écran."
+    complement: "Chariot complet, sur roulettes. Écran seul, sans support : 538,8 × 54,1 × 321 mm."
   },
 
   "FabWash": {
