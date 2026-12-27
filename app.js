@@ -422,6 +422,16 @@ function photoCarte(produit) {
   return cadre;
 }
 
+// Page du produit sur le site du fabricant
+const LIEN_RESINES = 'https://www.shining3ddental.com/fr/materiaux/resines-shining-dent';
+
+function lienFabricant(produit) {
+  return produit.lien
+    || FICHES_IMPRIMANTES[produit.nom]?.doc
+    || DESCRIPTIFS[produit.nom]?.lien
+    || (RESINES.includes(produit) ? LIEN_RESINES : null);
+}
+
 // Une carte produit complète
 function carteProduit(produit) {
   // Y a-t-il une fiche détaillée pour ce produit ?
@@ -438,13 +448,22 @@ function carteProduit(produit) {
       })
     : null;
 
+  const lien = lienFabricant(produit);
+  const boutonSite = lien
+    ? creer('a', {
+        classe: 'bouton-fiche',
+        texte: 'Site du fabricant',
+        attributs: { href: lien, target: '_blank', rel: 'noopener noreferrer' }
+      })
+    : null;
+
   return creer('article', { classe: 'carte glass', attributs: { 'data-produit': produit.nom } }, [
     photoCarte(produit),
     creer('div', { classe: 'carte__corps' }, [
       creer('h2', { classe: 'carte__nom', texte: produit.nom }),
       produit.usage ? creer('p', { classe: 'carte__usage', texte: produit.usage }) : null,
       creer('p', { classe: 'carte__texte', texte: produit.description }),
-      creer('div', { classe: 'carte__bas' }, [plaqueReference(produit.ref), boutonFiche])
+      creer('div', { classe: 'carte__bas' }, [plaqueReference(produit.ref), boutonFiche, boutonSite])
     ])
   ]);
 }
@@ -842,12 +861,12 @@ function photoFiche(nom) {
   ]);
 }
 
-// Lien vers la documentation du fabricant
+// Bouton vers le site du fabricant
 function lienDoc(url) {
   return creer('a', {
     classe: 'bouton bouton--principal',
     attributs: { href: url, target: '_blank', rel: 'noopener noreferrer' }
-  }, [icone('lien'), 'Ouvrir la documentation fabricant']);
+  }, [icone('lien'), 'Voir sur le site du fabricant']);
 }
 
 // Liste « libellé : valeur »
@@ -906,7 +925,7 @@ function ouvrirFiche(nom) {
         creer('p', { texte: 'Valider la compatibilité machine/résine et le post-traitement.' }),
         plaqueReference(resine.ref),
         creer('p'),
-        lienDoc('https://support.shining3ddental.com/en/support/solutions')
+        lienDoc(lienFabricant(resine))
       ])
     ].filter(Boolean));
     return;

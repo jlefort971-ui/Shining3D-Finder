@@ -621,6 +621,8 @@ button.carte__photo:active {
 }
 
 .bouton-fiche {
+  text-align: center;
+  text-decoration: none;
   padding: 9px 12px;
   border: 1px solid var(--trait);
   border-radius: var(--rayon-petit);
@@ -1048,6 +1050,11 @@ button.ref:hover {
 
 .fiche__corps {
   padding: 22px 24px 28px;
+}
+
+/* Garde les retours à la ligne des listes écrites dans data.js */
+.fiche__corps p {
+  white-space: pre-line;
 }
 
 .fiche__corps h2 {

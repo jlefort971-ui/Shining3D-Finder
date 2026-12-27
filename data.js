@@ -42,6 +42,7 @@ const SECTIONS = [
    ref         : référence fabricant
    description : courte phrase sous le nom
    image       : chemin de la photo dans le dossier assets/
+   lien        : page du fabricant (facultatif, si le produit n'a pas de fiche)
    -------------------------------------------------------------------------- */
 const PRODUITS = [
 
@@ -125,14 +126,16 @@ const PRODUITS = [
     nom:         "MetiSmile",
     ref:         "C6927",
     description: "Scanner facial 3D.",
-    image:       "assets/metismile_hd.webp"
+    image:       "assets/metismile_hd.webp",
+    lien:        "https://www.shining3ddental.com/fr/scanner-facial/metismile"
   },
   {
     section:     "MetiSmile",
     nom:         "MetiSmile-MR",
     ref:         "C010483",
     description: "Scanner facial avec suivi des mouvements mandibulaires.",
-    image:       "assets/metismile_MR_hd.webp"
+    image:       "assets/metismile_MR_hd.webp",
+    lien:        "https://www.shining3ddental.com/fr/scanner-facial/metismile"
   },
 
   // ----- Cart
@@ -140,14 +143,14 @@ const PRODUITS = [
     section:     "Cart",
     nom:         "e-Motion HP Elite",
     ref:         "SS2.10.00.0017",
-    description: "Chariot tout-en-un pour Aoralscan Elite.",
+    description: "Chariot mobile avec ordinateur HP et écran 23,8 pouces : scan intra-oral, scan facial et mouvements mandibulaires sur un seul poste.",
     image:       "assets/emotion_detoure_hd.webp"
   },
   {
     section:     "Cart",
     nom:         "e-Motion Mac Elite",
     ref:         "SS2.10.00.0005",
-    description: "Chariot tout-en-un avec Mac mini pour Aoralscan Elite.",
+    description: "Chariot mobile avec Mac mini pour Aoralscan Elite : ordinateur, écran et support de scanner sur un seul poste.",
     image:       "assets/emotion_detoure_hd.webp"
   },
 
@@ -201,13 +204,15 @@ const ACCESSOIRES_IPG = [
     nom:         'Scanflags / Cap Scanbody',
     ref:         'Selon le set',
     description: 'Cap Scanbody pour photogrammétrie IPG.',
-    image:       'assets/scanflag_only_hd.webp'
+    image:       'assets/scanflag_only_hd.webp',
+    lien:        'https://www.shining3ddental.com/fr/technologies/photogrammetrie-intra-orale-ipg'
   },
   {
     nom:         'Vis détachables',
     ref:         'Selon le set',
     description: 'Vis pour scanbodies codés IPG.',
-    image:       'assets/visses_hd.webp'
+    image:       'assets/visses_hd.webp',
+    lien:        'https://www.shining3ddental.com/fr/technologies/photogrammetrie-intra-orale-ipg'
   }
 ];
 
@@ -475,7 +480,8 @@ const RESINES = [
     ref:         "A1, A2, A3, A3.5, B1, Snow White",
     usage:       "",
     image:       "assets/caremco_crowntec_hd.webp",
-    description: "Matériau de restauration selon indications SAREMCO."
+    description: "Matériau de restauration selon indications SAREMCO.",
+    lien:        "https://saremco.ch/en/pages/this-is-saremco-print-crowntec"
   },
   {
     nom:         "CB12",
@@ -603,11 +609,33 @@ const FICHES_IMPRIMANTES = {
    -------------------------------------------------------------------------- */
 const DESCRIPTIFS = {
 
+  "e-Motion HP Elite": {
+    description:  "Chariot mobile tout-en-un avec ordinateur HP, pour Aoralscan Elite. Il réunit sur un seul poste le scan intra-oral, la photogrammétrie IPG, le scan facial et le suivi des mouvements mandibulaires.",
+    applications: "Empreintes numériques, implants All-on-X avec l’IPG de l’Aoralscan Elite, patient virtuel (CBCT, visage et arcades), analyse des mouvements mandibulaires et transfert vers exocad.",
+    aSavoir: `Configuration Windows annoncée par SHINING 3D :
+
+• Écran 23,8 pouces Full HD (1920 × 1080)
+• Processeur Intel i7-12700 ou supérieur
+• 32 Go de mémoire
+• Carte graphique NVIDIA RTX A2000 12 Go
+• Windows 10 Pro
+
+Configuration exacte à confirmer à la commande. Vérifier si le scanner intra-oral et le MetiSmile sont inclus.`,
+    lien:         "https://www.shining3ddental.com/fr/chariot/e-motion-station-de-dentisterie-num%C3%A9rique"
+  },
+
+  "e-Motion Mac Elite": {
+    description:  "Chariot mobile tout-en-un avec Mac mini, pour Aoralscan Elite. L’ordinateur, l’écran et le support du scanner sont réunis sur un seul poste, facile à déplacer d’une salle à l’autre.",
+    applications: "Empreintes numériques au fauteuil et implants All-on-X avec l’IPG de l’Aoralscan Elite.",
+    aSavoir:      "SHINING 3D ne détaille en ligne que la configuration Windows. Confirmer avant commande le modèle de Mac mini et les logiciels compatibles Mac, notamment pour MetiSmile. Vérifier si le scanner est inclus.",
+    lien:         "https://www.shining3ddental.com/fr/chariot/e-motion-station-de-dentisterie-num%C3%A9rique"
+  },
+
   "Aoralscan Elite filaire": {
     description:  "Scanner intraoral filaire avec photogrammétrie IPG.",
     applications: "Empreintes dentaires et flux implantaires All-on-X.",
     aSavoir:      "Contrôler les kits IPG et la configuration logicielle.",
-    lien:         "https://www.shining3ddental.com/fr/scanner-intra-oral"
+    lien:         "https://www.shining3ddental.com/fr/scanner-intra-oral/aoralscan-elite"
   },
 
   "Aoralscan Elite Wireless": {
@@ -621,7 +649,7 @@ const DESCRIPTIFS = {
     description:  "Scanner intraoral filaire.",
     applications: "Couronnes, bridges, implants et orthodontie.",
     aSavoir:      "Pas de fonction IPG annoncée.",
-    lien:         "https://www.shining3ddental.com/fr/scanner-intra-oral"
+    lien:         "https://www.shining3ddental.com/fr/scanner-intra-oral/aoralscan-3"
   },
 
   "Aoralscan 3 Wireless": {
@@ -642,7 +670,7 @@ const DESCRIPTIFS = {
     description:  "Scanner intraoral sans fil de la gamme Elite.",
     applications: "Empreintes dentaires.",
     aSavoir:      "Fonctionnalités IPG selon configuration à confirmer.",
-    lien:         "https://support.shining3ddental.com/en/support/solutions"
+    lien:         "https://www.shining3ddental.com/fr/scanner-intra-oral"
   },
 
   "AutoScan DS-EX Pro (H)": {
@@ -655,7 +683,7 @@ const DESCRIPTIFS = {
 • Scan des faux-moignons (Post & Core)
 • Mode HDR pour les matériaux translucides
 • Adapté aux travaux implantaires exigeants`,
-    lien:         "https://support.shining3ddental.com/en/support/solutions"
+    lien:         "https://www.shining3ddental.com/fr/scanner-de-laboratoire/autoscan-ds-ex-pro-h"
   },
 
   "AutoScan DS-EX Pro (C)": {
@@ -669,28 +697,28 @@ const DESCRIPTIFS = {
 • Scan des textures couleur
 • Scan d'articulateurs statique et dynamique
 • Ne prend pas en charge le workflow Post & Core`,
-    lien:         "https://support.shining3ddental.com/en/support/solutions"
+    lien:         "https://www.shining3ddental.com/fr/scanner-de-laboratoire/autoscan-ds-ex-pro-c"
   },
 
   "FabWash": {
     description:  "Station automatisée de lavage des impressions 3D dentaires.",
     applications: "Nettoyage des pièces imprimées afin d’éliminer la résine non polymérisée avant la post-polymérisation.",
     aSavoir:      "Utiliser les solvants compatibles et respecter les durées de lavage recommandées pour chaque résine.",
-    lien:         "https://support.shining3ddental.com/en/support/solutions"
+    lien:         "https://www.shining3ddental.com/fr/post-traitement/fabwash"
   },
 
   "FabCure 2": {
     description:  "Station de post-polymérisation UV pour les impressions 3D dentaires.",
     applications: "Post-polymérisation des modèles, guides chirurgicaux, gouttières et autres pièces selon les matériaux compatibles.",
     aSavoir:      "Finaliser la polymérisation après lavage et séchage. Respecter les programmes validés pour chaque résine.",
-    lien:         "https://support.shining3ddental.com/en/support/solutions"
+    lien:         "https://www.shining3ddental.com/fr/post-traitement/fabcure-2"
   },
 
   "FabCure N2": {
     description:  "Station de post-polymérisation sous atmosphère d’azote.",
     applications: "Post-polymérisation des restaurations dentaires et autres résines compatibles.",
     aSavoir:      "L’azote contribue à limiter l’inhibition de polymérisation par l’oxygène en surface. Respecter les programmes validés.",
-    lien:         "https://support.shining3ddental.com/en/support/solutions"
+    lien:         "https://www.shining3ddental.com/fr/post-traitement/fabcure-n2"
   }
 };
 
