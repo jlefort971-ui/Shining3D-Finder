@@ -1,0 +1,27 @@
+name: Contrôle des références
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['verif/**', '.github/workflows/verif.yml']
+permissions:
+  contents: read
+  issues: write
+  actions: write
+concurrency: verif
+jobs:
+  verif:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test verif/verif.test.mjs
+      - run: node verif/verif.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # GitHub coupe les tâches planifiées après 60 jours sans activité : on la réactive à chaque passage.
+      - if: github.event_name == 'schedule'
+        run: gh api -X PUT repos/${{ github.repository }}/actions/workflows/verif.yml/enable
+        env:
+          GH_TOKEN: ${{ github.token }}
