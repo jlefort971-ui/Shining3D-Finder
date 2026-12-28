@@ -35,7 +35,7 @@ export function comparer(refs, pages, avant) {
       (etat.inconnus[c] ??= []).push(url);
   }
   if (avant) for (const [c, urls] of Object.entries(etat.inconnus))
-    if (!avant.inconnus[c]) alertes.push(`Nouvelle référence, absente du catalogue : **${c}** sur ${urls[0]}`);
+    if (!avant.inconnus[c] && urls.some(u => u in avant.statuts)) alertes.push(`Nouvelle référence, absente du catalogue : **${c}** sur ${urls[0]}`);
   return { etat, alertes };
 }
 
