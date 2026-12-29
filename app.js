@@ -167,7 +167,7 @@ function correspond(texte, cherche) {
 
 // Une référence est « connue » si ce n'est pas « À confirmer », « Pas de ref »…
 function referenceConnue(ref) {
-  return Boolean(ref) && !/^(à confirmer|pas de ref|selon)/i.test(ref);
+  return Boolean(ref) && !/^(à confirmer|pas de ref|selon|voir)/i.test(ref);
 }
 
 // Mémoire du téléphone (dernière section ouverte).
@@ -923,7 +923,13 @@ function ouvrirFiche(nom) {
         creer('p', { texte: resine.usage || 'Selon indication' }),
         creer('h3', { texte: 'À savoir' }),
         creer('p', { texte: 'Valider la compatibilité machine/résine et le post-traitement.' }),
-        plaqueReference(resine.ref),
+        ...(resine.teintes
+          ? [
+              creer('h3', { texte: 'Références par teinte' }),
+              creer('div', { classe: 'teintes' }, Object.entries(resine.teintes).map(([teinte, ref]) =>
+                plaqueReference(ref, { libelle: 'Teinte ' + teinte, petite: true })))
+            ]
+          : [plaqueReference(resine.ref)]),
         creer('p'),
         lienDoc(lienFabricant(resine))
       ])
@@ -1128,7 +1134,7 @@ function construireIndex() {
     type: 'produit',
     titre: r.nom,
     detail: 'Résine · ' + (r.usage || 'Selon indication') + ' · ' + r.ref,
-    texte: [r.nom, r.ref, r.usage, r.description, 'résine'].join(' '),
+    texte: [r.nom, r.ref, ...Object.values(r.teintes || {}), r.usage, r.description, 'résine'].join(' '),
     image: r.image,
     section: 'Résines'
   }));

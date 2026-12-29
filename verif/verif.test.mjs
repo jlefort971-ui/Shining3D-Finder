@@ -32,6 +32,8 @@ test('remplacement, blocage et suppression', () => {
 test('catalogue réel et liste des pages', async () => {
   const { refs, sansRef } = await catalogue(async () => ({ items: [{ name: 'x', reference: '232512' }] }));
   assert.equal(refs.C010350, 'AccuFab-F1');
+  assert.equal(refs.M00002652, 'TN11 A1');
+  assert.ok(sansRef.some(s => s.startsWith('CB12 B2')));
   assert.equal(refs.ZA00300, 'Kit D48-A');
   assert.equal(refs['232512'], 'vhf x');
   assert.ok(sansRef.some(s => s.startsWith('Ceramix Nano')));

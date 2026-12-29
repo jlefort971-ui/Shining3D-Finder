@@ -470,7 +470,8 @@ const RESINES = [
   },
   {
     nom:         "TN11",
-    ref:         "Selon teinte",
+    ref:         "Voir descriptif",
+    teintes:     { "A1": "M00002652", "A2": "M00002566", "A3": "M00002666", "B1": "M00002686" },
     usage:       "Provisoires et restaurations",
     image:       "assets/TR01_hd.webp",
     description: "Résine pour provisoires et restaurations."
@@ -485,7 +486,8 @@ const RESINES = [
   },
   {
     nom:         "CB12",
-    ref:         "A1/A2/A3/A3.5/B1/B2/B3",
+    ref:         "Voir descriptif",
+    teintes:     { "A1": "M00004731", "A2": "M00004730", "A3": "M00004729", "A3.5": "À confirmer", "B1": "M00004728", "B2": "À confirmer", "B3": "À confirmer" },
     usage:       "Provisoires et restaurations",
     image:       "assets/CB12_hd.webp",
     description: "Résine pour provisoires et restaurations."

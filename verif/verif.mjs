@@ -80,7 +80,9 @@ export async function catalogue(lireVhf) {
   const { PRODUITS, RESINES, REFS_KITS, REFS_VIS } = new Function(
     readFileSync(new URL('../data.js', import.meta.url), 'utf8') + ';return { PRODUITS, RESINES, REFS_KITS, REFS_VIS }')();
   const tout = [
-    ...[...PRODUITS, ...RESINES].map(p => [p.nom, p.ref]),
+    ...[...PRODUITS, ...RESINES].flatMap(p => p.teintes
+      ? Object.entries(p.teintes).map(([t, r]) => [`${p.nom} ${t}`, r])
+      : [[p.nom, p.ref]]),
     ...Object.entries(REFS_KITS).map(([k, r]) => [`Kit ${k}`, r]),
     ...Object.entries(REFS_VIS).map(([k, r]) => [`Vis ${k}`, r]),
     ...[...(await lireVhf('tools.json')).items, ...(await lireVhf('parts.json')).items].map(p => [`vhf ${p.name}`, p.reference])
