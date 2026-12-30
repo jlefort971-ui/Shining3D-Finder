@@ -2449,35 +2449,48 @@ body::before {
   }
 }
 
+/* Téléphone : barre fixe, les 8 logos toujours visibles ; le nom est dans la bulle */
 @media (max-width: 700px) {
-  /* La zone des logos monte au-dessus de la capsule pour les laisser dépasser,
-     sans gêner les touchers sur la page derrière */
+  :root {
+    --hauteur-rail-mobile: 62px;
+  }
+
   .rail__nav {
-    align-self: flex-end;
-    height: calc(100% + 40px);
-    padding-top: 40px;
-    pointer-events: none;
-    -webkit-mask: linear-gradient(90deg, transparent, #000 4%, #000 92%, transparent);
-    mask: linear-gradient(90deg, transparent, #000 4%, #000 92%, transparent);
+    gap: 0;
+    overflow: visible;                    /* le logo sous le doigt dépasse de la barre */
+    -webkit-mask: none;
+    mask: none;
   }
 
   .rail__onglet {
-    pointer-events: auto;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
   }
 
   .rail__bouton {
-    gap: 2px;
-    padding: 3px 2px;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: solid transparent;            /* décolle la pastille des bords, sans réduire la zone à toucher */
+    border-width: 4px 0;
   }
 
   .rail__bouton[aria-current="page"] {
-    border-radius: 22px;
-    background: rgba(118, 118, 128, .16);
+    border-radius: 26px;
+    background: rgba(118, 118, 128, .22) padding-box;
   }
 
   .rail__icone {
-    width: 48px;
-    height: 48px;
+    width: min(40px, 100% - 2px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .rail__libelle {
+    display: none;
   }
 
   .rail__nom {

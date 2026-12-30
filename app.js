@@ -369,7 +369,7 @@ function choisirSection(nom) {
    moins, et ils s'écartent. Une bulle affiche le nom de la section.
    Au doigt, on glisse sur la barre puis on lâche : la section s'ouvre.
    -------------------------------------------------------------------------- */
-const DOCK_TELEPHONE  = { portee: 130, ampleur: .5 };   // portée de la vague en pixels, grossissement en plus
+const DOCK_TELEPHONE  = { portee: 90, ampleur: .75 };   // portée de la vague en pixels, grossissement en plus
 const DOCK_ORDINATEUR = { portee: 150, ampleur: .3 };
 const DOCK_SEUIL = 8;        // en dessous (en pixels), c'est un simple appui
 const DOCK_ANNULER = 90;     // doigt relevé plus loin que ça de la barre : rien ne s'ouvre
@@ -439,14 +439,14 @@ function brancherDock() {
   }
 
   function dessiner(maintenant) {
-    const { enLargeur, onglets, axe, reglage, premier, taille, defilementMaxi } = mesures;
+    const { enLargeur, onglets, axe, reglage, premier, taille, dernier, defilementMaxi } = mesures;
     const calme = animationsReduites();
     const duree = Math.min(50, maintenant - instant);
     const pas = lenteur => calme ? 1 : 1 - Math.exp(-duree / lenteur);
     const montre = actif && !dehors;
     instant = maintenant;
 
-    // La barre défile avec le doigt : un seul passage montre tous les logos
+    // Fenêtre trop basse pour les 8 logos (barre verticale) : elle défile avec le doigt
     if (actif && glisse) {
       const but = borner((position - premier) / (taille - 2 * premier), 0, 1) * defilementMaxi;
       defilement += (but - defilement) * pas(60);
@@ -466,11 +466,19 @@ function brancherDock() {
     if (!montre && force < .003) force = 0;
 
     const ampleur = calme ? 0 : reglage.ampleur * force;
+    const ecart = milieu => vagueDock(milieu - centre, reglage.portee).decale * ampleur;
+
+    // Téléphone : la barre garde sa largeur, donc les logos loin du doigt se serrent un peu
+    const debut = premier + ecart(premier);
+    const serre = enLargeur ? (dernier - premier) / (dernier + ecart(dernier) - debut) : 1;
+
     onglets.forEach(onglet => {
       const vague = vagueDock(onglet.milieu - centre, reglage.portee);
-      const decalage = vague.decale * ampleur;
+      const decalage = enLargeur
+        ? premier + (onglet.milieu + ecart(onglet.milieu) - debut) * serre - onglet.milieu
+        : ecart(onglet.milieu);
       onglet.element.style.translate = force ? (enLargeur ? decalage + 'px' : '0 ' + decalage + 'px') : '';
-      onglet.icone.style.scale = force ? 1 + vague.grossit * ampleur : '';
+      onglet.icone.style.scale = force ? (1 + vague.grossit * ampleur) * serre : '';
 
       if (onglet !== survole) return;
       const place = onglet.milieu + decalage - menu[axe] + (enLargeur ? menu.offsetLeft : menu.offsetTop);
