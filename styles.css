@@ -1023,7 +1023,46 @@ button.ref:hover {
   z-index: 1;
   display: flex;
   justify-content: flex-end;
-  padding: 12px;
+  padding: 0;
+}
+
+.fiche:focus {
+  outline: none;
+}
+
+/* Croix discrète (30 px) dans une grande zone à toucher (56 px) */
+.fiche__fermer {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #5C5C62;
+}
+
+.fiche__fermer::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border-radius: 50%;
+  background: rgba(228, 228, 233, .9);
+}
+
+.fiche__fermer svg {
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+
+.fiche__fermer:focus-visible {
+  outline: none;
+}
+
+.fiche__fermer:focus-visible::before {
+  outline: 3px solid var(--bleu);
 }
 
 .fiche__photo {
@@ -1031,7 +1070,7 @@ button.ref:hover {
   display: block;
   width: 100%;
   height: 300px;
-  margin-top: -64px;
+  margin-top: -20px;                      /* la photo commence sous la croix */
   padding: 0;
   border: 0;
   background: none;

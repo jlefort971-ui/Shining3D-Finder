@@ -898,9 +898,9 @@ const fenetre = $('fiche');
 // Ouvre la fenêtre avec les éléments donnés
 function ouvrirFenetre(elements) {
   const boutonFermer = creer('button', {
-    classe: 'bouton',
-    attributs: { type: 'button', 'data-fermer': '' }
-  }, [icone('fermer'), 'Fermer']);
+    classe: 'fiche__fermer',
+    attributs: { type: 'button', 'data-fermer': '', 'aria-label': 'Fermer' }
+  }, [icone('fermer')]);
 
   fenetre.replaceChildren(
     creer('div', { classe: 'fiche__defilement' }, [
@@ -915,6 +915,10 @@ function ouvrirFenetre(elements) {
   if (!fenetre.open) bloquerPage();
   if (typeof fenetre.showModal === 'function') fenetre.showModal();
   else fenetre.setAttribute('open', '');
+
+  // Sinon l'iPhone sélectionne la croix et l'entoure de bleu dès l'ouverture
+  fenetre.tabIndex = -1;
+  fenetre.focus();
 }
 
 // Ferme la fiche : elle glisse vers le bas (téléphone) ou s'efface (ordinateur)
