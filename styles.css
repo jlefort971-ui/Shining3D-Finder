@@ -2363,3 +2363,125 @@ body::before {
   grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
   gap: 8px;
 }
+
+
+/* ==========================================================================
+   23. LOGOS RONDS DES SECTIONS + EFFET « DOCK » DU RAIL
+   La vague (taille et écart des logos) est calculée dans app.js, section 5 bis.
+   ========================================================================== */
+.rail,
+.rail * {
+  touch-action: none;                     /* le doigt qui glisse pilote la vague */
+}
+
+.rail {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.rail__nav {
+  position: relative;
+  scroll-snap-type: none;
+}
+
+.rail__bulle {
+  display: none;                          /* la pastille grise est le fond du bouton actif */
+}
+
+.rail__bouton[aria-current="page"] {
+  background: rgba(118, 118, 128, .16);
+}
+
+.rail__icone {
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+  transform-origin: 50% 100%;             /* le logo grossit vers le haut, son nom reste lisible */
+}
+
+.rail__icone img {
+  -webkit-user-drag: none;
+}
+
+/* Nom de la section sous le doigt */
+.rail__nom {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 14px);
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(28, 28, 30, .88);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.catalogue__icone {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: none;
+  box-shadow: none;
+}
+
+.catalogue__ligne + .catalogue__ligne::before {
+  left: 76px;
+}
+
+/* Ordinateur : logos plus grands si la fenêtre est assez haute pour les 8 */
+@media (min-width: 701px) {
+  .rail__nav {
+    padding: 20px 0;                      /* place pour les logos qui s'écartent */
+  }
+}
+
+@media (min-width: 701px) and (min-height: 860px) {
+  .rail__icone {
+    width: 54px;
+    height: 54px;
+  }
+}
+
+@media (max-width: 700px) {
+  /* La zone des logos monte au-dessus de la capsule pour les laisser dépasser,
+     sans gêner les touchers sur la page derrière */
+  .rail__nav {
+    align-self: flex-end;
+    height: calc(100% + 40px);
+    padding-top: 40px;
+    pointer-events: none;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 4%, #000 92%, transparent);
+    mask: linear-gradient(90deg, transparent, #000 4%, #000 92%, transparent);
+  }
+
+  .rail__onglet {
+    pointer-events: auto;
+  }
+
+  .rail__bouton {
+    gap: 2px;
+    padding: 3px 2px;
+  }
+
+  .rail__bouton[aria-current="page"] {
+    border-radius: 22px;
+    background: rgba(118, 118, 128, .16);
+  }
+
+  .rail__icone {
+    width: 48px;
+    height: 48px;
+  }
+
+  .rail__nom {
+    top: -64px;
+    left: 0;
+  }
+}

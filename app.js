@@ -255,7 +255,7 @@ const animationsReduites = () => window.matchMedia('(prefers-reduced-motion: red
 function ongletRail(nom, pastille) {
   const bouton = creer('button', {
     classe: 'rail__bouton',
-    attributs: { type: 'button', title: nom }
+    attributs: { type: 'button', 'aria-label': nom }   // pas de « title » : la bulle du Dock montre déjà le nom
   }, [
     pastille,
     creer('span', { classe: 'rail__libelle', texte: LIBELLES_COURTS[nom] || nom })
@@ -360,6 +360,181 @@ function choisirSection(nom) {
   afficherMenu();
   afficherSection();
   window.scrollTo({ top: 0 });
+}
+
+
+/* --------------------------------------------------------------------------
+   5 bis. EFFET « DOCK » DU RAIL
+   Le logo sous le doigt (ou la souris) grossit, ses voisins aussi, un peu
+   moins, et ils s'écartent. Une bulle affiche le nom de la section.
+   Au doigt, on glisse sur la barre puis on lâche : la section s'ouvre.
+   -------------------------------------------------------------------------- */
+const DOCK_TELEPHONE  = { portee: 130, ampleur: .5 };   // portée de la vague en pixels, grossissement en plus
+const DOCK_ORDINATEUR = { portee: 150, ampleur: .3 };
+const DOCK_SEUIL = 8;        // en dessous (en pixels), c'est un simple appui
+const DOCK_ANNULER = 90;     // doigt relevé plus loin que ça de la barre : rien ne s'ouvre
+
+const borner = (valeur, mini, maxi) => Math.min(maxi, Math.max(mini, valeur));
+
+// Pour un logo à cette distance du doigt : sa part de grossissement (0 à 1) et son décalage.
+// Le décalage est l'intégrale du grossissement : le point sous le doigt ne bouge donc jamais.
+function vagueDock(distance, portee) {
+  const d = Math.min(Math.abs(distance), portee);
+  return {
+    grossit: Math.cos(Math.PI * d / 2 / portee) ** 2,
+    decale: Math.sign(distance) * (d / 2 + portee / 2 / Math.PI * Math.sin(Math.PI * d / portee))
+  };
+}
+
+function brancherDock() {
+  const rail = $('rail');
+  const menu = $('menu');
+  const bulleNom = creer('span', { classe: 'rail__nom', attributs: { 'aria-hidden': 'true' } });
+  rail.append(bulleNom);
+
+  let actif = false;         // un doigt ou la souris est sur la barre
+  let glisse = false;        // le doigt a vraiment glissé
+  let dehors = false;        // le doigt s'est éloigné de la barre
+  let position = 0;          // place du doigt le long de la barre
+  let depart = 0;
+  let centre = 0;            // la même place, en tenant compte du défilement
+  let defilement = 0;
+  let force = 0;             // 0 = barre au repos, 1 = effet complet
+  let survole = null;        // logo le plus proche du doigt
+  let avalerClic = false;
+  let image = 0;             // animation en cours
+  let instant = 0;
+  let mesures;
+
+  // Relevé une fois au début de chaque geste (téléphone : en largeur, ordinateur : en hauteur)
+  function mesurer() {
+    const enLargeur = window.matchMedia('(max-width: 700px)').matches;
+    const onglets = [...menu.querySelectorAll('.rail__onglet')].map(element => ({
+      element,
+      icone: element.querySelector('.rail__icone'),
+      milieu: enLargeur ? element.offsetLeft + element.offsetWidth / 2 : element.offsetTop + element.offsetHeight / 2
+    }));
+    const taille = enLargeur ? menu.clientWidth : menu.clientHeight;
+    const premier = onglets[0].milieu;
+    const dernier = onglets[onglets.length - 1].milieu;
+    mesures = {
+      enLargeur, onglets, premier, dernier, taille,
+      axe: enLargeur ? 'scrollLeft' : 'scrollTop',
+      reglage: enLargeur ? DOCK_TELEPHONE : DOCK_ORDINATEUR,
+      defilementMaxi: Math.max(0, dernier + premier - taille)
+    };
+    defilement = menu[mesures.axe];
+  }
+
+  function lirePosition(event) {
+    const cadre = menu.getBoundingClientRect();
+    const bord = rail.getBoundingClientRect();
+    position = mesures.enLargeur ? event.clientX - cadre.left : event.clientY - cadre.top;
+    dehors = mesures.enLargeur ? event.clientY < bord.top - DOCK_ANNULER : event.clientX > bord.right + DOCK_ANNULER;
+  }
+
+  function ongletProche() {
+    centre = borner(position + menu[mesures.axe], mesures.premier, mesures.dernier);
+    return mesures.onglets.reduce((a, b) => Math.abs(b.milieu - centre) < Math.abs(a.milieu - centre) ? b : a);
+  }
+
+  function dessiner(maintenant) {
+    const { enLargeur, onglets, axe, reglage, premier, taille, defilementMaxi } = mesures;
+    const calme = animationsReduites();
+    const duree = Math.min(50, maintenant - instant);
+    const pas = lenteur => calme ? 1 : 1 - Math.exp(-duree / lenteur);
+    const montre = actif && !dehors;
+    instant = maintenant;
+
+    // La barre défile avec le doigt : un seul passage montre tous les logos
+    if (actif && glisse) {
+      const but = borner((position - premier) / (taille - 2 * premier), 0, 1) * defilementMaxi;
+      defilement += (but - defilement) * pas(60);
+      menu[axe] = defilement;
+    }
+
+    if (actif) {
+      const proche = ongletProche();
+      if (proche !== survole) {
+        if (survole && glisse && montre) navigator.vibrate?.(DUREE_VIBRATION);
+        survole = proche;
+        bulleNom.textContent = proche.element.dataset.section;
+      }
+    }
+
+    force += ((montre ? 1 : 0) - force) * pas(70);
+    if (!montre && force < .003) force = 0;
+
+    const ampleur = calme ? 0 : reglage.ampleur * force;
+    onglets.forEach(onglet => {
+      const vague = vagueDock(onglet.milieu - centre, reglage.portee);
+      const decalage = vague.decale * ampleur;
+      onglet.element.style.translate = force ? (enLargeur ? decalage + 'px' : '0 ' + decalage + 'px') : '';
+      onglet.icone.style.scale = force ? 1 + vague.grossit * ampleur : '';
+
+      if (onglet !== survole) return;
+      const place = onglet.milieu + decalage - menu[axe] + (enLargeur ? menu.offsetLeft : menu.offsetTop);
+      const demi = bulleNom.offsetWidth / 2;
+      bulleNom.style.translate = enLargeur
+        ? borner(place, demi, rail.clientWidth - demi) - demi + 'px'
+        : '0 ' + (place - bulleNom.offsetHeight / 2) + 'px';
+    });
+    bulleNom.style.opacity = force;
+
+    if (actif || force) image = requestAnimationFrame(dessiner);
+    else { image = 0; survole = null; }
+  }
+
+  function animer() {
+    if (image) return;
+    instant = performance.now();
+    image = requestAnimationFrame(dessiner);
+  }
+
+  rail.addEventListener('pointerdown', event => {
+    avalerClic = false;
+    if (event.pointerType === 'mouse' || !event.isPrimary || event.target.closest('.rail__logo')) return;
+    mesurer();
+    lirePosition(event);
+    depart = position;
+    actif = true;
+    glisse = false;
+    animer();
+  });
+
+  rail.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse') {
+      if (!actif) mesurer();
+      lirePosition(event);
+      actif = position >= 0;            // au-dessus : le logo S3D, sans effet
+      glisse = false;
+      if (actif) animer();
+      return;
+    }
+    if (!actif || !event.isPrimary) return;
+    lirePosition(event);
+    if (Math.abs(position - depart) > DOCK_SEUIL) glisse = true;
+  });
+
+  // Doigt levé : après un glissement on ouvre la section ; un simple appui suit le clic normal
+  rail.addEventListener('pointerup', event => {
+    if (event.pointerType === 'mouse' || !actif || !event.isPrimary) return;
+    actif = false;
+    if (!glisse && !dehors) return;
+    avalerClic = true;                  // le navigateur peut encore envoyer un clic
+    setTimeout(() => { avalerClic = false; }, 400);
+    if (!dehors) choisirSection(ongletProche().element.dataset.section);
+  });
+
+  const relacher = () => { actif = false; };
+  rail.addEventListener('pointercancel', relacher);
+  rail.addEventListener('pointerleave', relacher);
+
+  rail.addEventListener('click', event => {
+    if (!avalerClic) return;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
 }
 
 
@@ -1260,6 +1435,7 @@ function choisirResultat(index) {
    -------------------------------------------------------------------------- */
 function brancherEvenements() {
   // Rail d'icônes
+  brancherDock();
 
   $('menu').addEventListener('click', event => {
     const onglet = event.target.closest('[data-section]');
