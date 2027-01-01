@@ -2465,7 +2465,7 @@ body::before {
 .catalogue__icone {
   width: 48px;
   height: 48px;
-  border-radius: 50%;
+  border-radius: 0;
   background: none;
   box-shadow: none;
 }
