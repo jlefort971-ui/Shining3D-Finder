@@ -32,7 +32,7 @@ Pour ajouter ou corriger un produit, modifiez seulement `data.js`.
 - **iPhone** : ouvrir le site dans Safari > bouton Partager > « Sur l'écran d'accueil ».
 - **Android** : Chrome > menu ⋮ > « Installer l'application » ou « Ajouter à l'écran d'accueil ».
 
-Icône : « SH » en fil bleu et or dans un bloc de verre (toutes les tailles sont dans `icons/`).
+Icône : « SH » bleu sur un verre dépoli (toutes les tailles sont dans `icons/`).
 
 Si l'ancienne icône apparaît encore, supprimez le raccourci existant puis ajoutez-le à nouveau.
 

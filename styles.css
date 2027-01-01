@@ -1626,7 +1626,6 @@ body::before {
 }
 
 /* Appui : la zone touchée se grise tout de suite (au moment où le doigt se pose) */
-.catalogue__ligne:active,
 .carte:active,
 .compat__ligne:active,
 .palette__resultats button:active {
@@ -1695,14 +1694,6 @@ body::before {
   text-transform: none;
 }
 
-/* Nom de l'app en fil, affiché à la place du titre sur le Catalogue */
-.titre__logo {
-  display: block;
-  width: 177px;
-  height: auto;
-  margin: 8px 0 4px;
-}
-
 /* Champ de recherche gris arrondi, comme dans iOS */
 .declencheur-recherche {
   flex: 1 1 320px;
@@ -1751,71 +1742,6 @@ body::before {
 
 .sous-titre {
   margin-top: 28px;
-}
-
-/* --- Catalogue : liste groupée des sections --- */
-.groupe {
-  overflow: hidden;
-  border-radius: var(--rayon);
-  background: var(--cellule);
-}
-
-.catalogue__ligne {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  min-height: 64px;
-  padding: 10px 14px;
-  border: 0;
-  background: transparent;
-  text-align: left;
-}
-
-.catalogue__ligne + .catalogue__ligne::before {   /* séparateur fin, décalé après l'icône */
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 72px;
-  height: .5px;
-  background: var(--trait);
-}
-
-.catalogue__icone {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 11px;
-  object-fit: cover;
-  background: #fff;
-  box-shadow: 0 0 0 .5px var(--trait);
-}
-
-.catalogue__texte {
-  flex: 1;
-  min-width: 0;
-}
-
-.catalogue__nom {
-  display: block;
-  font-size: 17px;
-  letter-spacing: -.02em;
-}
-
-.catalogue__detail {
-  display: block;
-  margin-top: 1px;
-  color: var(--gris);
-  font-size: 14px;
-}
-
-.catalogue__ligne > .icone svg {
-  width: 18px;
-  height: 18px;
-  color: var(--gris-leger);
-  stroke-width: 2.4;
 }
 
 /* --- Produits : cartes blanches ; sur téléphone, une liste groupée --- */
@@ -2456,18 +2382,6 @@ body::before {
   pointer-events: none;
 }
 
-.catalogue__icone {
-  width: 48px;
-  height: 48px;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-}
-
-.catalogue__ligne + .catalogue__ligne::before {
-  left: 76px;
-}
-
 /* Ordinateur : logos plus grands si la fenêtre est assez haute pour les 8 */
 @media (min-width: 701px) {
   .rail__nav {
@@ -2529,5 +2443,425 @@ body::before {
   .rail__nom {
     top: -64px;
     left: 0;
+  }
+}
+
+
+/* ==========================================================================
+   24. VERRE DÉPOLI « BLEU PROFOND » (glassmorphism)
+   Un fond bleu avec quelques bulles ; par-dessus, des panneaux de verre
+   au bord lumineux. Les couleurs se règlent dans :root juste en dessous.
+   ========================================================================== */
+:root {
+  --fond:        #C3D8FB;
+  --cellule:     rgba(255, 255, 255, .5);
+  --encre:       #0B1F3A;
+  --gris:        #1A3358;
+  --gris-leger:  rgba(16, 37, 72, .4);
+  --remplissage: rgba(255, 255, 255, .5);
+  --trait:       rgba(16, 60, 130, .18);
+  --bleu:        #0A57BD;
+  --bleu-fonce:  #084AA3;
+  --bleu-voile:  rgba(10, 95, 194, .13);
+
+  --verre-panneau: linear-gradient(150deg, rgba(255, 255, 255, .64), rgba(255, 255, 255, .28));
+  --verre-barre:   rgba(244, 249, 255, .8);
+  --verre-fenetre: rgba(222, 235, 255, .9);
+  --verre-flou:    blur(22px) saturate(160%);
+  --bord-haut:     rgba(255, 255, 255, .95);
+  --bord-bas:      rgba(255, 255, 255, .28);
+  --ombre-verre:   0 10px 26px rgba(20, 70, 160, .2);
+  --rayon:         26px;
+  --rayon-petit:   14px;
+}
+
+/* --- Le fond : halos bleus et bulles (de simples dégradés, sans flou à calculer) --- */
+body::before {
+  display: block;
+  inset: 0;
+  filter: none;
+  background:
+    /* bulles : un reflet clair posé sur un disque */
+    radial-gradient(circle 40px at calc(100% - 42px) 10px, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0)),
+    radial-gradient(circle 46px at calc(100% - 26px) 24px, #4A83EE 98%, transparent),
+    radial-gradient(circle 46px at 6px 332px, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0)),
+    radial-gradient(circle 52px at 22px 352px, #5AA6F7 98%, transparent),
+    radial-gradient(circle 50px at calc(100% - 42px) 506px, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0)),
+    radial-gradient(circle 56px at calc(100% - 24px) 526px, #7E9FF6 98%, transparent),
+    /* halos */
+    radial-gradient(46% 30% at 0% 27%, rgba(59, 118, 234, .85), transparent),
+    radial-gradient(48% 28% at 92% 30%, rgba(87, 163, 247, .85), transparent),
+    radial-gradient(44% 26% at 8% 66%, rgba(122, 156, 245, .8), transparent),
+    radial-gradient(54% 30% at 90% 86%, rgba(63, 124, 236, .85), transparent),
+    linear-gradient(165deg, #CFE3FF, #9CC2FA 55%, #BCD5FC);
+}
+
+/* --- Un panneau de verre --- */
+.enseigne,
+.tuile,
+.carte,
+.declencheur-recherche {
+  position: relative;
+  border: 0;
+  background: var(--verre-panneau);
+  box-shadow: var(--ombre-verre), inset 0 1px 1px var(--bord-haut);
+  backdrop-filter: var(--verre-flou);
+  -webkit-backdrop-filter: var(--verre-flou);
+}
+
+/* Le bord lumineux : clair en haut à gauche et en bas à droite */
+.enseigne::before,
+.tuile::before,
+.carte::before,
+.declencheur-recherche::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1.2px;
+  border-radius: inherit;
+  background: linear-gradient(145deg, var(--bord-haut), var(--bord-bas) 42%, transparent 60%, var(--bord-haut));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* Grandes listes et zones de texte : plus opaques et sans flou, pour rester
+   lisibles et garder un défilement fluide */
+.compat,
+.tableau-conteneur,
+.modules__onglets,
+.modules__panneau,
+.recherche {
+  background: rgba(255, 255, 255, .6);
+  box-shadow: var(--ombre-verre), inset 0 0 0 1px rgba(255, 255, 255, .7);
+}
+
+.compat__ligne {
+  background: none;
+}
+
+.tuile:active,
+.carte:active,
+.compat__ligne:active,
+.palette__resultats button:active {
+  background: rgba(255, 255, 255, .75);
+}
+
+/* --- Haut de page --- */
+#titre {
+  overflow: visible;                      /* laisse voir l'ombre du bandeau */
+}
+
+@media (min-width: 701px) {
+  .topbar {
+    padding-inline: 12px;                 /* aligné sur le contenu */
+  }
+}
+
+.enseigne {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 12px;
+  margin: 2px 0;
+  padding: 10px 14px;
+  border-radius: 24px;
+}
+
+.enseigne__icone {
+  grid-row: 1 / 3;
+  border-radius: 11px;
+  box-shadow: 0 4px 10px rgba(10, 70, 160, .3);
+}
+
+.enseigne__nom {
+  align-self: end;
+  color: #0A3D86;
+  font-size: 23px;
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+
+.enseigne__detail {
+  align-self: start;
+  color: var(--gris);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.intro:empty {
+  height: 14px;
+  margin: 0;
+}
+
+.declencheur-recherche {
+  height: 46px;
+  border-radius: 16px;
+}
+
+.declencheur-recherche:active {
+  background: rgba(255, 255, 255, .75);
+}
+
+/* Les textes posés directement sur le fond sont un peu plus gras */
+.intro,
+.compteur,
+.groupe__titre,
+.sous-titre,
+.pied {
+  font-weight: 550;
+}
+
+/* --- Accueil : une tuile par section --- */
+.tuiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 50% - 6px), 1fr));
+  gap: 12px;
+}
+
+.tuile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 112px;
+  padding: 13px 14px;
+  border-radius: var(--rayon);
+  color: var(--encre);
+  text-align: left;
+}
+
+.tuile__icone {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, .55);
+  box-shadow: inset 0 1px 1px var(--bord-haut), 0 3px 8px rgba(20, 70, 160, .18);
+  color: var(--bleu);
+}
+
+.tuile__icone .icone,
+.tuile__icone svg,
+.palette__vignette .icone,
+.palette__vignette svg {
+  width: 26px;
+  height: 26px;
+}
+
+.tuile__nom {
+  margin-top: 9px;
+  font-size: 15.5px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.tuile__detail {
+  position: absolute;
+  top: 15px;
+  right: 14px;
+  color: var(--gris);
+  font-size: clamp(10.5px, 3.2vw, 12.5px);
+}
+
+/* --- Cartes des produits --- */
+.carte__photo {
+  margin: 7px 7px 0;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .6);
+  box-shadow: none;
+}
+
+.ref,
+.ref--inconnue {
+  background: var(--bleu-voile);
+}
+
+.ref:active {
+  background: rgba(10, 95, 194, .24);
+}
+
+.ref--inconnue .ref__code {
+  color: var(--gris);
+}
+
+.bouton-fiche,
+.bouton {
+  background: rgba(255, 255, 255, .6);
+  box-shadow: inset 0 1px 1px var(--bord-haut);
+}
+
+.bouton-fiche:active,
+.bouton:active {
+  background: rgba(255, 255, 255, .9);
+}
+
+.bouton--principal,
+.bouton--principal:active {
+  background: var(--bleu);
+  box-shadow: none;
+}
+
+.puce {
+  background: rgba(255, 255, 255, .6);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .75);
+}
+
+/* --- Fenêtres : fiche, recherche, installation, photo en grand --- */
+.fiche,
+.palette,
+.installation {
+  background: var(--verre-fenetre);
+  box-shadow: 0 -10px 40px rgba(10, 40, 110, .28), inset 0 1px 1px var(--bord-haut);
+  backdrop-filter: blur(30px) saturate(160%);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+}
+
+.fiche::backdrop,
+.palette::backdrop,
+.installation::backdrop {
+  background: rgba(10, 35, 90, .35);
+}
+
+.palette__vignette {
+  color: var(--bleu);
+}
+
+.visionneuse {
+  background: rgba(222, 235, 255, .93);
+}
+
+.toast,
+.rail__nom {
+  background: rgba(10, 35, 80, .9);
+}
+
+/* --- Barre des sections : icônes simples avec leur nom --- */
+.rail {
+  color: var(--encre);
+  background: var(--verre-barre);
+  box-shadow: var(--ombre-verre), inset 0 0 0 1px rgba(255, 255, 255, .8);
+}
+
+.rail__logo {
+  box-shadow: none;
+}
+
+.rail__bouton,
+.rail__bouton:hover {
+  color: var(--encre);
+}
+
+.rail__icone,
+.rail__bouton[aria-current="page"] .rail__icone {
+  width: 30px;
+  height: 30px;
+  border-radius: 0;
+  transform: none;
+}
+
+.rail__icone .icone,
+.rail__icone svg {
+  width: 26px;
+  height: 26px;
+}
+
+.rail__libelle {
+  color: inherit;
+}
+
+.rail__bouton[aria-current="page"] {
+  background: rgba(255, 255, 255, .85);
+  box-shadow: inset 0 1px 1px var(--bord-haut), 0 3px 9px rgba(20, 70, 160, .2);
+  color: var(--bleu);
+}
+
+@media (max-width: 700px) {
+  :root {
+    --hauteur-rail-mobile: 66px;
+  }
+
+  .grille {
+    gap: 12px;
+  }
+
+  .carte {
+    background: var(--verre-panneau);
+  }
+
+  .carte__photo {
+    margin: 7px 7px 0;
+  }
+
+  .carte__corps {
+    padding-top: 12px;
+  }
+
+  .rail {
+    padding: 6px 4px;
+    background: none;
+    box-shadow: none;
+  }
+
+  .rail::before {
+    border-radius: 28px;
+    background: var(--verre-barre);
+    box-shadow: var(--ombre-verre), inset 0 0 0 1px rgba(255, 255, 255, .85);
+  }
+
+  .rail__nav {
+    margin: 0;
+    padding: 0;
+  }
+
+  .rail__bouton {
+    gap: 3px;
+    border: 0;
+  }
+
+  .rail__bouton[aria-current="page"] {
+    border-radius: 20px;
+    background: #fff;
+  }
+
+  .rail__icone,
+  .rail__bouton[aria-current="page"] .rail__icone {
+    width: 25px;
+    height: 25px;
+  }
+
+  .rail__icone .icone,
+  .rail__icone svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .rail__libelle {
+    display: block;
+    color: inherit;
+    font-size: clamp(7.5px, 2.4vw, 10.5px);
+    font-weight: 600;
+    letter-spacing: -.03em;
+  }
+}
+
+/* Réglage « Réduire la transparence » du téléphone */
+@media (prefers-reduced-transparency: reduce) {
+  .enseigne,
+  .tuile,
+  .carte,
+  .declencheur-recherche,
+  .fiche,
+  .palette,
+  .installation {
+    background: #E6F0FF;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }

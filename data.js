@@ -16,21 +16,21 @@
    intro  : phrase affichée sous le titre de la section
    -------------------------------------------------------------------------- */
 const SECTIONS = [
-  { nom: "Caméras IOS", icone: "assets/icone-cameras.webp",
+  { nom: "Caméras IOS", icone: "cameras",
     intro: "Scanners intra-oraux Aoralscan, filaires et sans fil." },
-  { nom: "Kits IPG", icone: "assets/icone-kits-ipg.webp",
+  { nom: "Kits IPG", icone: "kits-ipg",
     intro: "Trouvez le kit de scanbodies et les vis adaptés à une marque d'implant." },
-  { nom: "Cart", icone: "assets/icone-cart.webp",
+  { nom: "Cart", icone: "cart",
     intro: "Chariots e-Motion tout-en-un pour Aoralscan Elite." },
-  { nom: "Impression 3D", icone: "assets/icone-impression-3d.webp",
+  { nom: "Impression 3D", icone: "impression-3d",
     intro: "Imprimantes AccuFab et Ceramix Nano, avec leur fiche technique." },
-  { nom: "Post-traitement", icone: "assets/icone-post-traitement.webp",
+  { nom: "Post-traitement", icone: "post-traitement",
     intro: "Lavage et post-polymérisation des pièces imprimées." },
-  { nom: "Résines", icone: "assets/icone-resines.webp",
+  { nom: "Résines", icone: "resines",
     intro: "Résines SHINING 3D, à filtrer par indication." },
-  { nom: "Scanners labo", icone: "assets/icone-scanners-labo.webp",
+  { nom: "Scanners labo", icone: "scanners-labo",
     intro: "Scanners de laboratoire AutoScan." },
-  { nom: "MetiSmile", icone: "assets/icone-metismile.webp",
+  { nom: "MetiSmile", icone: "metismile",
     intro: "Scanner facial 3D et analyse des mouvements mandibulaires." }
 ];
 
