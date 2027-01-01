@@ -679,7 +679,7 @@ function afficherSection() {
 
 // --- 7·0. Le Catalogue : l'écran d'accueil, une liste groupée des 8 sections ---
 function afficherCatalogue() {
-  $('titre').textContent = 'Shining 3D Finder';
+  $('titre').textContent = 'Shining Hub';
   $('intro').textContent = 'Catalogue dentaire et références fabricant.';
   document.title = 'Shining Hub';
 
