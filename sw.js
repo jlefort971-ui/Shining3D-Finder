@@ -23,6 +23,7 @@ const FICHIERS_DE_BASE = [
   'icons/logo-finder.png',
   'icons/apple-touch-icon.png',
   'icons/icon-192.png',
+  'icons/icon.svg',
 ];
 
 // Installation : on garde les fichiers de base
