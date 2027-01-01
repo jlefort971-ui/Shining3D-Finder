@@ -1695,6 +1695,14 @@ body::before {
   text-transform: none;
 }
 
+/* Nom de l'app en fil, affiché à la place du titre sur le Catalogue */
+.titre__logo {
+  display: block;
+  width: 177px;
+  height: auto;
+  margin: 8px 0 4px;
+}
+
 /* Champ de recherche gris arrondi, comme dans iOS */
 .declencheur-recherche {
   flex: 1 1 320px;

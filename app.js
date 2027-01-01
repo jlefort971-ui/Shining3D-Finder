@@ -670,7 +670,6 @@ function afficherSection() {
   const section = SECTIONS.find(s => s.nom === sectionActive);
   $('titre').textContent = section.nom;
   $('intro').textContent = section.intro;
-  document.title = section.nom + ' · Shining Hub';
 
   if (sectionActive === 'Kits IPG') afficherKitsIPG();
   else if (sectionActive === 'Résines') afficherResines();
@@ -679,9 +678,11 @@ function afficherSection() {
 
 // --- 7·0. Le Catalogue : l'écran d'accueil, une liste groupée des 8 sections ---
 function afficherCatalogue() {
-  $('titre').textContent = 'Shining Hub';
+  $('titre').replaceChildren(creer('img', {
+    classe: 'titre__logo',
+    attributs: { src: 'icons/titre-hub.png', alt: 'Shining Hub', width: 177, height: 27 }
+  }));
   $('intro').textContent = 'Catalogue dentaire et références fabricant.';
-  document.title = 'Shining Hub';
 
   const lignes = SECTIONS.map(section => creer('button', {
     classe: 'catalogue__ligne',

@@ -9,7 +9,7 @@
    Pour forcer un nettoyage complet, augmentez le numéro de VERSION.
    ========================================================================== */
 
-const VERSION = 'hub-v38';
+const VERSION = 'hub-v39';
 
 // Fichiers indispensables, gardés dès l'installation
 const FICHIERS_DE_BASE = [
@@ -20,6 +20,7 @@ const FICHIERS_DE_BASE = [
   'app.js',
   'animations.js',
   'manifest.webmanifest',
+  'icons/titre-hub.png',
   'icons/apple-touch-icon.png',
   'icons/icon-192.png',
 ];
