@@ -2482,8 +2482,6 @@ body::before {
   filter: none;
   background:
     /* bulles : un reflet clair posé sur un disque */
-    radial-gradient(circle 40px at calc(100% - 42px) 10px, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0)),
-    radial-gradient(circle 46px at calc(100% - 26px) 24px, #4A83EE 98%, transparent),
     radial-gradient(circle 46px at 6px 332px, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0)),
     radial-gradient(circle 52px at 22px 352px, #5AA6F7 98%, transparent),
     radial-gradient(circle 50px at calc(100% - 42px) 506px, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0)),
