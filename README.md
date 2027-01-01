@@ -1,4 +1,4 @@
-# Shining 3D Finder
+# Shining Hub
 
 **V3** : design glassy (verre dépoli), rail d'icônes (à gauche sur ordinateur, en bas sur téléphone), recherche globale `Ctrl + K` tolérante aux fautes.
 
@@ -32,7 +32,7 @@ Pour ajouter ou corriger un produit, modifiez seulement `data.js`.
 - **iPhone** : ouvrir le site dans Safari > bouton Partager > « Sur l'écran d'accueil ».
 - **Android** : Chrome > menu ⋮ > « Installer l'application » ou « Ajouter à l'écran d'accueil ».
 
-Icône : monogramme « S3D » en fil de platine, le 3 en or, sur le bleu de l'app (toutes les tailles sont dans `icons/`).
+Icône : « SH3D » en bleu dans un bloc de verre (toutes les tailles sont dans `icons/`).
 
 Si l'ancienne icône apparaît encore, supprimez le raccourci existant puis ajoutez-le à nouveau.
 

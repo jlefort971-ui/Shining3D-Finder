@@ -1,6 +1,6 @@
 {
-  "name": "Shining 3D Finder",
-  "short_name": "S3D Finder",
+  "name": "Shining Hub",
+  "short_name": "Shining Hub",
   "description": "Catalogue dentaire SHINING 3D : références, fiches techniques et kits IPG.",
   "lang": "fr",
   "start_url": "./",
@@ -27,12 +27,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    },
-    {
-      "src": "icons/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
     }
   ]
 }

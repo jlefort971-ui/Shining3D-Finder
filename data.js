@@ -1,7 +1,7 @@
 'use strict';
 
 /* ==========================================================================
-   SHINING 3D FINDER — DONNÉES DU CATALOGUE
+   SHINING HUB — DONNÉES DU CATALOGUE
    --------------------------------------------------------------------------
    Ce fichier ne contient QUE des données : aucune logique d'affichage.
    Pour ajouter ou corriger un produit, il suffit de modifier ce fichier.

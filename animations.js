@@ -1,7 +1,7 @@
 'use strict';
 
 /* ==========================================================================
-   SHINING 3D FINDER — ANIMATIONS (style « Fluide »)
+   SHINING HUB — ANIMATIONS (style « Fluide »)
    --------------------------------------------------------------------------
    Ce fichier se charge APRÈS app.js. Il reprend ses fonctions d'affichage
    et ajoute le mouvement par-dessus : app.js n'est pas modifié.

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SHINING 3D FINDER — SERVICE WORKER (mode hors connexion)
+   SHINING HUB — SERVICE WORKER (mode hors connexion)
    --------------------------------------------------------------------------
    Stratégie « réseau d'abord » :
      - avec du réseau : on charge toujours la dernière version en ligne
@@ -9,7 +9,7 @@
    Pour forcer un nettoyage complet, augmentez le numéro de VERSION.
    ========================================================================== */
 
-const VERSION = 'finder-v35';
+const VERSION = 'hub-v36';
 
 // Fichiers indispensables, gardés dès l'installation
 const FICHIERS_DE_BASE = [
@@ -20,10 +20,8 @@ const FICHIERS_DE_BASE = [
   'app.js',
   'animations.js',
   'manifest.webmanifest',
-  'icons/logo-finder.png',
   'icons/apple-touch-icon.png',
   'icons/icon-192.png',
-  'icons/icon.svg',
 ];
 
 // Installation : on garde les fichiers de base

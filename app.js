@@ -1,7 +1,7 @@
 'use strict';
 
 /* ==========================================================================
-   SHINING 3D FINDER — LOGIQUE DE L'APPLICATION (V3)
+   SHINING HUB — LOGIQUE DE L'APPLICATION (V3)
    --------------------------------------------------------------------------
    Ce fichier lit les données de data.js et construit l'affichage.
    Tous les éléments sont créés avec la fonction creer() : le texte est
@@ -670,7 +670,7 @@ function afficherSection() {
   const section = SECTIONS.find(s => s.nom === sectionActive);
   $('titre').textContent = section.nom;
   $('intro').textContent = section.intro;
-  document.title = section.nom + ' · Shining 3D Finder';
+  document.title = section.nom + ' · Shining Hub';
 
   if (sectionActive === 'Kits IPG') afficherKitsIPG();
   else if (sectionActive === 'Résines') afficherResines();
@@ -679,9 +679,9 @@ function afficherSection() {
 
 // --- 7·0. Le Catalogue : l'écran d'accueil, une liste groupée des 8 sections ---
 function afficherCatalogue() {
-  $('titre').textContent = 'Shining 3D Finder';
+  $('titre').textContent = 'Shining Hub';
   $('intro').textContent = 'Catalogue dentaire et références fabricant.';
-  document.title = 'Shining 3D Finder';
+  document.title = 'Shining Hub';
 
   const lignes = SECTIONS.map(section => creer('button', {
     classe: 'catalogue__ligne',
