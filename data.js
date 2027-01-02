@@ -72,7 +72,7 @@ const PRODUITS = [
     section:     "Caméras IOS",
     nom:         "Aoralscan Elite Wireless Neo",
     ref:         "C011695",
-    description: "Scanner intraoral sans fil. Configuration IPG à vérifier.",
+    description: "Scanner intraoral sans fil, sans IPG.",
     image:       "assets/neo_hd.webp"
   },
   {
@@ -701,7 +701,7 @@ SHINING 3D ne détaille en ligne que la configuration Windows. Confirmer avant c
   "Aoralscan Elite Wireless Neo": {
     description:  "Scanner intraoral sans fil de la gamme Elite.",
     applications: "Empreintes dentaires.",
-    aSavoir:      "Fonctionnalités IPG selon configuration à confirmer.",
+    aSavoir:      "Pas de fonction IPG : pour l’IPG, choisir l’Aoralscan Elite filaire ou l’Elite Wireless.",
     lien:         "https://www.shining3ddental.com/fr/scanner-intra-oral"
   },
 

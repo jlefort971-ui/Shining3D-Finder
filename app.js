@@ -677,8 +677,8 @@ function afficherSection() {
 
 /* --------------------------------------------------------------------------
    7 bis. MENU EN ORBITE (accueil)
-   Les sections tournent sur un cercle vu de face : celle du centre est grande
-   et colorée, ses voisines passent derrière. On glisse, on touche une voisine
+   Les sections tournent sur un cercle vu de face : celle du centre est grande,
+   ses voisines passent derrière. On glisse, on touche une voisine
    pour l'amener au centre, ou on touche celle du centre pour l'ouvrir.
    -------------------------------------------------------------------------- */
 let positionOrbite = 0;                    // retenue quand on revient à l'accueil
@@ -703,6 +703,8 @@ function creerOrbite() {
   };
 
   let but = positionOrbite;                // section visée (peut dépasser 8 : on tourne en rond)
+  let vitesse = 0;                         // en sections par seconde
+  let raideur = 8;                         // force du ressort : plus bas = plus lent et plus doux
   let image = 0;
   let instant = 0;
   let centre = -1;
@@ -712,8 +714,8 @@ function creerOrbite() {
   // Défilement tout seul, comme une vitrine, jusqu'au premier geste
   let minuterie = animationsReduites() ? 0 : setInterval(() => {
     if (!scene.isConnected) return arreter();
-    if (!document.hidden) aller(Math.round(but) + 1);
-  }, 2800);
+    if (!document.hidden) aller(Math.round(but) + 1, 4.5);
+  }, 3600);
   function arreter() {
     clearInterval(minuterie);
     minuterie = 0;
@@ -730,12 +732,13 @@ function creerOrbite() {
       const d = ecart(index);
       const angle = d * 2 * Math.PI / total;
       const devant = Math.cos(angle);      // 1 devant, 0 sur le côté, -1 derrière
-      const actif = Math.max(0, 1 - Math.abs(d));
-      carte.style.transform = `translateX(calc(${Math.sin(angle).toFixed(4)} * var(--tour))) scale(${(.64 + .36 * Math.max(0, devant)).toFixed(4)})`;
+      carte.style.transform = `translate3d(calc(${Math.sin(angle).toFixed(4)} * var(--tour)), 0, 0) scale(${(.64 + .36 * Math.max(0, devant)).toFixed(4)})`;
       carte.style.zIndex = Math.round(devant * 100) + 100;
       carte.style.opacity = Math.min(1, Math.max(0, devant * 4 + 1)).toFixed(3);
+      // Tout au bord, le nom serait coupé : il s'efface
+      const lisible = Math.min(1, Math.max(0, 2 - Math.abs(d))).toFixed(3);
+      carte.children[1].style.opacity = carte.children[2].style.opacity = lisible;
       carte.style.visibility = devant < -.2 ? 'hidden' : '';
-      carte.style.setProperty('--actif', actif.toFixed(3));
     });
     const proche = ((Math.round(positionOrbite) % total) + total) % total;
     if (proche === centre) return;
@@ -748,18 +751,29 @@ function creerOrbite() {
     phrase.textContent = SECTIONS[centre].intro;
   }
 
+  // Ressort sans rebond : il part en douceur, garde l'élan du doigt et se pose sans à-coup
   function avancer(maintenant) {
-    const pas = animationsReduites() ? 1 : 1 - Math.exp(-Math.min(50, maintenant - instant) / 95);
+    const duree = Math.min(50, maintenant - instant) / 1000;
     instant = maintenant;
-    positionOrbite += (but - positionOrbite) * pas;
-    const fini = !geste && Math.abs(but - positionOrbite) < .002;
-    if (fini) positionOrbite = but;
+    if (aGlisse && geste || animationsReduites()) {
+      positionOrbite = but;
+      vitesse = 0;
+    } else {
+      const reste = positionOrbite - but;
+      const force = vitesse + raideur * reste;
+      const frein = Math.exp(-raideur * duree);
+      positionOrbite = but + (reste + force * duree) * frein;
+      vitesse = (vitesse - raideur * force * duree) * frein;
+    }
+    const fini = !geste && Math.abs(but - positionOrbite) < .001 && Math.abs(vitesse) < .01;
+    if (fini) { positionOrbite = but; vitesse = 0; }
     dessiner();
     image = fini || !scene.isConnected ? 0 : requestAnimationFrame(avancer);
   }
 
-  function aller(valeur) {
+  function aller(valeur, force = 8) {
     but = valeur;
+    raideur = force;
     if (image) return;
     instant = performance.now();
     image = requestAnimationFrame(avancer);
@@ -776,22 +790,30 @@ function creerOrbite() {
   });
   const bouger = event => {
     if (!geste || !event.isPrimary) return;
-    if (Math.abs(event.clientX - geste.x) > 6) aGlisse = true;
+    if (!aGlisse && Math.abs(event.clientX - geste.x) > 6) {
+      aGlisse = true;                      // on repart de la position exacte : pas de saut
+      geste.x = event.clientX;
+      geste.but = positionOrbite;
+    }
     const duree = event.timeStamp - geste.temps;
-    if (duree > 0) geste.vitesse = (event.clientX - geste.dernier) / duree;
+    if (duree > 0) geste.vitesse = geste.vitesse * .4 + (event.clientX - geste.dernier) / duree * .6;
     geste.dernier = event.clientX;
     geste.temps = event.timeStamp;
     if (aGlisse) aller(geste.but - (event.clientX - geste.x) / 105);
   };
   const lacher = event => {
     if (!geste || !event.isPrimary) return;
+    if (event.timeStamp - geste.temps > 80) geste.vitesse = 0;   // doigt arrêté avant de lâcher
     const elan = Math.max(-1.2, Math.min(1.2, geste.vitesse * 1.1));
+    const lancer = Math.max(-9, Math.min(9, -geste.vitesse * 1000 / 105));
     const arrivee = Math.round(but - (aGlisse ? elan : 0));
     geste = null;
     window.removeEventListener('pointermove', bouger);
     window.removeEventListener('pointerup', lacher);
     window.removeEventListener('pointercancel', lacher);
-    if (aGlisse) aller(arrivee);
+    if (!aGlisse) return;
+    vitesse = lancer;
+    aller(arrivee);
   };
 
   // Une voisine vient au centre ; seule la carte du centre s'ouvre

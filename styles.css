@@ -2546,22 +2546,19 @@ body::before { display: none; }
 }
 
 /* --- Accueil : les sections en orbite --- */
-.orbite { --tour: min(140px, 36vw); margin: 0 -16px; overflow: hidden; }
-.orbite__scene { position: relative; height: 290px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.orbite { --large: min(132px, 34vw); --tour: min(174px, 44.6vw); /* écart réglé pour lire le nom des voisines */ margin: 0 -16px; overflow: hidden; }
+.orbite__scene { position: relative; height: 270px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
 .orbite__scene:active { cursor: grabbing; }
 .orbite__carte {
-  position: absolute; top: 20px; left: calc(50% - 82px); width: 164px; height: 244px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px 10px;
+  position: absolute; top: 20px; left: calc(50% - var(--large) / 2); width: var(--large); height: 224px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px 4px;
   border: 0; border-radius: 30px; background: var(--carte); box-shadow: 5px 6px 16px var(--n-ombre), -3px -3px 10px var(--n-clair);
-  color: color-mix(in srgb, #fff calc(var(--actif) * 100%), var(--encre)); text-align: center; will-change: transform; -webkit-touch-callout: none;
+  color: var(--encre); text-align: center; will-change: transform, opacity; -webkit-touch-callout: none;
 }
-.orbite__carte::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(150deg, #4B97F5, #0B57C4 75%); box-shadow: inset 3px 3px 7px rgba(255, 255, 255, .45), inset -4px -4px 10px rgba(3, 30, 90, .4); opacity: var(--actif); }
-.orbite__carte > * { position: relative; }
-.orbite__icone { display: grid; place-items: center; width: 80px; height: 80px; margin-bottom: 6px; border-radius: 50%; color: color-mix(in srgb, #fff calc(var(--actif) * 100%), var(--bleu)); box-shadow: inset 3px 3px 7px color-mix(in srgb, rgba(3, 30, 90, .45) calc(var(--actif) * 100%), var(--n-ombre)), inset -3px -3px 7px color-mix(in srgb, rgba(255, 255, 255, .28) calc(var(--actif) * 100%), var(--n-clair)); }
-.orbite__icone .icone, .orbite__icone svg { width: 44px; height: 44px; }
-.orbite__nom { font-size: 19px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
-.orbite__detail { font-size: 14px; font-weight: 500; opacity: .9; }
-.orbite__nom, .orbite__carte .orbite__detail { opacity: calc(var(--actif) * 2 - 1); color: #fff; }
+.orbite__icone { display: grid; place-items: center; width: 74px; height: 74px; margin-bottom: 6px; border-radius: 50%; color: var(--bleu); box-shadow: var(--creux); }
+.orbite__icone .icone, .orbite__icone svg { width: 40px; height: 40px; }
+.orbite__nom { font-size: min(16px, 4.1vw); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+.orbite__detail { font-size: 13px; font-weight: 500; color: var(--gris); }
 .orbite__commandes { display: flex; align-items: center; justify-content: center; gap: 22px; padding: 10px 16px; }
 .orbite__fleche { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--carte); box-shadow: var(--pose); color: var(--bleu); }
 .orbite__fleche:active { box-shadow: var(--creux); }
@@ -2570,4 +2567,4 @@ body::before { display: none; }
 .orbite__points span { width: 8px; height: 8px; border-radius: 4px; box-shadow: var(--fin); transition: width .25s; }
 .orbite__points .actif { width: 22px; background: var(--bleu); box-shadow: none; }
 .orbite__phrase { min-height: 2.8em; max-width: 330px; margin: 8px auto 0; padding: 0 16px; color: var(--gris); font-size: 15px; font-weight: 500; line-height: 1.4; text-align: center; }
-@media (min-width: 701px) { .orbite { --tour: 300px; margin: 0; } .orbite__scene { height: 330px; } .orbite__carte { top: 24px; left: calc(50% - 110px); width: 220px; height: 280px; } }
+@media (min-width: 701px) { .orbite { --large: 220px; --tour: 300px; margin: 0; } .orbite__scene { height: 330px; } .orbite__carte { top: 24px; height: 280px; } .orbite__nom { font-size: 19px; } }
