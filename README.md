@@ -1,6 +1,6 @@
 # Shining Hub
 
-**V3** : design glassy (verre dépoli), rail d'icônes (à gauche sur ordinateur, en bas sur téléphone), recherche globale `Ctrl + K` tolérante aux fautes.
+**V4, « la loupe »** : huit fenêtres bleues qui s'ouvrent sous le doigt, recherche générale tolérante aux fautes.
 
 Catalogue dentaire SHINING 3D en application web installable (PWA), hébergée sur Render.
 
@@ -9,10 +9,9 @@ Catalogue dentaire SHINING 3D en application web installable (PWA), hébergée s
 | Fichier | Rôle |
 |---|---|
 | `index.html` | La structure de la page |
-| `styles.css` | Tout le visuel (couleurs en haut du fichier) |
+| `styles.css` | Tout le visuel (les huit bleus sont dans `TONS`, dans `app.js`) |
 | `data.js` | **Le catalogue** : produits, références, kits IPG, résines, fiches techniques |
-| `app.js` | La logique, en 12 sections commentées : rail d'icônes, sections, fiches, copie des références, recherche globale |
-| `animations.js` | Les animations « Fluide », ajoutées par-dessus `app.js` (à retirer d'une ligne dans `index.html`) |
+| `app.js` | La logique, en 12 sections commentées (sommaire en haut du fichier) |
 | `sw.js` | Mode hors connexion (charge toujours la version en ligne en priorité) |
 | `manifest.webmanifest` | Nom et icônes de l'app installée |
 | `icons/` | Logo, icône d'écran d'accueil (iPhone et Android), favicon |
@@ -32,7 +31,7 @@ Pour ajouter ou corriger un produit, modifiez seulement `data.js`.
 - **iPhone** : ouvrir le site dans Safari > bouton Partager > « Sur l'écran d'accueil ».
 - **Android** : Chrome > menu ⋮ > « Installer l'application » ou « Ajouter à l'écran d'accueil ».
 
-Icône : « SH » bleu sur un verre dépoli (toutes les tailles sont dans `icons/`).
+Icône : « SH » en bloc de verre bleu (toutes les tailles sont dans `icons/`).
 
 Si l'ancienne icône apparaît encore, supprimez le raccourci existant puis ajoutez-le à nouveau.
 

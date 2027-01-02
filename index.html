@@ -1,12 +1,9 @@
 <!doctype html>
 <!--
   ======================================================================
-  SHINING HUB — PAGE PRINCIPALE (V3)
-  Structure de la page :
-    1. Le rail d'icônes : une icône par section (à gauche sur ordinateur, en bas sur téléphone)
-    2. La "page" : barre du haut + contenu
-    3. Les fenêtres : fiche technique, recherche globale, message "copié"
-  Le contenu est généré par app.js à partir des données de data.js.
+  SHINING HUB — PAGE PRINCIPALE (V4, « la loupe »)
+  Tout l'écran est construit par app.js dans #scene, à partir de data.js.
+  Seule la fenêtre d'installation est écrite ici.
   ======================================================================
 -->
 <html lang="fr">
@@ -18,7 +15,7 @@
   <meta name="description" content="Catalogue dentaire SHINING 3D : références, fiches techniques et compatibilités des kits IPG.">
 
   <!-- Couleur de la barre du navigateur / de la barre d'état -->
-  <meta name="theme-color" content="#DCE8F7">
+  <meta name="theme-color" content="#F3F6FA">
 
   <!-- Application installable (Android, ordinateur) -->
   <link rel="manifest" href="manifest.webmanifest">
@@ -33,91 +30,18 @@
   <!-- Icône de l'onglet du navigateur -->
   <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
 
-  <!-- Police Archivo -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
-
+  <link rel="preload" href="assets/onest.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-  <!-- ============================================================
-       1. RAIL D'ICÔNES (navigation toujours visible)
-       ============================================================ -->
-  <aside id="rail" class="rail glass" aria-label="Sections du catalogue">
-
-    <!-- Logo (icône SH) -->
-    <div class="rail__logo">
-      <img src="icons/icon-192.png" alt="Shining Hub" width="44" height="44">
-    </div>
-
-    <!-- Boutons des sections (remplis par app.js à partir de SECTIONS) -->
-    <nav id="menu" class="rail__nav"></nav>
-
-  </aside>
-
-
-  <!-- ============================================================
-       2. LA PAGE
-       ============================================================ -->
-  <div id="page" class="page">
-
-    <!-- Barre du haut -->
-    <header class="topbar glass">
-      <div class="topbar__titre">
-        <!-- Retour à l'écran Catalogue (caché sur le Catalogue lui-même) -->
-        <button type="button" id="retourCatalogue" class="retour" hidden>
-          <span class="icone" data-icone="retour"></span>Catalogue
-        </button>
-        <h1 id="titre">Shining Hub</h1>
-      </div>
-
-      <button type="button" id="boutonRecherche" class="declencheur-recherche">
-        <span class="icone" data-icone="loupe"></span>
-        <span class="declencheur-recherche__texte">Rechercher un produit, une marque d'implant…</span>
-        <kbd>Ctrl K</kbd>
-      </button>
-    </header>
-
-    <main class="contenu-principal">
-      <!-- Phrase d'introduction de la section -->
-      <p class="intro" id="intro"></p>
-
-      <!-- Contenu de la section (rempli par app.js) -->
-      <div id="contenu"></div>
-    </main>
-
-    <footer class="pied">
-      Catalogue indicatif. Vérifiez les références, les résines homologuées et les
-      compatibilités implantaires auprès du fabricant.
-    </footer>
-  </div>
-
-  <!-- ============================================================
-       3. FENÊTRES
-       ============================================================ -->
-
-  <!-- Fiche technique (remplie par app.js) -->
-  <dialog class="fiche glass" id="fiche" aria-labelledby="fiche-titre"></dialog>
-
-  <!-- Recherche globale (Ctrl + K) -->
-  <dialog class="palette glass" id="palette" aria-label="Recherche globale">
-    <div class="palette__saisie">
-      <span class="icone" data-icone="loupe"></span>
-      <input id="paletteChamp" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"
-             placeholder="Ex. Aoralscan, Nobel, DM12, FabCure…">
-      <kbd>Échap</kbd>
-    </div>
-    <ul id="paletteResultats" class="palette__resultats" role="listbox"></ul>
-    <p id="paletteEtat" class="palette__etat"></p>
-  </dialog>
+  <main id="scene"></main>
 
   <!-- Fenêtre d'installation : affichée à l'ouverture sur smartphone
        pour expliquer comment ajouter l'app à l'écran d'accueil.
        app.js montre la partie iPhone OU la partie Android. -->
-  <dialog class="installation glass" id="installation" aria-labelledby="installation-titre">
+  <dialog class="installation" id="installation" aria-labelledby="installation-titre">
     <div class="installation__contenu">
 
       <img class="installation__icone" src="icons/icon-192.png" alt="" width="72" height="72">
@@ -132,13 +56,11 @@
         <li>
           <span class="installation__numero">1</span>
           <span>Touchez le bouton <strong>Partager</strong>
-            <span class="installation__symbole" data-icone="partager"></span>
             en bas de Safari.</span>
         </li>
         <li>
           <span class="installation__numero">2</span>
-          <span>Choisissez <strong>« Sur l'écran d'accueil »</strong>
-            <span class="installation__symbole" data-icone="ajouter"></span>.</span>
+          <span>Choisissez <strong>« Sur l'écran d'accueil »</strong>.</span>
         </li>
         <li>
           <span class="installation__numero">3</span>
@@ -181,9 +103,8 @@
   <!-- Petit message « Référence copiée » -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Les données d'abord, puis la logique, puis les animations -->
+  <!-- Les données d'abord, puis la logique -->
   <script src="data.js" defer></script>
   <script src="app.js" defer></script>
-  <script src="animations.js" defer></script>
 </body>
 </html>
