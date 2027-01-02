@@ -675,7 +675,154 @@ function afficherSection() {
   else afficherProduits();
 }
 
-// --- 7·0. Le Catalogue : l'écran d'accueil, une tuile de verre par section ---
+/* --------------------------------------------------------------------------
+   7 bis. MENU EN ORBITE (accueil)
+   Les sections tournent sur un cercle vu de face : celle du centre est grande
+   et colorée, ses voisines passent derrière. On glisse, on touche une voisine
+   pour l'amener au centre, ou on touche celle du centre pour l'ouvrir.
+   -------------------------------------------------------------------------- */
+let positionOrbite = 0;                    // retenue quand on revient à l'accueil
+
+function creerOrbite() {
+  const total = SECTIONS.length;
+  const cartes = SECTIONS.map(section => creer('button', {
+    classe: 'orbite__carte',
+    attributs: { type: 'button', 'data-ouvrir': section.nom }
+  }, [
+    creer('span', { classe: 'orbite__icone' }, [icone(section.icone)]),
+    creer('span', { classe: 'orbite__nom', texte: section.nom }),
+    creer('span', { classe: 'orbite__detail', texte: detailSection(section.nom) })
+  ]));
+  const scene = creer('div', { classe: 'orbite__scene' }, cartes);
+  const phrase = creer('p', { classe: 'orbite__phrase', attributs: { 'aria-live': 'off' } });
+  const points = creer('div', { classe: 'orbite__points', attributs: { 'aria-hidden': 'true' } }, SECTIONS.map(() => creer('span')));
+  const fleche = (sens, nom) => {
+    const bouton = creer('button', { classe: 'orbite__fleche', attributs: { type: 'button', 'aria-label': nom } }, [icone(sens < 0 ? 'retour' : 'chevron')]);
+    bouton.addEventListener('click', () => aller(Math.round(but) + sens));
+    return bouton;
+  };
+
+  let but = positionOrbite;                // section visée (peut dépasser 8 : on tourne en rond)
+  let image = 0;
+  let instant = 0;
+  let centre = -1;
+  let geste = null;
+  let aGlisse = false;
+
+  // Défilement tout seul, comme une vitrine, jusqu'au premier geste
+  let minuterie = animationsReduites() ? 0 : setInterval(() => {
+    if (!scene.isConnected) return arreter();
+    if (!document.hidden) aller(Math.round(but) + 1);
+  }, 2800);
+  function arreter() {
+    clearInterval(minuterie);
+    minuterie = 0;
+    phrase.setAttribute('aria-live', 'polite');
+  }
+
+  const ecart = index => {                 // distance au centre, entre -4 et 4
+    const d = (((index - positionOrbite) % total) + total) % total;
+    return d > total / 2 ? d - total : d;
+  };
+
+  function dessiner() {
+    cartes.forEach((carte, index) => {
+      const d = ecart(index);
+      const angle = d * 2 * Math.PI / total;
+      const devant = Math.cos(angle);      // 1 devant, 0 sur le côté, -1 derrière
+      const actif = Math.max(0, 1 - Math.abs(d));
+      carte.style.transform = `translateX(calc(${Math.sin(angle).toFixed(4)} * var(--tour))) scale(${(.64 + .36 * Math.max(0, devant)).toFixed(4)})`;
+      carte.style.zIndex = Math.round(devant * 100) + 100;
+      carte.style.opacity = Math.min(1, Math.max(0, devant * 4 + 1)).toFixed(3);
+      carte.style.visibility = devant < -.2 ? 'hidden' : '';
+      carte.style.setProperty('--actif', actif.toFixed(3));
+    });
+    const proche = ((Math.round(positionOrbite) % total) + total) % total;
+    if (proche === centre) return;
+    if (centre >= 0 && !minuterie) navigator.vibrate?.(DUREE_VIBRATION);
+    centre = proche;
+    cartes.forEach((carte, index) => {
+      carte.classList.toggle('orbite__carte--centre', index === centre);
+      points.children[index].classList.toggle('actif', index === centre);
+    });
+    phrase.textContent = SECTIONS[centre].intro;
+  }
+
+  function avancer(maintenant) {
+    const pas = animationsReduites() ? 1 : 1 - Math.exp(-Math.min(50, maintenant - instant) / 95);
+    instant = maintenant;
+    positionOrbite += (but - positionOrbite) * pas;
+    const fini = !geste && Math.abs(but - positionOrbite) < .002;
+    if (fini) positionOrbite = but;
+    dessiner();
+    image = fini || !scene.isConnected ? 0 : requestAnimationFrame(avancer);
+  }
+
+  function aller(valeur) {
+    but = valeur;
+    if (image) return;
+    instant = performance.now();
+    image = requestAnimationFrame(avancer);
+  }
+
+  scene.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button) return;
+    geste = { x: event.clientX, but: positionOrbite, dernier: event.clientX, temps: event.timeStamp, vitesse: 0 };
+    aGlisse = false;
+    // Suivi sur toute la fenêtre : le doigt peut sortir du carrousel
+    window.addEventListener('pointermove', bouger);
+    window.addEventListener('pointerup', lacher);
+    window.addEventListener('pointercancel', lacher);
+  });
+  const bouger = event => {
+    if (!geste || !event.isPrimary) return;
+    if (Math.abs(event.clientX - geste.x) > 6) aGlisse = true;
+    const duree = event.timeStamp - geste.temps;
+    if (duree > 0) geste.vitesse = (event.clientX - geste.dernier) / duree;
+    geste.dernier = event.clientX;
+    geste.temps = event.timeStamp;
+    if (aGlisse) aller(geste.but - (event.clientX - geste.x) / 105);
+  };
+  const lacher = event => {
+    if (!geste || !event.isPrimary) return;
+    const elan = Math.max(-1.2, Math.min(1.2, geste.vitesse * 1.1));
+    const arrivee = Math.round(but - (aGlisse ? elan : 0));
+    geste = null;
+    window.removeEventListener('pointermove', bouger);
+    window.removeEventListener('pointerup', lacher);
+    window.removeEventListener('pointercancel', lacher);
+    if (aGlisse) aller(arrivee);
+  };
+
+  // Une voisine vient au centre ; seule la carte du centre s'ouvre
+  scene.addEventListener('click', event => {
+    const carte = event.target.closest('.orbite__carte');
+    const index = cartes.indexOf(carte);
+    if (aGlisse || (carte && index !== centre)) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!aGlisse) aller(Math.round(but + ecart(index) - (but - positionOrbite)));
+    }
+    aGlisse = false;
+  }, true);
+
+  const bloc = creer('div', { classe: 'orbite', attributs: { role: 'group', 'aria-label': 'Sections du catalogue' } }, [
+    scene,
+    creer('div', { classe: 'orbite__commandes' }, [fleche(-1, 'Section précédente'), points, fleche(1, 'Section suivante')]),
+    phrase
+  ]);
+  bloc.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    aller(Math.round(but) + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+  for (const type of ['pointerdown', 'keydown', 'focusin']) bloc.addEventListener(type, arreter);
+  dessiner();
+  return bloc;
+}
+
+
+// --- 7·0. Le Catalogue : l'écran d'accueil, les sections en orbite ---
 function afficherCatalogue() {
   // Bandeau de verre : l'icône de l'app, son nom et sa description
   $('titre').replaceChildren(creer('span', { classe: 'enseigne' }, [
@@ -685,18 +832,10 @@ function afficherCatalogue() {
   ]));
   $('intro').textContent = '';
 
-  const tuiles = SECTIONS.map(section => creer('button', {
-    classe: 'tuile',
-    attributs: { type: 'button', 'data-ouvrir': section.nom }
-  }, [
-    creer('span', { classe: 'tuile__icone' }, [icone(section.icone)]),
-    creer('span', { classe: 'tuile__nom', texte: section.nom }),
-    creer('span', { classe: 'tuile__detail', texte: detailSection(section.nom) })
-  ]));
 
   $('contenu').replaceChildren(
     creer('h2', { classe: 'groupe__titre', texte: 'Catalogue' }),
-    creer('div', { classe: 'tuiles' }, tuiles)
+    creerOrbite()
   );
 }
 

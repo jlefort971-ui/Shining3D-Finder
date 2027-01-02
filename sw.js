@@ -9,7 +9,7 @@
    Pour forcer un nettoyage complet, augmentez le numéro de VERSION.
    ========================================================================== */
 
-const VERSION = 'hub-v42';
+const VERSION = 'hub-v43';
 
 // Fichiers indispensables, gardés dès l'installation
 const FICHIERS_DE_BASE = [
